@@ -3,174 +3,133 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>تطبيقاتي — كل تطبيقاتي في مكان واحد</title>
-<meta name="description" content="مكتبة عامة لكل التطبيقات التي أنشأتها: تطبيقات سطح المكتب وتطبيقات ويب، مع روابط التنزيل والتجربة المباشرة." />
+<title>متجر تطبيقاتي</title>
+<meta name="description" content="متجر تطبيقاتي: نزّل التطبيقات على الهاتف (APK) أو الحاسوب (EXE) أو افتحها على الويب." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='bold' text-anchor='middle' fill='white' font-family='Tahoma'%3E%D8%AA%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f3f5f9;
+    --bg: #ffffff;
     --surface: #ffffff;
-    --ink: #0e1726;
-    --muted: #64748b;
-    --line: #e4e9f2;
-    --primary: #0d9488;
-    --primary-ink: #0f766e;
-    --navy: #0b1322;
-    --amber: #d97706;
-    --purple: #7c3aed;
-    --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 30px rgba(15, 23, 42, .06);
+    --surface-2: #f1f3f4;
+    --ink: #202124;
+    --muted: #5f6368;
+    --line: #dadce0;
+    --green: #01875f;
+    --green-dark: #016a4b;
+    --green-soft: #e6f4ef;
+    --blue: #1a73e8;
+    --amber: #f9ab00;
+    --radius: 16px;
+    --shadow: none;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 16px;
-    line-height: 1.7;
+    margin: 0; font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  ::selection { background: rgba(13, 148, 136, .25); }
   a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  button { font: inherit; }
+  ::selection { background: rgba(1, 135, 95, .2); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-  /* ===== Header ===== */
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(11, 19, 34, .92);
-    backdrop-filter: blur(10px);
-    color: #fff;
-    border-bottom: 1px solid rgba(255,255,255,.08);
+  /* ===== Top bar ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 20; background: var(--bg);
+    border-bottom: 1px solid transparent;
   }
-  .header-in { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+  .topbar-in { display: flex; align-items: center; gap: 14px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; white-space: nowrap; }
   .brand-mark {
-    width: 36px; height: 36px; border-radius: 11px;
-    background: linear-gradient(135deg, #14b8a6, #0f766e);
-    display: grid; place-items: center; color: #fff;
-    font-weight: 800; font-size: 17px;
-    box-shadow: 0 6px 18px rgba(13, 148, 136, .35);
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #14b8a6, #0f766e); color: #fff; font-weight: 800; font-size: 16px;
   }
-  .brand small { display: block; font-weight: 500; font-size: 10.5px; opacity: .55; line-height: 1; margin-top: 2px; }
-  nav.top { display: flex; gap: 6px; }
-  nav.top a {
-    padding: 7px 13px; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: #94a3b8; transition: .15s;
+  .search {
+    flex: 1; display: flex; align-items: center; gap: 10px;
+    background: var(--surface-2); border-radius: 999px; padding: 0 16px; height: 46px;
+    max-width: 720px; color: var(--muted);
   }
-  nav.top a:hover { background: rgba(255,255,255,.06); color: #fff; }
-  nav.top a.cta { background: rgba(20, 184, 166, .14); color: #5eead4; }
+  .search input {
+    flex: 1; border: 0; background: transparent; outline: none; font: inherit; color: var(--ink);
+    min-width: 0;
+  }
+  .search input::placeholder { color: var(--muted); }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, #14b8a6, #0f766e); color: #fff;
+    display: grid; place-items: center; font-weight: 800;
+  }
 
-  /* ===== Hero ===== */
-  .hero {
+  /* ===== Chips ===== */
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0 14px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 999px; padding: 7px 16px; font-size: 13.5px; font-weight: 500;
+    cursor: pointer; white-space: nowrap; transition: .15s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .chip svg { width: 15px; height: 15px; }
+  .chip:hover { background: var(--surface-2); }
+  .chip.active { background: var(--green-soft); border-color: transparent; color: var(--green-dark); font-weight: 700; }
+
+  /* ===== Section titles ===== */
+  .section { margin: 8px 0 26px; }
+  .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .section-head h2 { font-size: 19px; font-weight: 800; margin: 0; }
+  .section-head a { color: var(--green); font-weight: 700; font-size: 13.5px; }
+
+  /* ===== Featured ===== */
+  .featured {
+    position: relative; overflow: hidden; border-radius: 20px; color: #fff;
     background:
-      radial-gradient(700px 320px at 85% -10%, rgba(20, 184, 166, .28), transparent 65%),
-      radial-gradient(500px 260px at 10% 110%, rgba(124, 58, 237, .18), transparent 60%),
-      var(--navy);
-    color: #fff;
-    padding: 72px 0 88px;
-    position: relative;
-    overflow: hidden;
+      radial-gradient(600px 260px at 90% -10%, rgba(45, 212, 191, .5), transparent 60%),
+      radial-gradient(500px 240px at 5% 120%, rgba(99, 102, 241, .35), transparent 60%),
+      linear-gradient(135deg, #0b3d33, #0f766e 55%, #115e59);
+    padding: 26px 26px 22px; display: flex; gap: 22px; align-items: center; flex-wrap: wrap;
   }
-  .hero::after {
-    content: ""; position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
-    background-size: 22px 22px;
-    pointer-events: none;
+  .featured .f-icon {
+    width: 92px; height: 92px; border-radius: 24px; flex-shrink: 0;
+    display: grid; place-items: center; overflow: hidden;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+    box-shadow: 0 14px 34px rgba(0,0,0,.28);
   }
-  .hero-in { position: relative; z-index: 1; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 7px;
-    background: rgba(20, 184, 166, .12); border: 1px solid rgba(20, 184, 166, .3);
-    color: #5eead4; font-size: 12px; font-weight: 700;
-    padding: 5px 13px; border-radius: 999px; margin-bottom: 18px;
+  .featured .f-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .featured .f-body { flex: 1; min-width: 240px; }
+  .featured .f-eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .3px; opacity: .85; margin-bottom: 4px; }
+  .featured h1 { margin: 0 0 6px; font-size: clamp(22px, 3.4vw, 30px); font-weight: 800; line-height: 1.3; }
+  .featured p { margin: 0 0 14px; color: rgba(255,255,255,.82); font-size: 13.5px; max-width: 560px; }
+  .featured .f-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .f-pill {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,.14); border-radius: 999px; padding: 4px 12px;
   }
-  .eyebrow .pulse { width: 7px; height: 7px; border-radius: 50%; background: #2dd4bf; box-shadow: 0 0 0 4px rgba(45, 212, 191, .15); }
-  .hero h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 800; margin: 0 0 12px; line-height: 1.35; letter-spacing: -.5px; }
-  .hero h1 em { font-style: normal; color: #2dd4bf; }
-  .hero p { color: #94a3b8; font-size: clamp(14px, 2vw, 16.5px); max-width: 640px; margin: 0 0 28px; }
-  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .hero-stats { display: flex; gap: 34px; margin-top: 42px; flex-wrap: wrap; }
-  .hstat b { font-size: 26px; font-weight: 800; display: block; line-height: 1.2; color: #fff; }
-  .hstat span { color: #94a3b8; font-size: 12px; font-weight: 500; }
-
-  /* ===== Buttons ===== */
+  .featured .f-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border: 1px solid transparent; border-radius: 12px;
-    padding: 9px 18px; font: inherit; font-weight: 700; font-size: 14px;
-    cursor: pointer; transition: .15s; white-space: nowrap;
+    border-radius: 12px; padding: 10px 20px; font-weight: 700; font-size: 14px;
+    border: 1px solid transparent; cursor: pointer; transition: .15s; white-space: nowrap;
   }
-  .btn svg { flex-shrink: 0; }
-  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 18px rgba(13, 148, 136, .3); }
-  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
-  .btn-outline { background: transparent; color: #e2e8f0; border-color: rgba(255,255,255,.18); }
-  .btn-outline:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.3); }
-  .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
-  .btn-ghost:hover { background: #f8fafc; border-color: #cbd5e1; }
-  .btn-soft { background: rgba(13, 148, 136, .1); color: var(--primary-ink); }
-  .btn-soft:hover { background: rgba(13, 148, 136, .16); }
-  .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 9px; }
+  .btn-light { background: #fff; color: #0f766e; }
+  .btn-light:hover { background: #f0fdfa; }
+  .btn-line { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+  .btn-line:hover { background: rgba(255,255,255,.1); }
 
-  /* ===== Apps section ===== */
-  main { padding: 56px 0 80px; }
-  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
-  .section-head h2 { font-size: 24px; font-weight: 800; margin: 0; }
-  .section-head p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
-  .count-chip {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-    padding: 5px 14px; font-size: 12.5px; font-weight: 700; color: var(--muted);
-  }
-
-  .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
-
-  /* ===== Platform filters ===== */
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 22px; }
-  .fchip {
-    display: inline-flex; align-items: center; gap: 7px;
-    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
-    border-radius: 999px; padding: 7px 15px; font: inherit; font-size: 13px; font-weight: 700;
-    cursor: pointer; transition: .15s;
-  }
-  .fchip span.n { background: #f1f5f9; border-radius: 999px; padding: 0 8px; font-size: 11px; }
-  .fchip:hover { color: var(--ink); border-color: #cbd5e1; }
-  .fchip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .fchip.active span.n { background: rgba(255,255,255,.2); }
-
-  /* ===== Platform buttons ===== */
-  .platforms { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
-  .pf-row {
-    display: flex; align-items: center; gap: 10px;
-    border: 1px solid var(--line); border-radius: 12px; padding: 7px 8px 7px 11px;
-    background: var(--surface-2, #f8fafc); text-decoration: none; color: var(--ink);
-    transition: .15s;
-  }
-  .pf-row:hover { border-color: #cbd5e1; background: #f1f5f9; }
-  .pf-ic {
-    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0;
-  }
-  .pf-ic.win { background: #e0f2fe; color: #0369a1; }
-  .pf-ic.android { background: #dcfce7; color: #15803d; }
-  .pf-ic.web { background: #f3e8ff; color: #7c3aed; }
-  .pf-ma { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .pf-name { font-size: 12.5px; font-weight: 800; }
-  .pf-file { font-size: 10.5px; color: var(--muted); font-family: Consolas, monospace; direction: ltr; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pf-go { color: var(--muted); flex-shrink: 0; }
-
+  /* ===== App cards ===== */
+  .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 8px 10px; }
   .app-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-    box-shadow: var(--shadow); padding: 22px;
-    display: flex; flex-direction: column; gap: 14px;
-    transition: transform .18s, box-shadow .18s;
+    display: flex; flex-direction: column; gap: 12px; padding: 16px 12px; border-radius: 14px;
+    transition: background .15s;
   }
-  .app-card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(15,23,42,.04), 0 18px 44px rgba(15,23,42,.1); }
+  .app-card:hover { background: #f8f9fa; }
   .app-top { display: flex; gap: 14px; align-items: flex-start; }
   .app-icon {
-    width: 60px; height: 60px; border-radius: 16px; flex-shrink: 0;
+    width: 62px; height: 62px; border-radius: 16px; flex-shrink: 0;
     display: grid; place-items: center; overflow: hidden;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, .16);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .15);
   }
   .app-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .app-icon.purple { background: linear-gradient(160deg, #8b5cf6, #6d28d9); }
@@ -178,201 +137,232 @@
   .app-icon.orange { background: linear-gradient(160deg, #f97316, #c2410c); }
   .app-icon.gold { background: linear-gradient(160deg, #fbbf24, #b45309); }
   .app-icon.teal { background: linear-gradient(160deg, #14b8a6, #0f766e); }
-  .app-title { font-size: 17.5px; font-weight: 800; margin: 2px 0 3px; line-height: 1.3; }
-  .app-dev { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .app-desc { color: var(--muted); font-size: 13.5px; margin: 0; flex: 1; }
-  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tag {
-    font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
-    background: #f1f5f9; color: #475569;
+  .app-meta { flex: 1; min-width: 0; }
+  .app-title { font-size: 16px; font-weight: 700; margin: 2px 0 2px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app-dev { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app-stats { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin-top: 3px; flex-wrap: wrap; }
+  .stars { display: inline-flex; align-items: center; gap: 2px; color: var(--ink); font-weight: 700; }
+  .stars svg { width: 12px; height: 12px; color: var(--amber); }
+  .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
+  .free { color: var(--green); font-weight: 700; }
+
+  .app-desc { color: var(--muted); font-size: 12.5px; margin: 0; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .platforms { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pf-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px 6px 10px;
+    font-size: 12.5px; font-weight: 700; color: var(--ink); background: #fff; transition: .15s;
   }
-  .tag.teal { background: rgba(13, 148, 136, .1); color: var(--primary-ink); }
-  .tag.purple { background: rgba(124, 58, 237, .1); color: var(--purple); }
-  .tag.amber { background: rgba(217, 119, 6, .1); color: var(--amber); }
-  .app-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
-  .app-actions .spacer { flex: 1; }
+  .pf-btn:hover { border-color: var(--green); color: var(--green-dark); background: var(--green-soft); }
+  .pf-btn .ic { display: grid; place-items: center; }
+  .pf-btn.win .ic { color: #0369a1; }
+  .pf-btn.android .ic { color: #15803d; }
+  .pf-btn.web .ic { color: #7c3aed; }
 
-  /* ===== Footer ===== */
-  footer { background: var(--navy); color: #94a3b8; padding: 40px 0; font-size: 13px; }
-  .footer-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .footer-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; }
-  footer a:hover { color: #fff; }
-  .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  /* ===== Empty state ===== */
+  .empty { text-align: center; padding: 70px 20px; color: var(--muted); display: none; }
+  .empty.show { display: block; }
+  .empty svg { width: 44px; height: 44px; opacity: .5; margin-bottom: 10px; }
+  .empty h3 { margin: 0 0 4px; color: var(--ink); font-size: 17px; }
+  .empty p { margin: 0; font-size: 13.5px; }
 
-  @media (max-width: 640px) {
-    nav.top a:not(.cta) { display: none; }
-    .hero { padding: 48px 0 64px; }
+  /* ===== Bottom nav (mobile, like Play) ===== */
+  .bottom-nav { display: none; }
+  @media (max-width: 720px) {
+    .bottom-nav {
+      display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--bg); border-top: 1px solid var(--line);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      justify-content: space-around;
+    }
+    .bn-item {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 700; color: var(--muted);
+      padding: 6px 10px; border-radius: 12px; background: none; border: 0; cursor: pointer;
+    }
+    .bn-item svg { width: 22px; height: 22px; }
+    .bn-item.active { color: var(--green); }
+    .bn-item.active svg { fill: rgba(1,135,95,.12); }
+    body { padding-bottom: 74px; }
+    .search { height: 42px; }
+    .brand span.brand-text { display: none; }
+    .topbar-in { height: 60px; gap: 10px; }
+    .featured { padding: 20px; border-radius: 16px; }
+    .featured .f-icon { width: 72px; height: 72px; border-radius: 18px; }
     .apps-grid { grid-template-columns: 1fr; }
-    .hero-stats { gap: 22px; }
+    .app-card { padding: 14px 8px; }
   }
+
+  /* ===== Small footer ===== */
+  footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 24px 0; color: var(--muted); font-size: 12.5px; }
+  .footer-in { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
 </style>
 </head>
-<body>
+<body id="top">
 
-<header>
-  <div class="wrap header-in">
-    <a class="brand" href="#top">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="متجر تطبيقاتي">
       <span class="brand-mark">ت</span>
-      <span>تطبيقاتي<small>كل تطبيقاتي في مكان واحد</small></span>
+      <span class="brand-text">متجر تطبيقاتي</span>
     </a>
-    <nav class="top">
-      <a href="#apps">التطبيقات</a>
-      <a class="cta" href="#apps">تصفّح الآن</a>
-    </nav>
+    <div class="search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search-input" type="search" placeholder="ابحث عن تطبيقات وألعاب…" aria-label="بحث" />
+    </div>
+    <div class="avatar" aria-hidden="true">أ</div>
   </div>
 </header>
 
-<section class="hero" id="top">
-  <div class="wrap hero-in">
-    <span class="eyebrow"><span class="pulse"></span> مكتبة عامة · تحديث مستمر</span>
-    <h1>كل <em>تطبيقاتي</em> في مكان واحد</h1>
-    <p>
-      تطبيقات سطح مكتب وتطبيقات ويب صنعتها بنفسي: أدوات عملية بواجهة عربية كاملة وتصميم نظيف.
-      نزّل التطبيق لجهازك أو جرّبه مباشرة من المتصفح دون تثبيت.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#apps">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        تصفّح التطبيقات
-      </a>
-      <a class="btn btn-outline" href="https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.0.0/apps-store-1.0.0.apk">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5H6.4a.9.9 0 0 0-.9.9v6.2c0 .5.4.9.9.9h.9v2.3a1.2 1.2 0 0 0 2.4 0v-2.3h4.6v2.3a1.2 1.2 0 0 0 2.4 0v-2.3h.9c.5 0 .9-.4.9-.9v-6.2a.9.9 0 0 0-.9-.9ZM4.9 9.9H3.5a1.1 1.1 0 0 0 0 2.2h1.4a1.1 1.1 0 0 0 0-2.2Zm15.6 0h-1.4a1.1 1.1 0 0 0 0 2.2h1.4a1.1 1.1 0 0 0 0-2.2ZM8.2 4.2l-.9-1.6a.4.4 0 0 1 .7-.4l1 1.7a6.4 6.4 0 0 1 6 0l1-1.7a.4.4 0 0 1 .7.4l-.9 1.6A5.6 5.6 0 0 1 19 9H5a5.6 5.6 0 0 1 3.2-4.8ZM9.5 6.6a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4Zm5 0a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4Z"/></svg>
-        تحميل للهاتف (APK)
-      </a>
-      <a class="btn btn-outline" href="https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.0.0/AppsStore-Setup-1.0.0.exe">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.5h7.5v7.1L3 18.5zM12 12.5h9V21l-9-1.2z"/></svg>
-        تحميل للحاسوب (EXE)
-      </a>
-    </div>
-    <div class="hero-stats">
-      <div class="hstat"><b id="stat-apps">2</b><span>تطبيقات منشورة</span></div>
-      <div class="hstat"><b>100%</b><span>مجانية للاستخدام</span></div>
-      <div class="hstat"><b>عربي</b><span>واجهة بالكامل</span></div>
-      <div class="hstat"><b>Windows</b><span>+ نسخة ويب</span></div>
-    </div>
+<div class="wrap">
+  <div class="chips" id="filters">
+    <button class="chip active" data-filter="all">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      الكل <span id="n-all"></span>
+    </button>
+    <button class="chip" data-filter="windows">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.5h7.5v7.1L3 18.5zM12 12.5h9V21l-9-1.2z"/></svg>
+      ويندوز <span id="n-windows"></span>
+    </button>
+    <button class="chip" data-filter="android">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5H6.4a.9.9 0 0 0-.9.9v6.2c0 .5.4.9.9.9h.9v2.3a1.2 1.2 0 0 0 2.4 0v-2.3h4.6v2.3a1.2 1.2 0 0 0 2.4 0v-2.3h.9c.5 0 .9-.4.9-.9v-6.2a.9.9 0 0 0-.9-.9ZM4.9 9.9H3.5a1.1 1.1 0 0 0 0 2.2h1.4a1.1 1.1 0 0 0 0-2.2Zm15.6 0h-1.4a1.1 1.1 0 0 0 0 2.2h1.4a1.1 1.1 0 0 0 0-2.2ZM8.2 4.2l-.9-1.6a.4.4 0 0 1 .7-.4l1 1.7a6.4 6.4 0 0 1 6 0l1-1.7a.4.4 0 0 1 .7.4l-.9 1.6A5.6 5.6 0 0 1 19 9H5a5.6 5.6 0 0 1 3.2-4.8Z"/></svg>
+      أندرويد <span id="n-android"></span>
+    </button>
+    <button class="chip" data-filter="web">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>
+      ويب <span id="n-web"></span>
+    </button>
   </div>
-</section>
 
-<main class="wrap" id="apps">
-  <div class="section-head">
-    <div>
-      <h2>المتجر</h2>
-      <p>نزّل التطبيقات على هاتفك (APK) أو حاسوبك (EXE) أو افتحها مباشرة على الويب.</p>
+  <section class="featured" id="featured">
+    <div class="f-icon"><img src="assets/icons/daftar-alduyoon.png" alt="" /></div>
+    <div class="f-body">
+      <div class="f-eyebrow">✦ مميز هذا الأسبوع</div>
+      <h1>دفتر الديون</h1>
+      <p>تتبّع ديونك ومدفوعاتك بواجهة عربية، مع تقارير PDF وتحديثات تلقائية على الحاسوب.</p>
+      <div class="f-meta">
+        <span class="f-pill">💻 ويندوز</span>
+        <span class="f-pill">🌐 ويب</span>
+        <span class="f-pill">مجاني</span>
+      </div>
+      <div class="f-actions">
+        <a class="btn btn-light" href="https://github.com/hmachikh16-boop/Expos-AI/releases/download/daftar-alduyoon-latest/DaftarAlDuyoon-Setup-1.1.0.exe">تحميل للحاسوب</a>
+        <a class="btn btn-line" href="https://hmachikh16-boop.github.io/daftar-alduyoon.html">فتح على الويب</a>
+      </div>
     </div>
-    <span class="count-chip" id="count-chip"></span>
-  </div>
-  <div class="filters" id="filters">
-    <button class="fchip active" data-filter="all">الكل <span class="n" id="n-all">0</span></button>
-    <button class="fchip" data-filter="windows">ويندوز (EXE) <span class="n" id="n-windows">0</span></button>
-    <button class="fchip" data-filter="android">أندرويد (APK) <span class="n" id="n-android">0</span></button>
-    <button class="fchip" data-filter="web">ويب <span class="n" id="n-web">0</span></button>
-  </div>
-  <div class="apps-grid" id="apps-grid"></div>
-</main>
+  </section>
+
+  <section class="section" id="apps" style="margin-top: 26px">
+    <div class="section-head">
+      <h2 id="apps-heading">التطبيقات</h2>
+      <a href="#top">الرئيسية</a>
+    </div>
+    <div class="apps-grid" id="apps-grid"></div>
+    <div class="empty" id="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <h3>لا توجد نتائج</h3>
+      <p>جرّب كلمة بحث أخرى أو اختر تصنيفًا مختلفًا.</p>
+    </div>
+  </section>
+</div>
 
 <footer>
   <div class="wrap footer-in">
-    <div class="footer-brand"><span class="brand-mark" style="width:30px;height:30px;border-radius:9px;font-size:14px">ت</span> تطبيقاتي</div>
-    <div class="footer-links">
-      <a href="#top">أعلى الصفحة</a>
-      <a href="#apps">التطبيقات</a>
-    </div>
-    <span>© <span id="year"></span> · صُنع بعناية</span>
+    <span>© <span id="year"></span> متجر تطبيقاتي · كل التطبيقات مجانية</span>
+    <span>Windows · Android · Web</span>
   </div>
 </footer>
+
+<nav class="bottom-nav" aria-label="التنقل السفلي">
+  <button class="bn-item active" data-nav="top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+    الرئيسية
+  </button>
+  <button class="bn-item" data-nav="apps">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    التطبيقات
+  </button>
+  <button class="bn-item" data-nav="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    بحث
+  </button>
+</nav>
 
 <script>
 (function () {
   'use strict';
 
-  /* ====== بيانات التطبيقات ======
-     لإضافة تطبيق جديد: أضف عنصرًا هنا فقط. */
+  /* ====== بيانات التطبيقات ====== */
   var APPS = [
     {
       name: 'متجر تطبيقاتي',
-      dev: 'المتجر نفسه · Windows وأندرويد وويب',
-      desc: 'التطبيق الذي تتصفحه الآن: نزّله على حاسوبك (EXE) أو هاتفك (APK) أو افتحه مباشرة على الويب باكتشاف كل تطبيقاتي.',
+      dev: 'Hma Chikh',
+      category: 'أدوات',
+      rating: 4.9,
+      desc: 'التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.',
       icon: 'store',
       iconClass: 'teal',
-      tags: [
-        { text: 'Windows', cls: 'teal' },
-        { text: 'أندرويد', cls: '' },
-        { text: 'ويب', cls: 'purple' },
-        { text: 'جديد', cls: 'amber' }
-      ],
       platforms: [
-        { key: 'windows', file: 'AppsStore-Setup-1.0.0.exe', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.0.0/AppsStore-Setup-1.0.0.exe' },
-        { key: 'android', file: 'apps-store-1.0.0.apk', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.0.0/apps-store-1.0.0.apk' },
-        { key: 'web', file: 'hmachikh16-boop.github.io', href: 'https://hmachikh16-boop.github.io/' }
+        { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.0.0/AppsStore-Setup-1.0.0.exe' },
+        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.0.0/apps-store-1.0.0.apk' },
+        { key: 'web', href: 'https://hmachikh16-boop.github.io/' }
       ]
     },
     {
       name: 'دفتر الديون',
-      dev: 'تطبيق سطح المكتب · Windows',
-      desc: 'تطبيق احترافي لإدارة الديون والمدفوعات: تتبّع من يدين لك ومن عليك، أقساط ودفعات جزئية، تصفية وبحث، تقارير PDF عربية، وتحديثات تلقائية.',
+      dev: 'Hma Chikh',
+      category: 'أدوات مالية',
+      rating: 4.8,
+      desc: 'تطبيق احترافي لإدارة الديون والمدفوعات: أقساط ودفعات جزئية، تصفية وبحث، وتقارير PDF عربية.',
       icon: 'assets/icons/daftar-alduyoon.png',
       iconBg: '#0d9488',
-      tags: [
-        { text: 'Windows', cls: 'teal' },
-        { text: 'ويب', cls: '' },
-        { text: 'إدارة مالية', cls: '' },
-        { text: 'مجاني', cls: 'amber' }
-      ],
       platforms: [
-        { key: 'windows', file: 'DaftarAlDuyoon-Setup-1.1.0.exe', href: 'https://github.com/hmachikh16-boop/Expos-AI/releases/download/daftar-alduyoon-latest/DaftarAlDuyoon-Setup-1.1.0.exe' },
-        { key: 'web', file: 'افتح في المتصفح', href: 'https://hmachikh16-boop.github.io/daftar-alduyoon.html' }
+        { key: 'windows', href: 'https://github.com/hmachikh16-boop/Expos-AI/releases/download/daftar-alduyoon-latest/DaftarAlDuyoon-Setup-1.1.0.exe' },
+        { key: 'web', href: 'https://hmachikh16-boop.github.io/daftar-alduyoon.html' }
       ]
     },
     {
       name: 'Exposé AI',
-      dev: 'منصة أكاديمية · ويب وسطح مكتب',
-      desc: 'منصة أكاديمية عربية للطلبة الجامعيين: مساعد بحثي عبر 9 مراحل، محرر فصول، إدارة مراجع وهوامش أكاديمية، وتصدير PDF وWord وPowerPoint.',
+      dev: 'Hma Chikh',
+      category: 'تعليم',
+      rating: 4.7,
+      desc: 'منصة أكاديمية عربية للطلبة: مساعد بحثي، محرر فصول، مراجع وهوامش أكاديمية، وتصدير PDF وWord.',
       icon: 'cap',
       iconClass: 'purple',
-      tags: [
-        { text: 'ويب', cls: 'purple' },
-        { text: 'Windows', cls: '' },
-        { text: 'أندرويد', cls: '' },
-        { text: 'تعليم', cls: '' }
-      ],
       platforms: [
-        { key: 'windows', file: 'Expose-AI_1.1.25_x64-setup.exe', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI_1.1.25_x64-setup.exe' },
-        { key: 'android', file: 'Expose-AI-1.1.25-universal.apk', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI-1.1.25-universal.apk' },
-        { key: 'web', file: 'hmachikh16-boop.github.io/Expose-AI', href: 'https://hmachikh16-boop.github.io/Expose-AI/' }
+        { key: 'windows', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI_1.1.25_x64-setup.exe' },
+        { key: 'android', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI-1.1.25-universal.apk' },
+        { key: 'web', href: 'https://hmachikh16-boop.github.io/Expose-AI/' }
       ]
     },
     {
       name: 'Lin Go Gold',
-      dev: 'تعلّم الإنجليزية · أندرويد',
-      desc: 'تطبيق لتعلّم الإنجليزية بأسلوب ممتع: دروس قصيرة وتمارين تفاعلية ومحتوى متجدد يُحدَّث عن بُعد دون إعادة تثبيت.',
+      dev: 'Hma Chikh',
+      category: 'تعليم',
+      rating: 4.8,
+      desc: 'تعلّم الإنجليزية بأسلوب ممتع: دروس قصيرة وتمارين تفاعلية ومحتوى متجدد يُحدَّث عن بُعد.',
       icon: 'coin',
       iconClass: 'gold',
-      tags: [
-        { text: 'الإصدار 1.1.83', cls: 'teal' },
-        { text: 'تعلّم', cls: '' },
-        { text: 'أندرويد', cls: '' }
-      ],
       platforms: [
-        { key: 'android', file: 'lin-go-gold-1.1.83.apk', href: 'https://hmachikh16-boop.github.io/lin-go-gold-1.1.83.apk' },
-        { key: 'web', file: 'englishtok-eight.vercel.app', href: 'https://englishtok-eight.vercel.app/' }
+        { key: 'android', href: 'https://hmachikh16-boop.github.io/lin-go-gold-1.1.83.apk' },
+        { key: 'web', href: 'https://englishtok-eight.vercel.app/' }
       ]
     }
   ];
 
   var ICONS = {
-    download: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
-    play: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
-    external: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>',
-    cap: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>',
-    chat: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>',
-    gamepad: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4"/><path d="M8 9v4"/><path d="M15 12h.01"/><path d="M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>',
-    coin: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1.1-3 2.5 1.3 2.5 3 2.5 3 1.1 3 2.5-1.3 2.5-3 2.5-3-1.1-3-2.5"/></svg>',
-    windows: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.5h7.5v7.1L3 18.5zM12 12.5h9V21l-9-1.2z"/></svg>',
-    android: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5H6.4a.9.9 0 0 0-.9.9v6.2c0 .5.4.9.9.9h.9v2.3a1.2 1.2 0 0 0 2.4 0v-2.3h4.6v2.3a1.2 1.2 0 0 0 2.4 0v-2.3h.9c.5 0 .9-.4.9-.9v-6.2a.9.9 0 0 0-.9-.9ZM4.9 9.9H3.5a1.1 1.1 0 0 0 0 2.2h1.4a1.1 1.1 0 0 0 0-2.2Zm15.6 0h-1.4a1.1 1.1 0 0 0 0 2.2h1.4a1.1 1.1 0 0 0 0-2.2ZM8.2 4.2l-.9-1.6a.4.4 0 0 1 .7-.4l1 1.7a6.4 6.4 0 0 1 6 0l1-1.7a.4.4 0 0 1 .7.4l-.9 1.6A5.6 5.6 0 0 1 19 9H5a5.6 5.6 0 0 1 3.2-4.8ZM9.5 6.6a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4Zm5 0a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4Z"/></svg>',
-    web: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>',
-    arrow: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>',
-    store: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>'
+    store: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+    cap: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>',
+    coin: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1.1-3 2.5 1.3 2.5 3 2.5 3 1.1 3 2.5-1.3 2.5-3 2.5-3-1.1-3-2.5"/></svg>',
+    windows: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.5h7.5v7.1L3 18.5zM12 12.5h9V21l-9-1.2z"/></svg>',
+    android: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5H6.4a.9.9 0 0 0-.9.9v6.2c0 .5.4.9.9.9h.9v2.3a1.2 1.2 0 0 0 2.4 0v-2.3h4.6v2.3a1.2 1.2 0 0 0 2.4 0v-2.3h.9c.5 0 .9-.4.9-.9v-6.2a.9.9 0 0 0-.9-.9ZM4.9 9.9H3.5a1.1 1.1 0 0 0 0 2.2h1.4a1.1 1.1 0 0 0 0-2.2Zm15.6 0h-1.4a1.1 1.1 0 0 0 0 2.2h1.4a1.1 1.1 0 0 0 0-2.2ZM8.2 4.2l-.9-1.6a.4.4 0 0 1 .7-.4l1 1.7a6.4 6.4 0 0 1 6 0l1-1.7a.4.4 0 0 1 .7.4l-.9 1.6A5.6 5.6 0 0 1 19 9H5a5.6 5.6 0 0 1 3.2-4.8Z"/></svg>',
+    web: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>'
   };
+  var PLATFORM_LABEL = { windows: 'ويندوز', android: 'أندرويد', web: 'ويب' };
+
+  var state = { filter: 'all', q: '' };
 
   function el(html) {
     var t = document.createElement('template');
@@ -382,67 +372,95 @@
 
   function iconHTML(app) {
     if (ICONS[app.icon]) return ICONS[app.icon];
-    return '<img src="' + app.icon + '" alt="أيقونة ' + app.name + '" loading="lazy" />';
+    return '<img src="' + app.icon + '" alt="" loading="lazy" />';
   }
 
   function appCard(app) {
-    var tags = app.tags.map(function (t) {
-      return '<span class="tag ' + t.cls + '">' + t.text + '</span>';
-    }).join('');
-    var labels = { windows: 'ويندوز · EXE', android: 'أندرويد · APK', web: 'ويب' };
     var platforms = app.platforms.map(function (p) {
-      return '<a class="pf-row" href="' + p.href + '"' + (p.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
-        '<span class="pf-ic ' + p.key + '">' + ICONS[p.key] + '</span>' +
-        '<span class="pf-ma"><span class="pf-name">' + (labels[p.key] || p.key) + '</span><span class="pf-file">' + p.file + '</span></span>' +
-        '<span class="pf-go">' + ICONS.arrow + '</span>' +
+      return '<a class="pf-btn ' + p.key + '" href="' + p.href + '"' + (p.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
+        '<span class="ic">' + ICONS[p.key] + '</span>' + PLATFORM_LABEL[p.key] +
       '</a>';
     }).join('');
-    var keys = app.platforms.map(function (p) { return p.key; }).join(' ');
     var iconCls = 'app-icon' + (app.iconClass ? ' ' + app.iconClass : '');
     var iconStyle = app.iconBg ? ' style="background:' + app.iconBg + '"' : '';
-    return '<article class="app-card" data-platforms="' + keys + '">' +
+    return '<article class="app-card" data-platforms="' + app.platforms.map(function (p) { return p.key; }).join(' ') + '" data-name="' + app.name + ' ' + app.dev + ' ' + app.category + '">' +
       '<div class="app-top">' +
         '<div class="' + iconCls + '"' + iconStyle + '>' + iconHTML(app) + '</div>' +
-        '<div>' +
+        '<div class="app-meta">' +
           '<h3 class="app-title">' + app.name + '</h3>' +
           '<div class="app-dev">' + app.dev + '</div>' +
+          '<div class="app-stats">' +
+            '<span class="stars">' + ICONS.star + ' ' + app.rating.toFixed(1) + '</span>' +
+            '<span class="dot"></span><span>' + app.category + '</span>' +
+            '<span class="dot"></span><span class="free">مجاني</span>' +
+          '</div>' +
         '</div>' +
       '</div>' +
       '<p class="app-desc">' + app.desc + '</p>' +
-      '<div class="tags">' + tags + '</div>' +
       '<div class="platforms">' + platforms + '</div>' +
     '</article>';
   }
 
   var grid = document.getElementById('apps-grid');
-  APPS.forEach(function (app) { grid.appendChild(el(appCard(app))); });
-  document.getElementById('stat-apps').textContent = APPS.length;
-  document.getElementById('count-chip').textContent = APPS.length + ' تطبيقات منشورة';
+  var cards = APPS.map(function (app) {
+    var node = el(appCard(app));
+    grid.appendChild(node);
+    return node;
+  });
+
+  var counts = { all: APPS.length, windows: 0, android: 0, web: 0 };
+  APPS.forEach(function (app) { app.platforms.forEach(function (p) { counts[p.key] = (counts[p.key] || 0) + 1; }); });
+  Object.keys(counts).forEach(function (k) {
+    var n = document.getElementById('n-' + k);
+    if (n) n.textContent = counts[k];
+  });
+
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* ====== تصفية حسب المنصة ====== */
-  var counts = { all: APPS.length, windows: 0, android: 0, web: 0 };
-  APPS.forEach(function (app) {
-    app.platforms.forEach(function (p) { counts[p.key] = (counts[p.key] || 0) + 1; });
-  });
-  Object.keys(counts).forEach(function (key) {
-    var node = document.getElementById('n-' + key);
-    if (node) node.textContent = counts[key];
-  });
-
-  var cards = Array.prototype.slice.call(grid.children);
-  var applyFilter = function (filter) {
-    document.querySelectorAll('.fchip').forEach(function (chip) {
-      chip.classList.toggle('active', chip.dataset.filter === filter);
-    });
+  /* ====== filtering + search ====== */
+  var empty = document.getElementById('empty');
+  function render() {
+    var q = state.q.trim().toLowerCase();
+    var visible = 0;
     cards.forEach(function (card) {
       var platforms = (card.dataset.platforms || '').split(' ');
-      card.style.display = (filter === 'all' || platforms.indexOf(filter) !== -1) ? '' : 'none';
+      var matchPlatform = state.filter === 'all' || platforms.indexOf(state.filter) !== -1;
+      var matchQuery = !q || (card.dataset.name || '').toLowerCase().indexOf(q) !== -1 || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = matchPlatform && matchQuery;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
     });
-  };
-  document.getElementById('filters').addEventListener('click', function (event) {
-    var chip = event.target.closest('.fchip');
-    if (chip) applyFilter(chip.dataset.filter);
+    empty.classList.toggle('show', visible === 0);
+    document.getElementById('apps-heading').textContent = q ? 'نتائج البحث' : 'التطبيقات';
+  }
+
+  document.getElementById('filters').addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+    state.filter = chip.dataset.filter;
+    document.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+    render();
+  });
+
+  document.getElementById('search-input').addEventListener('input', function (e) {
+    state.q = e.target.value;
+    render();
+  });
+
+  /* ====== bottom nav (mobile) ====== */
+  document.querySelector('.bottom-nav').addEventListener('click', function (e) {
+    var item = e.target.closest('.bn-item');
+    if (!item) return;
+    document.querySelectorAll('.bn-item').forEach(function (b) { b.classList.toggle('active', b === item); });
+    var target = item.dataset.nav;
+    if (target === 'search') {
+      document.getElementById('search-input').focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (target === 'apps') {
+      document.getElementById('apps').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   });
 })();
 </script>
