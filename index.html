@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>تطبيقاتي — كل تطبيقاتي في مكان واحد</title>
+<meta name="description" content="مكتبة عامة لكل التطبيقات التي أنشأتها: تطبيقات سطح المكتب وتطبيقات ويب، مع روابط التنزيل والتجربة المباشرة." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='bold' text-anchor='middle' fill='white' font-family='Tahoma'%3E%D8%AA%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f5f9;
+    --surface: #ffffff;
+    --ink: #0e1726;
+    --muted: #64748b;
+    --line: #e4e9f2;
+    --primary: #0d9488;
+    --primary-ink: #0f766e;
+    --navy: #0b1322;
+    --amber: #d97706;
+    --purple: #7c3aed;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 30px rgba(15, 23, 42, .06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgba(13, 148, 136, .25); }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== Header ===== */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 19, 34, .92);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .header-in { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 11px;
+    background: linear-gradient(135deg, #14b8a6, #0f766e);
+    display: grid; place-items: center; color: #fff;
+    font-weight: 800; font-size: 17px;
+    box-shadow: 0 6px 18px rgba(13, 148, 136, .35);
+  }
+  .brand small { display: block; font-weight: 500; font-size: 10.5px; opacity: .55; line-height: 1; margin-top: 2px; }
+  nav.top { display: flex; gap: 6px; }
+  nav.top a {
+    padding: 7px 13px; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: #94a3b8; transition: .15s;
+  }
+  nav.top a:hover { background: rgba(255,255,255,.06); color: #fff; }
+  nav.top a.cta { background: rgba(20, 184, 166, .14); color: #5eead4; }
+
+  /* ===== Hero ===== */
+  .hero {
+    background:
+      radial-gradient(700px 320px at 85% -10%, rgba(20, 184, 166, .28), transparent 65%),
+      radial-gradient(500px 260px at 10% 110%, rgba(124, 58, 237, .18), transparent 60%),
+      var(--navy);
+    color: #fff;
+    padding: 72px 0 88px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+    pointer-events: none;
+  }
+  .hero-in { position: relative; z-index: 1; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(20, 184, 166, .12); border: 1px solid rgba(20, 184, 166, .3);
+    color: #5eead4; font-size: 12px; font-weight: 700;
+    padding: 5px 13px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .eyebrow .pulse { width: 7px; height: 7px; border-radius: 50%; background: #2dd4bf; box-shadow: 0 0 0 4px rgba(45, 212, 191, .15); }
+  .hero h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 800; margin: 0 0 12px; line-height: 1.35; letter-spacing: -.5px; }
+  .hero h1 em { font-style: normal; color: #2dd4bf; }
+  .hero p { color: #94a3b8; font-size: clamp(14px, 2vw, 16.5px); max-width: 640px; margin: 0 0 28px; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 34px; margin-top: 42px; flex-wrap: wrap; }
+  .hstat b { font-size: 26px; font-weight: 800; display: block; line-height: 1.2; color: #fff; }
+  .hstat span { color: #94a3b8; font-size: 12px; font-weight: 500; }
+
+  /* ===== Buttons ===== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid transparent; border-radius: 12px;
+    padding: 9px 18px; font: inherit; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: .15s; white-space: nowrap;
+  }
+  .btn svg { flex-shrink: 0; }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 18px rgba(13, 148, 136, .3); }
+  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: #e2e8f0; border-color: rgba(255,255,255,.18); }
+  .btn-outline:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.3); }
+  .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .btn-soft { background: rgba(13, 148, 136, .1); color: var(--primary-ink); }
+  .btn-soft:hover { background: rgba(13, 148, 136, .16); }
+  .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 9px; }
+
+  /* ===== Apps section ===== */
+  main { padding: 56px 0 80px; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .section-head h2 { font-size: 24px; font-weight: 800; margin: 0; }
+  .section-head p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+  .count-chip {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 14px; font-size: 12.5px; font-weight: 700; color: var(--muted);
+  }
+
+  .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+
+  .app-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: var(--shadow); padding: 22px;
+    display: flex; flex-direction: column; gap: 14px;
+    transition: transform .18s, box-shadow .18s;
+  }
+  .app-card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(15,23,42,.04), 0 18px 44px rgba(15,23,42,.1); }
+  .app-top { display: flex; gap: 14px; align-items: flex-start; }
+  .app-icon {
+    width: 60px; height: 60px; border-radius: 16px; flex-shrink: 0;
+    display: grid; place-items: center; overflow: hidden;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, .16);
+  }
+  .app-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .app-icon.purple { background: linear-gradient(160deg, #8b5cf6, #6d28d9); }
+  .app-icon.blue { background: linear-gradient(160deg, #3b82f6, #1d4ed8); }
+  .app-icon.orange { background: linear-gradient(160deg, #f97316, #c2410c); }
+  .app-icon.gold { background: linear-gradient(160deg, #fbbf24, #b45309); }
+  .app-title { font-size: 17.5px; font-weight: 800; margin: 2px 0 3px; line-height: 1.3; }
+  .app-dev { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .app-desc { color: var(--muted); font-size: 13.5px; margin: 0; flex: 1; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    background: #f1f5f9; color: #475569;
+  }
+  .tag.teal { background: rgba(13, 148, 136, .1); color: var(--primary-ink); }
+  .tag.purple { background: rgba(124, 58, 237, .1); color: var(--purple); }
+  .tag.amber { background: rgba(217, 119, 6, .1); color: var(--amber); }
+  .app-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+  .app-actions .spacer { flex: 1; }
+
+  /* ===== Footer ===== */
+  footer { background: var(--navy); color: #94a3b8; padding: 40px 0; font-size: 13px; }
+  .footer-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .footer-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; }
+  footer a:hover { color: #fff; }
+  .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 640px) {
+    nav.top a:not(.cta) { display: none; }
+    .hero { padding: 48px 0 64px; }
+    .apps-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">ت</span>
+      <span>تطبيقاتي<small>كل تطبيقاتي في مكان واحد</small></span>
+    </a>
+    <nav class="top">
+      <a href="#apps">التطبيقات</a>
+      <a href="https://github.com/hmachikh16-boop" target="_blank" rel="noopener">GitHub</a>
+      <a class="cta" href="#apps">تصفّح الآن</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <span class="eyebrow"><span class="pulse"></span> مكتبة عامة · تحديث مستمر</span>
+    <h1>كل <em>تطبيقاتي</em> في مكان واحد</h1>
+    <p>
+      تطبيقات سطح مكتب وتطبيقات ويب صنعتها بنفسي: أدوات عملية بواجهة عربية كاملة وتصميم نظيف.
+      نزّل التطبيق لجهازك أو جرّبه مباشرة من المتصفح دون تثبيت.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#apps">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        تصفّح التطبيقات
+      </a>
+      <a class="btn btn-outline" href="https://github.com/hmachikh16-boop" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></svg>
+        حسابي على GitHub
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b id="stat-apps">2</b><span>تطبيقات منشورة</span></div>
+      <div class="hstat"><b>100%</b><span>مجانية للاستخدام</span></div>
+      <div class="hstat"><b>عربي</b><span>واجهة بالكامل</span></div>
+      <div class="hstat"><b>Windows</b><span>+ نسخة ويب</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="apps">
+  <div class="section-head">
+    <div>
+      <h2>التطبيقات</h2>
+      <p>اضغط على أي تطبيق لتنزيله أو لتجربته فورًا في المتصفح.</p>
+    </div>
+    <span class="count-chip" id="count-chip"></span>
+  </div>
+  <div class="apps-grid" id="apps-grid"></div>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div class="footer-brand"><span class="brand-mark" style="width:30px;height:30px;border-radius:9px;font-size:14px">ت</span> تطبيقاتي</div>
+    <div class="footer-links">
+      <a href="https://github.com/hmachikh16-boop" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/hmachikh16-boop/Expos-AI" target="_blank" rel="noopener">المستودع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+    <span>© <span id="year"></span> · صُنع بعناية</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ====== بيانات التطبيقات ======
+     لإضافة تطبيق جديد: أضف عنصرًا هنا فقط. */
+  var APPS = [
+    {
+      name: 'دفتر الديون',
+      dev: 'تطبيق سطح المكتب · Windows',
+      desc: 'تطبيق احترافي لإدارة الديون والمدفوعات: تتبّع من يدين لك ومن عليك، أقساط ودفعات جزئية، تصفية وبحث، تقارير PDF عربية، وتحديثات تلقائية.',
+      icon: 'assets/icons/daftar-alduyoon.png',
+      iconBg: '#0d9488',
+      tags: [
+        { text: 'Windows', cls: 'teal' },
+        { text: 'ويب', cls: '' },
+        { text: 'إدارة مالية', cls: '' },
+        { text: 'مجاني', cls: 'amber' }
+      ],
+      actions: [
+        { label: 'تنزيل للويندوز', href: 'https://github.com/hmachikh16-boop/Expos-AI/releases/download/daftar-alduyoon-latest/DaftarAlDuyoon-Setup-1.1.0.exe', cls: 'btn-primary', icon: 'download' },
+        { label: 'جرّبه في المتصفح', href: 'daftar-alduyoon.html', cls: 'btn-soft', icon: 'play' }
+      ],
+      links: [
+        { label: 'الكود المصدري', href: 'https://github.com/hmachikh16-boop/Expos-AI/tree/main/daftar-alduyoon' }
+      ]
+    },
+    {
+      name: 'Exposé AI',
+      dev: 'منصة أكاديمية · ويب وسطح مكتب',
+      desc: 'منصة أكاديمية عربية للطلبة الجامعيين: مساعد بحثي عبر 9 مراحل، محرر فصول، إدارة مراجع وهوامش أكاديمية، وتصدير PDF وWord وPowerPoint.',
+      icon: 'cap',
+      iconClass: 'purple',
+      tags: [
+        { text: 'ويب', cls: 'purple' },
+        { text: 'Windows', cls: '' },
+        { text: 'أندرويد', cls: '' },
+        { text: 'تعليم', cls: '' }
+      ],
+      actions: [
+        { label: 'تنزيل للويندوز', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI_1.1.25_x64-setup.exe', cls: 'btn-primary', icon: 'download' },
+        { label: 'تطبيق أندرويد', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI-1.1.25-universal.apk', cls: 'btn-soft', icon: 'download' },
+        { label: 'الموقع', href: 'https://hmachikh16-boop.github.io/Expose-AI/', cls: 'btn-soft', icon: 'play' }
+      ],
+      links: [
+        { label: 'المستودع', href: 'https://github.com/hmachikh16-boop/Expose-AI' }
+      ]
+    },
+    {
+      name: 'EnglishTok',
+      dev: 'تعلّم الإنجليزية · ويب وأندرويد',
+      desc: 'منصة تفاعلية لتعلّم الإنجليزية: دروس وشروحات وتمارين، مع تطبيق أندرويد مصمم كتجربة مشاهدة سلسة للتعلّم اليومي.',
+      icon: 'chat',
+      iconClass: 'blue',
+      tags: [
+        { text: 'أندرويد', cls: '' },
+        { text: 'ويب', cls: '' },
+        { text: 'تعلّم الإنجليزية', cls: '' }
+      ],
+      actions: [
+        { label: 'الموقع الرسمي', href: 'https://englishtok-eight.vercel.app/download', cls: 'btn-primary', icon: 'play' },
+        { label: 'تحميل APK', href: 'https://github.com/hmachikh16-boop/englishtok/releases/download/clean-v1.4.0/lingo_gold_clean.apk', cls: 'btn-soft', icon: 'download' }
+      ],
+      links: [
+        { label: 'المستودع', href: 'https://github.com/hmachikh16-boop/englishtok' }
+      ]
+    },
+    {
+      name: 'ساحة نوفا',
+      dev: 'لعبة · أندرويد',
+      desc: 'لعبة أرينا عربية 3 ضد 3 مستقلة: معارك جماعية سريعة بروح عربية، تصميم أصيل وواجهة كاملة بالعربية.',
+      icon: 'gamepad',
+      iconClass: 'orange',
+      tags: [
+        { text: 'لعبة', cls: '' },
+        { text: 'أندرويد', cls: '' },
+        { text: 'مجاني', cls: 'amber' }
+      ],
+      actions: [
+        { label: 'تحميل APK', href: 'https://github.com/hmachikh16-boop/nova-arena/releases/download/v1.1.0/nova-arena.apk', cls: 'btn-primary', icon: 'download' }
+      ],
+      links: [
+        { label: 'المستودع', href: 'https://github.com/hmachikh16-boop/nova-arena' }
+      ]
+    },
+    {
+      name: 'Lingo Gold',
+      dev: 'تعلّم الإنجليزية · أندرويد',
+      desc: 'تطبيق لتعلّم الإنجليزية بأسلوب ممتع: دروس قصيرة وتمارين تفاعلية ومحتوى متجدد يُحدَّث عن بُعد دون إعادة تثبيت.',
+      icon: 'coin',
+      iconClass: 'gold',
+      tags: [
+        { text: 'تعلّم', cls: '' },
+        { text: 'أندرويد', cls: '' }
+      ],
+      actions: [],
+      links: [
+        { label: 'المستودع', href: 'https://github.com/hmachikh16-boop/lingo-gold' }
+      ]
+    }
+  ];
+
+  var ICONS = {
+    download: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
+    play: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+    external: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>',
+    cap: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>',
+    chat: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>',
+    gamepad: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4"/><path d="M8 9v4"/><path d="M15 12h.01"/><path d="M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>',
+    coin: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1.1-3 2.5 1.3 2.5 3 2.5 3 1.1 3 2.5-1.3 2.5-3 2.5-3-1.1-3-2.5"/></svg>'
+  };
+
+  function el(html) {
+    var t = document.createElement('template');
+    t.innerHTML = html.trim();
+    return t.content.firstElementChild;
+  }
+
+  function iconHTML(app) {
+    if (ICONS[app.icon]) return ICONS[app.icon];
+    return '<img src="' + app.icon + '" alt="أيقونة ' + app.name + '" loading="lazy" />';
+  }
+
+  function appCard(app) {
+    var tags = app.tags.map(function (t) {
+      return '<span class="tag ' + t.cls + '">' + t.text + '</span>';
+    }).join('');
+    var actions = app.actions.map(function (a) {
+      return '<a class="btn ' + a.cls + '" href="' + a.href + '"' + (a.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' + (ICONS[a.icon] || '') + a.label + '</a>';
+    }).join('');
+    var links = app.links.map(function (l) {
+      return '<a class="btn btn-ghost btn-sm" href="' + l.href + '" target="_blank" rel="noopener">' + l.label + ' ' + ICONS.external + '</a>';
+    }).join('');
+    var iconCls = 'app-icon' + (app.iconClass ? ' ' + app.iconClass : '');
+    var iconStyle = app.iconBg ? ' style="background:' + app.iconBg + '"' : '';
+    return '<article class="app-card">' +
+      '<div class="app-top">' +
+        '<div class="' + iconCls + '"' + iconStyle + '>' + iconHTML(app) + '</div>' +
+        '<div>' +
+          '<h3 class="app-title">' + app.name + '</h3>' +
+          '<div class="app-dev">' + app.dev + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="app-desc">' + app.desc + '</p>' +
+      '<div class="tags">' + tags + '</div>' +
+      '<div class="app-actions">' + actions + '<div class="spacer"></div>' + links + '</div>' +
+    '</article>';
+  }
+
+  var grid = document.getElementById('apps-grid');
+  APPS.forEach(function (app) { grid.appendChild(el(appCard(app))); });
+  document.getElementById('stat-apps').textContent = APPS.length;
+  document.getElementById('count-chip').textContent = APPS.length + ' تطبيقات منشورة';
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
