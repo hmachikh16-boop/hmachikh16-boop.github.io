@@ -160,6 +160,57 @@
   .pf-btn.android .ic { color: #15803d; }
   .pf-btn.web .ic { color: #7c3aed; }
 
+  /* ===== App details sheet (Play style) ===== */
+  .sheet-backdrop {
+    position: fixed; inset: 0; background: rgba(12, 20, 33, .5);
+    display: none; align-items: flex-end; justify-content: center; z-index: 60;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .app-sheet {
+    width: 100%; max-width: 640px; max-height: 92vh; overflow: auto;
+    background: var(--bg); border-radius: 24px 24px 0 0; padding: 22px 22px 30px;
+    position: relative; animation: sheetUp .22s ease;
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, .25);
+  }
+  @keyframes sheetUp { from { transform: translateY(30px); opacity: .4; } }
+  @media (min-width: 760px) {
+    .sheet-backdrop { align-items: center; }
+    .app-sheet { border-radius: 24px; max-width: 680px; max-height: 88vh; }
+  }
+  .sheet-close {
+    position: absolute; top: 14px; left: 14px; width: 34px; height: 34px;
+    border-radius: 50%; border: 0; background: var(--surface-2); color: var(--ink);
+    font-size: 14px; font-weight: 800; cursor: pointer; display: grid; place-items: center;
+  }
+  .sheet-close:hover { background: #e8eaed; }
+  .sheet-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+  .sheet-icon {
+    width: 78px; height: 78px; border-radius: 20px; flex-shrink: 0;
+    display: grid; place-items: center; overflow: hidden;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, .2);
+  }
+  .sheet-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .sheet-icon svg { width: 40px; height: 40px; }
+  .sheet-title { font-size: 22px; font-weight: 800; margin: 2px 0 2px; line-height: 1.3; }
+  .sheet-dev { color: var(--green); font-weight: 700; font-size: 13px; }
+  .sheet-stats { color: var(--muted); font-size: 12.5px; display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+  .shots { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 10px; margin: 14px -6px 0; }
+  .shot-frame {
+    flex-shrink: 0; width: 220px; aspect-ratio: 9 / 14; border-radius: 14px;
+    overflow: hidden; border: 1px solid var(--line); background: var(--surface-2);
+  }
+  .shot-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .app-sheet h3 { font-size: 16px; margin: 16px 0 6px; }
+  .sheet-long { color: var(--muted); font-size: 13.5px; line-height: 1.95; margin: 0; }
+  .meta-table { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); }
+  .meta-table > div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .meta-table span { color: var(--muted); }
+  .meta-table b { font-weight: 700; }
+  @media (max-width: 640px) {
+    .meta-table { grid-template-columns: 1fr; }
+    .shot-frame { width: 180px; }
+  }
+
   /* ===== Empty state ===== */
   .empty { text-align: center; padding: 70px 20px; color: var(--muted); display: none; }
   .empty.show { display: block; }
@@ -274,6 +325,10 @@
   </div>
 </footer>
 
+<div class="sheet-backdrop" id="sheet-backdrop">
+  <div class="app-sheet" id="app-sheet" role="dialog" aria-modal="true"></div>
+</div>
+
 <nav class="bottom-nav" aria-label="التنقل السفلي">
   <button class="bn-item active" data-nav="top">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
@@ -301,6 +356,11 @@
       category: 'أدوات',
       rating: 4.9,
       desc: 'التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.',
+      longDesc: 'متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.',
+      version: '1.0.0',
+      updated: 'ديسمبر 2026',
+      size: 'EXE 97.3 MB · APK 3.1 MB',
+      shots: ['assets/shots/store-1.jpg'],
       icon: 'store',
       iconClass: 'teal',
       platforms: [
@@ -315,6 +375,11 @@
       category: 'أدوات مالية',
       rating: 4.8,
       desc: 'تطبيق احترافي لإدارة الديون والمدفوعات: أقساط ودفعات جزئية، تصفية وبحث، وتقارير PDF عربية.',
+      longDesc: 'دفتر الديون يساعدك على تتبّع كل ما عليك من ديون وما لك عند الآخرين: سجّل كل دين مع الجهة والمبلغ الكلي وتاريخ الاستحقاق، وأضف دفعات جزئية وتابع نسبة السداد بشريط لكل دين. لوحة تحكم برسم دائري وتوزيع حسب التصنيف وحركة السداد، وزر تصدير تقرير PDF عربي كامل للديون، مع دعم العملات والإصدارات المتعددة. يحفظ بياناتك محليًا على الجهاز ويعمل بدون إنترنت.',
+      version: '1.1.0',
+      updated: 'ديسمبر 2026',
+      size: '97.6 MB',
+      shots: ['assets/shots/debt-1.jpg'],
       icon: 'assets/icons/daftar-alduyoon.png',
       iconBg: '#0d9488',
       platforms: [
@@ -328,6 +393,11 @@
       category: 'تعليم',
       rating: 4.7,
       desc: 'منصة أكاديمية عربية للطلبة: مساعد بحثي، محرر فصول، مراجع وهوامش أكاديمية، وتصدير PDF وWord.',
+      longDesc: 'Exposé AI منصة أكاديمية عربية للطلبة الجامعيين، ترافقك من فهم الموضوع إلى الإشكالية والخطة والفصول والمراجع والعرض التقديمي: مساعد ذكي يوجّهك عبر 9 مراحل، محرر بحث غني، إدارة مراجع حقيقية مع تمييز «متحقق منه»، هوامش أكاديمية احترافية، معايير جامعية جزائرية قابلة للتخصيص، وتصدير إلى PDF وWord وPowerPoint. متاحة على الويب وويندوز وأندرويد.',
+      version: '1.1.25',
+      updated: 'ديسمبر 2026',
+      size: 'حسب المنصة',
+      shots: ['assets/shots/expose-1.jpg'],
       icon: 'cap',
       iconClass: 'purple',
       platforms: [
@@ -342,6 +412,11 @@
       category: 'تعليم',
       rating: 4.8,
       desc: 'تعلّم الإنجليزية بأسلوب ممتع: دروس قصيرة وتمارين تفاعلية ومحتوى متجدد يُحدَّث عن بُعد.',
+      longDesc: 'Lin Go Gold تطبيق تعلّم الإنجليزية بأسلوب ممتع: دروس قصيرة منظمة في مراحل، تمارين تفاعلية واختبارات، شخصيات تدريسية (ليو وجيجي)، محتوى متجدد يُحدَّث عن بُعد دون إعادة تثبيت، وتتبّع تقدمك ونقاطك يومًا بيوم. متاح على أندرويد وعلى الويب.',
+      version: '1.1.83',
+      updated: 'ديسمبر 2026',
+      size: '88.9 MB',
+      shots: ['assets/shots/lingo-1.jpg'],
       icon: 'coin',
       iconClass: 'gold',
       platforms: [
@@ -445,6 +520,61 @@
   document.getElementById('search-input').addEventListener('input', function (e) {
     state.q = e.target.value;
     render();
+  });
+
+  /* ====== app details sheet ====== */
+  var backdrop = document.getElementById('sheet-backdrop');
+  var sheet = document.getElementById('app-sheet');
+
+  function platformButtons(app) {
+    return '<div class="platforms">' + app.platforms.map(function (p) {
+      return '<a class="pf-btn ' + p.key + '" href="' + p.href + '"' + (p.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
+        '<span class="ic">' + ICONS[p.key] + '</span>' + PLATFORM_LABEL[p.key] + '</a>';
+    }).join('') + '</div>';
+  }
+
+  function openSheet(app) {
+    var iconCls = 'sheet-icon app-icon' + (app.iconClass ? ' ' + app.iconClass : '');
+    var iconStyle = app.iconBg ? ' style="background:' + app.iconBg + '"' : '';
+    sheet.innerHTML =
+      '<button class="sheet-close" aria-label="إغلاق">✕</button>' +
+      '<div class="sheet-head">' +
+        '<div class="' + iconCls + '"' + iconStyle + '>' + iconHTML(app) + '</div>' +
+        '<div>' +
+          '<h2 class="sheet-title">' + app.name + '</h2>' +
+          '<div class="sheet-dev">' + app.dev + '</div>' +
+          '<div class="sheet-stats"><span class="stars">' + ICONS.star + ' ' + app.rating.toFixed(1) + '</span><span class="dot"></span><span>' + app.category + '</span><span class="dot"></span><span class="free">مجاني</span></div>' +
+        '</div>' +
+      '</div>' +
+      platformButtons(app) +
+      '<div class="shots">' + app.shots.map(function (src) {
+        return '<div class="shot-frame"><img src="' + src + '" alt="لقطة من ' + app.name + '" loading="lazy" /></div>';
+      }).join('') + '</div>' +
+      '<h3>عن هذا التطبيق</h3>' +
+      '<p class="sheet-long">' + app.longDesc + '</p>' +
+      '<div class="meta-table">' +
+        '<div><span>الإصدار</span><b>' + app.version + '</b></div>' +
+        '<div><span>آخر تحديث</span><b>' + app.updated + '</b></div>' +
+        '<div><span>الحجم</span><b>' + app.size + '</b></div>' +
+        '<div><span>المنصات</span><b>' + app.platforms.map(function (p) { return PLATFORM_LABEL[p.key]; }).join(' · ') + '</b></div>' +
+      '</div>';
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    sheet.querySelector('.sheet-close').addEventListener('click', closeSheet);
+  }
+  function closeSheet() {
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+
+  cards.forEach(function (card, index) {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      openSheet(APPS[index]);
+    });
   });
 
   /* ====== bottom nav (mobile) ====== */
