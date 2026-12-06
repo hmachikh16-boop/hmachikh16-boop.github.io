@@ -126,6 +126,39 @@
 
   .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
 
+  /* ===== Platform filters ===== */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 22px; }
+  .fchip {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    border-radius: 999px; padding: 7px 15px; font: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: .15s;
+  }
+  .fchip span.n { background: #f1f5f9; border-radius: 999px; padding: 0 8px; font-size: 11px; }
+  .fchip:hover { color: var(--ink); border-color: #cbd5e1; }
+  .fchip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .fchip.active span.n { background: rgba(255,255,255,.2); }
+
+  /* ===== Platform buttons ===== */
+  .platforms { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+  .pf-row {
+    display: flex; align-items: center; gap: 10px;
+    border: 1px solid var(--line); border-radius: 12px; padding: 7px 8px 7px 11px;
+    background: var(--surface-2, #f8fafc); text-decoration: none; color: var(--ink);
+    transition: .15s;
+  }
+  .pf-row:hover { border-color: #cbd5e1; background: #f1f5f9; }
+  .pf-ic {
+    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0;
+  }
+  .pf-ic.win { background: #e0f2fe; color: #0369a1; }
+  .pf-ic.android { background: #dcfce7; color: #15803d; }
+  .pf-ic.web { background: #f3e8ff; color: #7c3aed; }
+  .pf-ma { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .pf-name { font-size: 12.5px; font-weight: 800; }
+  .pf-file { font-size: 10.5px; color: var(--muted); font-family: Consolas, monospace; direction: ltr; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pf-go { color: var(--muted); flex-shrink: 0; }
+
   .app-card {
     background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
     box-shadow: var(--shadow); padding: 22px;
@@ -214,10 +247,16 @@
 <main class="wrap" id="apps">
   <div class="section-head">
     <div>
-      <h2>التطبيقات</h2>
-      <p>اضغط على أي تطبيق لتنزيله أو لتجربته فورًا في المتصفح.</p>
+      <h2>المتجر</h2>
+      <p>نزّل التطبيقات على هاتفك (APK) أو حاسوبك (EXE) أو افتحها مباشرة على الويب.</p>
     </div>
     <span class="count-chip" id="count-chip"></span>
+  </div>
+  <div class="filters" id="filters">
+    <button class="fchip active" data-filter="all">الكل <span class="n" id="n-all">0</span></button>
+    <button class="fchip" data-filter="windows">ويندوز (EXE) <span class="n" id="n-windows">0</span></button>
+    <button class="fchip" data-filter="android">أندرويد (APK) <span class="n" id="n-android">0</span></button>
+    <button class="fchip" data-filter="web">ويب <span class="n" id="n-web">0</span></button>
   </div>
   <div class="apps-grid" id="apps-grid"></div>
 </main>
@@ -252,9 +291,9 @@
         { text: 'إدارة مالية', cls: '' },
         { text: 'مجاني', cls: 'amber' }
       ],
-      actions: [
-        { label: 'تنزيل للويندوز', href: 'https://github.com/hmachikh16-boop/Expos-AI/releases/download/daftar-alduyoon-latest/DaftarAlDuyoon-Setup-1.1.0.exe', cls: 'btn-primary', icon: 'download' },
-        { label: 'جرّبه في المتصفح', href: 'daftar-alduyoon.html', cls: 'btn-soft', icon: 'play' }
+      platforms: [
+        { key: 'windows', file: 'DaftarAlDuyoon-Setup-1.1.0.exe', href: 'https://github.com/hmachikh16-boop/Expos-AI/releases/download/daftar-alduyoon-latest/DaftarAlDuyoon-Setup-1.1.0.exe' },
+        { key: 'web', file: 'افتح في المتصفح', href: 'daftar-alduyoon.html' }
       ]
     },
     {
@@ -269,10 +308,10 @@
         { text: 'أندرويد', cls: '' },
         { text: 'تعليم', cls: '' }
       ],
-      actions: [
-        { label: 'تنزيل للويندوز', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI_1.1.25_x64-setup.exe', cls: 'btn-primary', icon: 'download' },
-        { label: 'تطبيق أندرويد', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI-1.1.25-universal.apk', cls: 'btn-soft', icon: 'download' },
-        { label: 'الموقع', href: 'https://hmachikh16-boop.github.io/Expose-AI/', cls: 'btn-soft', icon: 'play' }
+      platforms: [
+        { key: 'windows', file: 'Expose-AI_1.1.25_x64-setup.exe', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI_1.1.25_x64-setup.exe' },
+        { key: 'android', file: 'Expose-AI-1.1.25-universal.apk', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI-1.1.25-universal.apk' },
+        { key: 'web', file: 'hmachikh16-boop.github.io/Expose-AI', href: 'https://hmachikh16-boop.github.io/Expose-AI/' }
       ]
     },
     {
@@ -286,9 +325,9 @@
         { text: 'تعلّم', cls: '' },
         { text: 'أندرويد', cls: '' }
       ],
-      actions: [
-        { label: 'تحميل APK', href: 'lin-go-gold-1.1.83.apk', cls: 'btn-primary', icon: 'download' },
-        { label: 'الموقع الرسمي', href: 'https://englishtok-eight.vercel.app/', cls: 'btn-soft', icon: 'play' }
+      platforms: [
+        { key: 'android', file: 'lin-go-gold-1.1.83.apk', href: 'lin-go-gold-1.1.83.apk' },
+        { key: 'web', file: 'englishtok-eight.vercel.app', href: 'https://englishtok-eight.vercel.app/' }
       ]
     }
   ];
@@ -300,7 +339,11 @@
     cap: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>',
     chat: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>',
     gamepad: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4"/><path d="M8 9v4"/><path d="M15 12h.01"/><path d="M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>',
-    coin: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1.1-3 2.5 1.3 2.5 3 2.5 3 1.1 3 2.5-1.3 2.5-3 2.5-3-1.1-3-2.5"/></svg>'
+    coin: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1.1-3 2.5 1.3 2.5 3 2.5 3 1.1 3 2.5-1.3 2.5-3 2.5-3-1.1-3-2.5"/></svg>',
+    windows: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 12.5h7.5v7.1L3 18.5zM12 12.5h9V21l-9-1.2z"/></svg>',
+    android: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5H6.4a.9.9 0 0 0-.9.9v6.2c0 .5.4.9.9.9h.9v2.3a1.2 1.2 0 0 0 2.4 0v-2.3h4.6v2.3a1.2 1.2 0 0 0 2.4 0v-2.3h.9c.5 0 .9-.4.9-.9v-6.2a.9.9 0 0 0-.9-.9ZM4.9 9.9H3.5a1.1 1.1 0 0 0 0 2.2h1.4a1.1 1.1 0 0 0 0-2.2Zm15.6 0h-1.4a1.1 1.1 0 0 0 0 2.2h1.4a1.1 1.1 0 0 0 0-2.2ZM8.2 4.2l-.9-1.6a.4.4 0 0 1 .7-.4l1 1.7a6.4 6.4 0 0 1 6 0l1-1.7a.4.4 0 0 1 .7.4l-.9 1.6A5.6 5.6 0 0 1 19 9H5a5.6 5.6 0 0 1 3.2-4.8ZM9.5 6.6a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4Zm5 0a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4Z"/></svg>',
+    web: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>',
+    arrow: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>'
   };
 
   function el(html) {
@@ -318,12 +361,18 @@
     var tags = app.tags.map(function (t) {
       return '<span class="tag ' + t.cls + '">' + t.text + '</span>';
     }).join('');
-    var actions = app.actions.map(function (a) {
-      return '<a class="btn ' + a.cls + '" href="' + a.href + '"' + (a.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' + (ICONS[a.icon] || '') + a.label + '</a>';
+    var labels = { windows: 'ويندوز · EXE', android: 'أندرويد · APK', web: 'ويب' };
+    var platforms = app.platforms.map(function (p) {
+      return '<a class="pf-row" href="' + p.href + '"' + (p.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
+        '<span class="pf-ic ' + p.key + '">' + ICONS[p.key] + '</span>' +
+        '<span class="pf-ma"><span class="pf-name">' + (labels[p.key] || p.key) + '</span><span class="pf-file">' + p.file + '</span></span>' +
+        '<span class="pf-go">' + ICONS.arrow + '</span>' +
+      '</a>';
     }).join('');
+    var keys = app.platforms.map(function (p) { return p.key; }).join(' ');
     var iconCls = 'app-icon' + (app.iconClass ? ' ' + app.iconClass : '');
     var iconStyle = app.iconBg ? ' style="background:' + app.iconBg + '"' : '';
-    return '<article class="app-card">' +
+    return '<article class="app-card" data-platforms="' + keys + '">' +
       '<div class="app-top">' +
         '<div class="' + iconCls + '"' + iconStyle + '>' + iconHTML(app) + '</div>' +
         '<div>' +
@@ -333,7 +382,7 @@
       '</div>' +
       '<p class="app-desc">' + app.desc + '</p>' +
       '<div class="tags">' + tags + '</div>' +
-      '<div class="app-actions">' + actions + '</div>' +
+      '<div class="platforms">' + platforms + '</div>' +
     '</article>';
   }
 
@@ -342,6 +391,31 @@
   document.getElementById('stat-apps').textContent = APPS.length;
   document.getElementById('count-chip').textContent = APPS.length + ' تطبيقات منشورة';
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ====== تصفية حسب المنصة ====== */
+  var counts = { all: APPS.length, windows: 0, android: 0, web: 0 };
+  APPS.forEach(function (app) {
+    app.platforms.forEach(function (p) { counts[p.key] = (counts[p.key] || 0) + 1; });
+  });
+  Object.keys(counts).forEach(function (key) {
+    var node = document.getElementById('n-' + key);
+    if (node) node.textContent = counts[key];
+  });
+
+  var cards = Array.prototype.slice.call(grid.children);
+  var applyFilter = function (filter) {
+    document.querySelectorAll('.fchip').forEach(function (chip) {
+      chip.classList.toggle('active', chip.dataset.filter === filter);
+    });
+    cards.forEach(function (card) {
+      var platforms = (card.dataset.platforms || '').split(' ');
+      card.style.display = (filter === 'all' || platforms.indexOf(filter) !== -1) ? '' : 'none';
+    });
+  };
+  document.getElementById('filters').addEventListener('click', function (event) {
+    var chip = event.target.closest('.fchip');
+    if (chip) applyFilter(chip.dataset.filter);
+  });
 })();
 </script>
 </body>
