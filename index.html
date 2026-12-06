@@ -541,6 +541,8 @@
     if (featured) featured.style.display = 'none';
     var filters = document.getElementById('filters');
     if (filters) filters.style.display = 'none';
+    // لا نعرض خيار ويندوز داخل تطبيق الهاتف.
+    document.querySelectorAll('.pf-btn.windows').forEach(function (btn) { btn.remove(); });
     state.filter = 'android';
     render();
   }
@@ -550,7 +552,10 @@
   var sheet = document.getElementById('app-sheet');
 
   function platformButtons(app) {
-    return '<div class="platforms">' + app.platforms.map(function (p) {
+    var platforms = app.platforms.filter(function (p) {
+      return !(phoneMode && p.key === 'windows');
+    });
+    return '<div class="platforms">' + platforms.map(function (p) {
       return '<a class="pf-btn ' + p.key + '" href="' + p.href + '"' + (p.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
         '<span class="ic">' + ICONS[p.key] + '</span>' + PLATFORM_LABEL[p.key] + '</a>';
     }).join('') + '</div>';
