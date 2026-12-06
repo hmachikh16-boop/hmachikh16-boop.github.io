@@ -494,6 +494,18 @@
 
   /* ====== filtering + search ====== */
   var empty = document.getElementById('empty');
+
+  /* في تطبيق الهاتف نعرض تطبيقات أندرويد فقط. */
+  var phoneMode = (function () {
+    if (/[?&]phone=1/.test(location.search)) return true;
+    try {
+      if (window.Capacitor && typeof window.Capacitor.getPlatform === 'function') {
+        return window.Capacitor.getPlatform() === 'android';
+      }
+    } catch (e) { /* ignore */ }
+    return /Android/i.test(navigator.userAgent) && /; wv\)/i.test(navigator.userAgent);
+  })();
+
   function render() {
     var q = state.q.trim().toLowerCase();
     var visible = 0;
@@ -506,7 +518,9 @@
       if (show) visible++;
     });
     empty.classList.toggle('show', visible === 0);
-    document.getElementById('apps-heading').textContent = q ? 'نتائج البحث' : 'التطبيقات';
+    document.getElementById('apps-heading').textContent = q
+      ? 'نتائج البحث'
+      : phoneMode ? 'تطبيقات الهاتف' : 'التطبيقات';
   }
 
   document.getElementById('filters').addEventListener('click', function (e) {
@@ -521,6 +535,15 @@
     state.q = e.target.value;
     render();
   });
+
+  if (phoneMode) {
+    var featured = document.getElementById('featured');
+    if (featured) featured.style.display = 'none';
+    var filters = document.getElementById('filters');
+    if (filters) filters.style.display = 'none';
+    state.filter = 'android';
+    render();
+  }
 
   /* ====== app details sheet ====== */
   var backdrop = document.getElementById('sheet-backdrop');
