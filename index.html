@@ -508,6 +508,23 @@
       ]
     },
     {
+      name: 'كتابي',
+      dev: 'Hma Chikh',
+      category: 'كتابة وإبداع',
+      rating: 4.8,
+      desc: 'أنشئ كتبًا وروايات من الصفر: محرر كتابة، فصول، أغلفة جاهزة، وتصدير.',
+      longDesc: 'كتابي تطبيق لإنشاء الكتب والروايات من الصفر: محرر كتابة مريح، تنظيم العمل على شكل فصول، قوالب أغلفة جاهزة، خطوط عربية متعددة، وحفظ تلقائي لمشروعك. متاح على ويندوز وأندرويد.',
+      version: '1.0.16',
+      updated: 'ديسمبر 2026',
+      size: 'EXE 3.7 MB · APK 13.4 MB',
+      shots: [],
+      icon: 'assets/icons/kitabi.png',
+      platforms: [
+        { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/kitabi-v1.0.16/Kitabi_1.0.16_x64-setup.exe' },
+        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/kitabi-v1.0.16/Kitabi-1.0.16-universal.apk' }
+      ]
+    },
+    {
       name: 'Lin Go Gold',
       dev: 'Hma Chikh',
       category: 'تعليم',
@@ -718,9 +735,11 @@
         '</div>' +
       '</div>' +
       platformButtons(app) +
-      '<div class="shots">' + app.shots.map(function (src) {
-        return '<div class="shot-frame"><img src="' + src + '" alt="لقطة من ' + app.name + '" loading="lazy" /></div>';
-      }).join('') + '</div>' +
+      (app.shots && app.shots.length
+        ? '<div class="shots">' + app.shots.map(function (src) {
+            return '<div class="shot-frame"><img src="' + src + '" alt="لقطة من ' + app.name + '" loading="lazy" /></div>';
+          }).join('') + '</div>'
+        : '') +
       '<h3>عن هذا التطبيق</h3>' +
       '<p class="sheet-long">' + app.longDesc + '</p>' +
       '<div class="meta-table">' +
