@@ -189,7 +189,9 @@ const openData = async (data, name) => {
       cMapPacked: true,
       standardFontDataUrl: './vendor/standard_fonts/',
       useSystemFonts: true,
-      disableFontFace: false
+      // رسم الحروف كمسارات مباشرة: يحل مشاكل تشابك/تقطّع الحروف العربية
+      // في خطوط بعض الملفات وفي WebView.
+      disableFontFace: true
     }).promise;
     setProgress(60);
     await buildPages();
