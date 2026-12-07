@@ -166,6 +166,8 @@
   .pf-btn .ic { display: grid; place-items: center; }
   .pf-btn.win .ic { color: #0369a1; }
   .pf-btn.android .ic { color: #15803d; }
+  .pf-btn.update { border-color: #f59e0b; background: rgba(245, 158, 11, .12); color: #b45309; }
+  .pf-btn.update .ic { color: #b45309; }
   .pf-btn.open .ic { color: #b45309; }
   .pf-btn.open { border-style: dashed; }
   .pf-btn.web .ic { color: #7c3aed; }
@@ -514,7 +516,7 @@
       iconBg: '#0d9488',
       platforms: [
         { key: 'windows', href: 'https://github.com/hmachikh16-boop/Expos-AI/releases/download/daftar-alduyoon-latest/DaftarAlDuyoon-Setup-1.1.0.exe' },
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/daftar-alduyoon-v1.1.0/daftar-alduyoon-1.1.0.apk' },
+        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/daftar-alduyoon-v1.1.0/daftar-alduyoon-1.1.0.apk', pkg: 'com.hmachikh.daftaralduyoon' },
         { key: 'web', href: 'https://hmachikh16-boop.github.io/daftar-alduyoon.html' }
       ]
     },
@@ -622,21 +624,40 @@
   };
   var PLATFORM_LABEL = { windows: 'تحميل', android: 'تحميل', web: 'ويب' };
   var isAndroid = /Android/i.test(navigator.userAgent);
+  var INSTALLED_KEY = 'apps-store:installed:v1';
+  var installedVersions = {};
+  try { installedVersions = JSON.parse(localStorage.getItem(INSTALLED_KEY) || 'null') || {}; } catch (e) { installedVersions = {}; }
+  function saveInstalled() {
+    try { localStorage.setItem(INSTALLED_KEY, JSON.stringify(installedVersions)); } catch (e) { /* ignore */ }
+  }
+  function cmpVersion(a, b) {
+    var pa = String(a || '0').split('.').map(Number);
+    var pb = String(b || '0').split('.').map(Number);
+    for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
+      var d = (pa[i] || 0) - (pb[i] || 0);
+      if (d) return d < 0 ? -1 : 1;
+    }
+    return 0;
+  }
   function openAppIntent(pkg, fallback) {
     return 'intent://#Intent;package=' + pkg +
       ';action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER' +
       ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
   }
-  function platformHTML(p) {
-    var label = PLATFORM_LABEL[p.key];
-    var icon = ICONS[p.key];
-    var html = '<a class="pf-btn ' + p.key + '" href="' + p.href + '"' + (p.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
-      '<span class="ic">' + icon + '</span><span class="pf-label">' + label + '</span></a>';
+  function platformHTML(p, app) {
     if (p.key === 'android' && p.pkg && isAndroid) {
-      html += '<a class="pf-btn open" href="' + openAppIntent(p.pkg, p.href) + '">' +
-        '<span class="ic">' + ICONS.open + '</span><span class="pf-label">فتح</span></a>';
+      var inst = installedVersions[app.name];
+      var upToDate = inst && cmpVersion(inst, app.version) >= 0;
+      if (upToDate) {
+        return '<a class="pf-btn open" href="' + openAppIntent(p.pkg, p.href) + '">' +
+          '<span class="ic">' + ICONS.open + '</span><span class="pf-label">فتح</span></a>';
+      }
+      var isUpdate = inst && cmpVersion(inst, app.version) < 0;
+      return '<a class="pf-btn android' + (isUpdate ? ' update' : '') + '" href="' + p.href + '" target="_blank" rel="noopener" data-app="' + app.name + '" data-version="' + app.version + '">' +
+        '<span class="ic">' + ICONS.android + '</span><span class="pf-label">' + (isUpdate ? 'تحديث' : 'تحميل') + '</span></a>';
     }
-    return html;
+    return '<a class="pf-btn ' + p.key + '" href="' + p.href + '"' + (p.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
+      '<span class="ic">' + ICONS[p.key] + '</span><span class="pf-label">' + PLATFORM_LABEL[p.key] + '</span></a>';
   }
 
   var state = { filter: 'all', q: '' };
@@ -653,7 +674,7 @@
   }
 
   function appCard(app) {
-    var platforms = app.platforms.map(platformHTML).join('');
+    var platforms = app.platforms.map(function (p) { return platformHTML(p, app); }).join('');
     var iconCls = 'app-icon' + (app.iconClass ? ' ' + app.iconClass : '');
     var iconStyle = app.iconBg ? ' style="background:' + app.iconBg + '"' : '';
     return '<article class="app-card" data-platforms="' + app.platforms.map(function (p) { return p.key; }).join(' ') + '" data-name="' + app.name + ' ' + app.dev + ' ' + app.category + '">' +
@@ -823,6 +844,23 @@
   }
 
   /* ====== واجهة تقدم التنزيل (الهاتف والحاسوب) ====== */
+  // بعد تنزيل تطبيق أندرويد نفترض تثبيته، فيتحول الزر إلى «فتح».
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a.pf-btn.android[data-app]');
+    if (!link) return;
+    var name = link.dataset.app;
+    var version = link.dataset.version;
+    setTimeout(function () {
+      installedVersions[name] = version;
+      saveInstalled();
+      var app = APPS.find(function (a) { return a.name === name; });
+      if (!app) return;
+      var p = app.platforms.find(function (x) { return x.key === 'android'; });
+      Array.from(document.querySelectorAll('a.pf-btn.android[data-app="' + name + '"]')).forEach(function (btn) {
+        btn.outerHTML = platformHTML(p, app);
+      });
+    }, 1500);
+  }, true);
   var activeDownload = null;
   function resetDownloadUI() {
     if (!activeDownload) return;
@@ -890,7 +928,7 @@
     var platforms = app.platforms.filter(function (p) {
       return !(phoneMode && p.key === 'windows');
     });
-    return '<div class="platforms">' + platforms.map(platformHTML).join('') + '</div>';
+    return '<div class="platforms">' + platforms.map(function (p) { return platformHTML(p, app); }).join('') + '</div>';
   }
 
   function openSheet(app) {
