@@ -160,16 +160,10 @@ const toast = (msg) => {
 const setProgress = (value) => { progress.style.width = Math.max(0, Math.min(100, value)) + '%'; };
 
 /* ---------- فتح الملف ---------- */
-const openFile = async (file) => {
-  if (!file) return;
-  if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
-    toast('هذا الملف ليس PDF');
-    return;
-  }
-  fileName.textContent = file.name;
+const openData = async (data, name) => {
+  fileName.textContent = name || '';
   setProgress(15);
   try {
-    const data = new Uint8Array(await file.arrayBuffer());
     pdfDoc = await pdfjsLib.getDocument({ data }).promise;
     setProgress(60);
     await buildPages();
@@ -181,6 +175,15 @@ const openFile = async (file) => {
     toast('تعذر فتح الملف — قد يكون تالفًا أو محميًا بكلمة سر');
     setProgress(0);
   }
+};
+
+const openFile = async (file) => {
+  if (!file) return;
+  if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
+    toast('هذا الملف ليس PDF');
+    return;
+  }
+  await openData(new Uint8Array(await file.arrayBuffer()), file.name);
 };
 
 /* ---------- بناء الصفحات ---------- */
@@ -273,6 +276,33 @@ fileInput.addEventListener('change', (e) => openFile(e.target.files[0]));
 ['dragenter', 'dragover'].forEach((evt) => document.addEventListener(evt, (e) => { e.preventDefault(); drop.classList.add('dragging'); }));
 ['dragleave', 'drop'].forEach((evt) => document.addEventListener(evt, (e) => { e.preventDefault(); drop.classList.remove('dragging'); }));
 document.addEventListener('drop', (e) => { const file = e.dataTransfer.files && e.dataTransfer.files[0]; if (file) openFile(file); });
+
+/* ---------- الفتح المباشر عند النقر على ملف PDF ---------- */
+const fromBase64 = (b64) => {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+};
+window.__openPdfBase64 = (b64, name) => openData(fromBase64(b64), name || 'ملف PDF');
+
+// أندرويد: التطبيق يسلّم الملف المفتوح من مدير الملفات.
+if (window.AndroidFiles && typeof window.AndroidFiles.ready === 'function') {
+  window.AndroidFiles.ready();
+}
+
+// الحاسوب (Tauri): الملف يُمرَّر كوسيط عند فتح ملف PDF بنقر مزدوج.
+const tauri = window.__TAURI__;
+if (tauri && tauri.core && typeof tauri.core.invoke === 'function') {
+  tauri.core.invoke('opened_pdf')
+    .then((path) => {
+      if (!path) return;
+      return tauri.core.invoke('read_pdf', { path }).then((b64) => {
+        window.__openPdfBase64(b64, String(path).split(/[\\/]/).pop());
+      });
+    })
+    .catch((err) => console.warn('opened_pdf:', err));
+}
 </script>
 </body>
 </html>
