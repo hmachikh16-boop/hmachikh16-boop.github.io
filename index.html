@@ -211,12 +211,17 @@
   .sheet-title { font-size: 22px; font-weight: 800; margin: 2px 0 2px; line-height: 1.3; }
   .sheet-dev { color: var(--green); font-weight: 700; font-size: 13px; }
   .sheet-stats { color: var(--muted); font-size: 12.5px; display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
-  .shots { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 10px; margin: 14px -6px 0; }
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding: 4px 0 10px; margin: 14px -6px 0; scroll-snap-type: x mandatory; }
   .shot-frame {
-    flex-shrink: 0; width: 220px; aspect-ratio: 9 / 14; border-radius: 14px;
-    overflow: hidden; border: 1px solid var(--line); background: var(--surface-2);
+    flex-shrink: 0; width: 280px; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--surface); margin: 0; scroll-snap-align: start;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, .06);
   }
-  .shot-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .shot-frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; }
+  .shot-frame figcaption {
+    padding: 6px 10px; font-size: 11px; color: var(--muted); font-weight: 700;
+    border-top: 1px solid var(--line); background: var(--surface-2, #f8fafc);
+  }
   .app-sheet h3 { font-size: 16px; margin: 16px 0 6px; }
   .sheet-long { color: var(--muted); font-size: 13.5px; line-height: 1.95; margin: 0; }
   .meta-table { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); }
@@ -462,7 +467,7 @@
       version: '1.0.0',
       updated: 'ديسمبر 2026',
       size: 'EXE 97.3 MB · APK 3.1 MB',
-      shots: ['assets/shots/store-1.jpg'],
+      shots: [{ src: 'assets/shots/store-1.jpg', cap: 'واجهة المتجر' }, { src: 'assets/shots/store-2.jpg', cap: 'تفاصيل التطبيق' }, { src: 'assets/shots/store-3.jpg', cap: 'الإعدادات' }],
       icon: 'assets/icons/store.png',
       platforms: [
         { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.0.0/AppsStore-Setup-1.0.0.exe' },
@@ -480,7 +485,7 @@
       version: '1.1.0',
       updated: 'ديسمبر 2026',
       size: '97.6 MB',
-      shots: ['assets/shots/debt-1.jpg'],
+      shots: [{ src: 'assets/shots/debt-1.jpg', cap: 'لوحة التحكم' }, { src: 'assets/shots/debt-2.jpg', cap: 'إدارة الديون' }, { src: 'assets/shots/debt-3.jpg', cap: 'سجل المدفوعات' }],
       icon: 'assets/icons/daftar-alduyoon.png',
       iconBg: '#0d9488',
       platforms: [
@@ -498,7 +503,7 @@
       version: '1.1.25',
       updated: 'ديسمبر 2026',
       size: 'حسب المنصة',
-      shots: ['assets/shots/expose-1.jpg'],
+      shots: [{ src: 'assets/shots/expose-1.jpg', cap: 'الصفحة الرئيسية' }, { src: 'assets/shots/expose-2.jpg', cap: 'المزايا' }, { src: 'assets/shots/expose-3.jpg', cap: 'أقسام المنصة' }],
       icon: 'cap',
       iconClass: 'purple',
       platforms: [
@@ -517,7 +522,7 @@
       version: '1.0.16',
       updated: 'ديسمبر 2026',
       size: 'EXE 3.7 MB · APK 13.4 MB',
-      shots: [],
+      shots: [{ src: 'assets/shots/kitabi-1.jpg', cap: 'محرر الكتابة' }, { src: 'assets/shots/kitabi-2.jpg', cap: 'تصميم الغلاف' }, { src: 'assets/shots/kitabi-3.jpg', cap: 'إدارة الفصول' }],
       icon: 'assets/icons/kitabi.png',
       platforms: [
         { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/kitabi-v1.0.16/Kitabi_1.0.16_x64-setup.exe' },
@@ -534,7 +539,7 @@
       version: '1.1.83',
       updated: 'ديسمبر 2026',
       size: '88.9 MB',
-      shots: ['assets/shots/lingo-1.jpg'],
+      shots: [{ src: 'assets/shots/lingo-1.jpg', cap: 'الرئيسية' }, { src: 'assets/shots/lingo-2.jpg', cap: 'صفحة التنزيل' }, { src: 'assets/shots/lingo-3.jpg', cap: 'محتوى التطبيق' }],
       icon: 'coin',
       iconClass: 'gold',
       platforms: [
@@ -736,8 +741,8 @@
       '</div>' +
       platformButtons(app) +
       (app.shots && app.shots.length
-        ? '<div class="shots">' + app.shots.map(function (src) {
-            return '<div class="shot-frame"><img src="' + src + '" alt="لقطة من ' + app.name + '" loading="lazy" /></div>';
+        ? '<div class="shots">' + app.shots.map(function (shot) {
+            return '<figure class="shot-frame"><img src="' + shot.src + '" alt="' + app.name + ' — ' + shot.cap + '" loading="lazy" /><figcaption>' + shot.cap + '</figcaption></figure>';
           }).join('') + '</div>'
         : '') +
       '<h3>عن هذا التطبيق</h3>' +
