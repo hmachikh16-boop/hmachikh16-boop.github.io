@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>متجر تطبيقاتي</title>
 <meta name="description" content="متجر تطبيقاتي: نزّل التطبيقات على الهاتف (APK) أو الحاسوب (EXE) أو افتحها على الويب." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='bold' text-anchor='middle' fill='white' font-family='Tahoma'%3E%D8%AA%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="assets/icons/store.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -47,6 +47,7 @@
   .brand-mark {
     width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
     background: linear-gradient(135deg, #14b8a6, #0f766e); color: #fff; font-weight: 800; font-size: 16px;
+    object-fit: cover;
   }
   .search {
     flex: 1; display: flex; align-items: center; gap: 10px;
@@ -258,7 +259,7 @@
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#top" aria-label="متجر تطبيقاتي">
-      <span class="brand-mark">ت</span>
+      <img class="brand-mark" src="assets/icons/store.png" alt="" />
       <span class="brand-text">متجر تطبيقاتي</span>
     </a>
     <div class="search">
@@ -364,11 +365,10 @@
       updated: 'ديسمبر 2026',
       size: 'EXE 97.3 MB · APK 3.1 MB',
       shots: ['assets/shots/store-1.jpg'],
-      icon: 'store',
-      iconClass: 'teal',
+      icon: 'assets/icons/store.png',
       platforms: [
         { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.0.0/AppsStore-Setup-1.0.0.exe' },
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.0.0/apps-store-1.1.0.apk' },
+        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.0.0/apps-store-1.2.0.apk' },
         { key: 'web', href: 'https://hmachikh16-boop.github.io/' }
       ]
     },
@@ -549,6 +549,17 @@
     document.querySelectorAll('.pf-btn.windows').forEach(function (btn) { btn.remove(); });
     state.filter = 'android';
     render();
+
+    // التنزيل داخل التطبيق مثل Google Play: نمرّر الرابط للدالة الأصلية
+    // بدل ترك WebView يفتح المتصفح (روابط target=_blank لا تمر عبر مستمع التنزيل).
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a.pf-btn.android');
+      if (!link) return;
+      if (window.AndroidStore && typeof window.AndroidStore.downloadApk === 'function') {
+        e.preventDefault();
+        window.AndroidStore.downloadApk(link.href);
+      }
+    }, true);
   }
 
   /* ====== app details sheet ====== */
