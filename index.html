@@ -167,6 +167,26 @@
   .pf-btn.win .ic { color: #0369a1; }
   .pf-btn.android .ic { color: #15803d; }
   .pf-btn.web .ic { color: #7c3aed; }
+
+  /* ===== شارات «جديد» و«تحديث» ===== */
+  .app-badge { display: none; font-size: 10.5px; font-weight: 800; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .app-badge.show { display: inline-flex; align-items: center; gap: 3px; }
+  .app-badge.new { background: var(--green-soft); color: var(--green-dark); }
+  .app-badge.update { background: rgba(249, 171, 0, .18); color: #b45309; }
+  [data-theme="dark"] .app-badge.update { color: #fbbf24; }
+  .updates-shelf { margin: 2px 0 12px; }
+  .shelf-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+  .shelf-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
+  .shelf-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+  .shelf-item {
+    flex-shrink: 0; display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+    padding: 5px 12px 5px 6px; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 700;
+    color: var(--ink); transition: .15s;
+  }
+  .shelf-item:hover { border-color: #94a3b8; }
+  .shelf-icon { width: 26px !important; height: 26px !important; border-radius: 8px !important; box-shadow: none; flex-shrink: 0; }
+  .shelf-icon svg { width: 17px; height: 17px; }
   .pf-btn .pf-label { white-space: nowrap; }
   .pf-btn.downloading { border-color: var(--green); background: var(--green-soft); color: var(--green-dark); }
   .dl-progress { display: inline-flex; align-items: center; gap: 6px; }
@@ -343,6 +363,8 @@
       ويب <span id="n-web"></span>
     </button>
   </div>
+
+  <section class="updates-shelf" id="updates-shelf" hidden></section>
 
   <section class="featured" id="featured">
     <div class="f-icon"><img src="assets/icons/daftar-alduyoon.png" alt="" /></div>
@@ -607,6 +629,7 @@
           '<h3 class="app-title">' + app.name + '</h3>' +
           '<div class="app-dev">' + app.dev + '</div>' +
           '<div class="app-stats">' +
+            '<span class="app-badge" data-badge></span>' +
             '<span class="stars">' + ICONS.star + ' ' + app.rating.toFixed(1) + '</span>' +
             '<span class="dot"></span><span>' + app.category + '</span>' +
             '<span class="dot"></span><span class="free">مجاني</span>' +
@@ -627,6 +650,80 @@
 
   var counts = { all: APPS.length, windows: 0, android: 0, web: 0 };
   APPS.forEach(function (app) { app.platforms.forEach(function (p) { counts[p.key] = (counts[p.key] || 0) + 1; }); });
+
+  /* ====== شارات «جديد» و«تحديث» (مثل بلاي ستور) ====== */
+  var SEEN_KEY = 'apps-store:seen:v1';
+  var seenVersions = {};
+  try { seenVersions = JSON.parse(localStorage.getItem(SEEN_KEY) || 'null') || {}; } catch (e) { seenVersions = {}; }
+  var hasBaseline = Object.keys(seenVersions).length > 0;
+  if (!hasBaseline) {
+    // أول زيارة: نحفظ الإصدارات الحالية كخط أساس، وتظهر الشارات للتحديثات القادمة فقط.
+    APPS.forEach(function (app) { seenVersions[app.name] = app.version; });
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(seenVersions)); } catch (e) { /* ignore */ }
+  }
+  var saveSeen = function () {
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(seenVersions)); } catch (e) { /* ignore */ }
+  };
+  var versionParts = function (v) { return String(v || '0').split('.').map(function (n) { return parseInt(n, 10) || 0; }); };
+  var isNewer = function (a, b) {
+    var x = versionParts(a), y = versionParts(b);
+    for (var i = 0; i < Math.max(x.length, y.length); i++) {
+      var p = x[i] || 0, q = y[i] || 0;
+      if (p !== q) return p > q;
+    }
+    return false;
+  };
+  var appBadge = function (app) {
+    if (!hasBaseline) return null;
+    var before = seenVersions[app.name];
+    if (!before) return 'new';
+    return isNewer(app.version, before) ? 'update' : null;
+  };
+  var updateBadges = function () {
+    cards.forEach(function (card, index) {
+      var badge = card.querySelector('[data-badge]');
+      if (!badge) return;
+      var kind = appBadge(APPS[index]);
+      badge.className = 'app-badge' + (kind ? ' show ' + kind : '');
+      badge.textContent = kind === 'new' ? 'جديد' : kind === 'update' ? 'تحديث' : '';
+    });
+    renderUpdatesShelf();
+  };
+  var renderUpdatesShelf = function () {
+    var shelf = document.getElementById('updates-shelf');
+    if (!shelf) return;
+    var list = APPS.filter(function (app) {
+      if (!appBadge(app)) return false;
+      if (phoneMode && !app.platforms.some(function (p) { return p.key === 'android'; })) return false;
+      return true;
+    });
+    if (!list.length) {
+      shelf.hidden = true;
+      shelf.innerHTML = '';
+      return;
+    }
+    shelf.hidden = false;
+    shelf.innerHTML =
+      '<div class="shelf-head"><h2>جديد وتحديثات</h2><span class="count-chip">' + list.length + '</span></div>' +
+      '<div class="shelf-row">' + list.map(function (app) {
+        var kind = appBadge(app);
+        return '<button class="shelf-item" data-app="' + APPS.indexOf(app) + '">' +
+          '<span class="shelf-icon app-icon' + (app.iconClass ? ' ' + app.iconClass : '') + '"' + (app.iconBg ? ' style="background:' + app.iconBg + '"' : '') + '>' + iconHTML(app) + '</span>' +
+          '<span>' + app.name + '</span>' +
+          '<span class="app-badge show ' + kind + '">' + (kind === 'new' ? 'جديد' : 'تحديث') + '</span>' +
+        '</button>';
+      }).join('') + '</div>';
+  };
+  var markSeen = function (app) {
+    hasBaseline = true;
+    seenVersions[app.name] = app.version;
+    saveSeen();
+    updateBadges();
+  };
+  document.getElementById('updates-shelf').addEventListener('click', function (e) {
+    var item = e.target.closest('.shelf-item');
+    if (item) openSheet(APPS[Number(item.dataset.app)]);
+  });
   Object.keys(counts).forEach(function (k) {
     var n = document.getElementById('n-' + k);
     if (n) n.textContent = counts[k];
@@ -795,6 +892,7 @@
     backdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
     sheet.querySelector('.sheet-close').addEventListener('click', closeSheet);
+    markSeen(app);
   }
   function closeSheet() {
     backdrop.classList.remove('open');
@@ -853,6 +951,9 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   });
+
+  // الشارات تحتاج phoneMode جاهزًا.
+  updateBadges();
 })();
 </script>
 </body>
