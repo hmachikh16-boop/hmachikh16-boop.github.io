@@ -638,17 +638,16 @@
     }
     return 0;
   }
-  function openAppIntent(pkg, fallback) {
+  function openAppIntent(pkg) {
     return 'intent://#Intent;package=' + pkg +
-      ';action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER' +
-      ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+      ';action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end';
   }
   function platformHTML(p, app) {
     if (p.key === 'android' && p.pkg && isAndroid) {
       var inst = installedVersions[app.name];
       var upToDate = inst && cmpVersion(inst, app.version) >= 0;
       if (upToDate) {
-        return '<a class="pf-btn open" href="' + openAppIntent(p.pkg, p.href) + '">' +
+        return '<a class="pf-btn open" href="' + openAppIntent(p.pkg) + '">' +
           '<span class="ic">' + ICONS.open + '</span><span class="pf-label">فتح</span></a>';
       }
       var isUpdate = inst && cmpVersion(inst, app.version) < 0;
