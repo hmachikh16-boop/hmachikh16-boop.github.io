@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>قارئ PDF</title>
+<meta name="description" content="قارئ PDF خفيف للهاتف والحاسوب — يفتح ملفاتك بدون إنترنت." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Cpath d='M20 14h16l10 10v26a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z' fill='white'/%3E%3Cpath d='M36 14v10h10' fill='%23bae6fd'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Tahoma' font-size='13' font-weight='bold' fill='%230f766e'%3EPDF%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef1f5;
+    --surface: #ffffff;
+    --ink: #0e1726;
+    --muted: #64748b;
+    --line: #dbe2ea;
+    --primary: #0d9488;
+    --primary-ink: #0f766e;
+    --danger: #dc2626;
+  }
+  [data-theme="dark"] { --bg: #0b1220; --surface: #131c2b; --ink: #e5edf7; --muted: #8b9bb4; --line: #24334a; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg); color: var(--ink); display: flex; flex-direction: column; height: 100vh;
+  }
+  header {
+    display: flex; align-items: center; gap: 10px; padding: 9px 14px;
+    background: var(--surface); border-bottom: 1px solid var(--line); flex-wrap: wrap; z-index: 5;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .mark { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #14b8a6, #0f766e); display: grid; place-items: center; color: #fff; }
+  .file-name { color: var(--muted); font-size: 12.5px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .spacer { flex: 1; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 10px; padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: .15s; white-space: nowrap;
+  }
+  .btn:hover { border-color: #94a3b8; }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.07); }
+  .btn.icon { padding: 7px 9px; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .page-pill { font-size: 12.5px; font-weight: 700; color: var(--muted); min-width: 64px; text-align: center; direction: ltr; }
+
+  main { flex: 1; overflow: auto; position: relative; }
+  .viewer { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 18px 12px 40px; }
+
+  .drop {
+    margin: auto; width: min(520px, 92%); background: var(--surface); border: 2px dashed var(--line);
+    border-radius: 22px; padding: 46px 26px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    transition: .18s;
+  }
+  .drop.dragging { border-color: var(--primary); background: rgba(13, 148, 136, .06); }
+  .drop .big { width: 74px; height: 74px; border-radius: 22px; background: rgba(13, 148, 136, .12); color: var(--primary); display: grid; place-items: center; margin-bottom: 6px; }
+  .drop h1 { margin: 0; font-size: 21px; font-weight: 800; }
+  .drop p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+
+  .page-box {
+    background: var(--surface); border-radius: 10px; box-shadow: 0 8px 26px rgba(15, 23, 42, .14);
+    overflow: hidden; position: relative;
+  }
+  .page-box canvas { display: block; }
+  .page-box .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; background: var(--surface); }
+  body.night .page-box canvas { filter: invert(1) hue-rotate(180deg); }
+
+  .progress { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
+  .progress > i { display: block; height: 100%; width: 0; background: var(--primary); transition: width .2s; }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; border-radius: 12px; padding: 9px 16px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: .25s; z-index: 20;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 640px) {
+    .file-name { max-width: 130px; }
+    header { gap: 7px; }
+    .btn span.txt { display: none; }
+    .viewer { padding: 12px 6px 30px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+    </span>
+    قارئ PDF
+  </div>
+  <span class="file-name" id="file-name"></span>
+  <div class="spacer"></div>
+  <button class="btn primary" id="open-btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+    <span class="txt">فتح ملف</span>
+  </button>
+  <button class="btn icon" id="zoom-out" title="تصغير" disabled>−</button>
+  <button class="btn icon" id="zoom-in" title="تكبير" disabled>+</button>
+  <button class="btn icon" id="night-btn" title="الوضع الليلي">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+  </button>
+  <span class="page-pill" id="page-pill">—</span>
+  <button class="btn icon" id="prev-btn" title="الصفحة السابقة" disabled>↑</button>
+  <button class="btn icon" id="next-btn" title="الصفحة التالية" disabled>↓</button>
+  <input type="file" id="file-input" accept="application/pdf,.pdf" hidden />
+</header>
+
+<main id="main">
+  <div class="viewer" id="viewer">
+    <div class="drop" id="drop">
+      <div class="big">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>
+      </div>
+      <h1>افتح ملف PDF</h1>
+      <p>اسحب الملف هنا أو اختره من جهازك — يعمل بدون إنترنت.</p>
+      <button class="btn primary" id="choose-btn">اختيار ملف PDF</button>
+    </div>
+  </div>
+</main>
+
+<div class="progress"><i id="progress"></i></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import * as pdfjsLib from './vendor/pdf.min.mjs';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs';
+
+const viewer = document.getElementById('viewer');
+const drop = document.getElementById('drop');
+const fileInput = document.getElementById('file-input');
+const fileName = document.getElementById('file-name');
+const pagePill = document.getElementById('page-pill');
+const progress = document.getElementById('progress');
+const zoomIn = document.getElementById('zoom-in');
+const zoomOut = document.getElementById('zoom-out');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const toastEl = document.getElementById('toast');
+
+let pdfDoc = null;
+let scale = 1;
+let pages = [];           // { wrapper, canvas, pageNumber, rendered, renderTask }
+let visiblePage = 1;
+let observer = null;
+
+const toast = (msg) => {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+};
+
+const setProgress = (value) => { progress.style.width = Math.max(0, Math.min(100, value)) + '%'; };
+
+/* ---------- فتح الملف ---------- */
+const openFile = async (file) => {
+  if (!file) return;
+  if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
+    toast('هذا الملف ليس PDF');
+    return;
+  }
+  fileName.textContent = file.name;
+  setProgress(15);
+  try {
+    const data = new Uint8Array(await file.arrayBuffer());
+    pdfDoc = await pdfjsLib.getDocument({ data }).promise;
+    setProgress(60);
+    await buildPages();
+    setProgress(100);
+    setTimeout(() => setProgress(0), 600);
+    zoomIn.disabled = zoomOut.disabled = prevBtn.disabled = nextBtn.disabled = false;
+  } catch (err) {
+    console.error(err);
+    toast('تعذر فتح الملف — قد يكون تالفًا أو محميًا بكلمة سر');
+    setProgress(0);
+  }
+};
+
+/* ---------- بناء الصفحات ---------- */
+const buildPages = async () => {
+  if (observer) observer.disconnect();
+  viewer.innerHTML = '';
+  pages = [];
+  visiblePage = 1;
+  pagePill.textContent = '1 / ' + pdfDoc.numPages;
+
+  const containerWidth = Math.min(viewer.clientWidth, 980);
+  const first = await pdfDoc.getPage(1);
+  const base = first.getViewport({ scale: 1 });
+  const fitScale = (containerWidth / base.width) * scale;
+
+  observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const item = pages.find((p) => p.wrapper === entry.target);
+      if (!item) return;
+      if (entry.isIntersecting) {
+        renderPage(item);
+        visiblePage = item.pageNumber;
+        pagePill.textContent = item.pageNumber + ' / ' + pdfDoc.numPages;
+      }
+    });
+  }, { root: document.getElementById('main'), rootMargin: '600px 0px' });
+
+  for (let n = 1; n <= pdfDoc.numPages; n++) {
+    const page = await pdfDoc.getPage(n);
+    const viewport = page.getViewport({ scale: fitScale });
+    const wrapper = document.createElement('div');
+    wrapper.className = 'page-box';
+    wrapper.style.width = Math.floor(viewport.width) + 'px';
+    wrapper.style.height = Math.floor(viewport.height) + 'px';
+    wrapper.dataset.page = String(n);
+    const canvas = document.createElement('canvas');
+    wrapper.appendChild(canvas);
+    const loading = document.createElement('div');
+    loading.className = 'loading';
+    loading.textContent = 'صفحة ' + n;
+    wrapper.appendChild(loading);
+    viewer.appendChild(wrapper);
+    pages.push({ wrapper, canvas, loading, page, pageNumber: n, viewport, rendered: false });
+    observer.observe(wrapper);
+  }
+};
+
+const renderPage = async (item) => {
+  if (item.rendered) return;
+  item.rendered = true;
+  try {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const viewport = item.page.getViewport({ scale: (item.viewport.width / item.page.getViewport({ scale: 1 }).width) * dpr });
+    item.canvas.width = Math.floor(viewport.width);
+    item.canvas.height = Math.floor(viewport.height);
+    item.canvas.style.width = Math.floor(item.viewport.width) + 'px';
+    item.canvas.style.height = Math.floor(item.viewport.height) + 'px';
+    await item.page.render({ canvasContext: item.canvas.getContext('2d'), viewport }).promise;
+    item.loading.remove();
+  } catch (err) {
+    item.rendered = false;
+    console.error(err);
+  }
+};
+
+/* ---------- التحكم ---------- */
+const rerender = async () => {
+  if (!pdfDoc) return;
+  const currentPage = visiblePage;
+  await buildPages();
+  const target = pages.find((p) => p.pageNumber === currentPage);
+  if (target) target.wrapper.scrollIntoView({ block: 'start' });
+};
+
+zoomIn.addEventListener('click', () => { if (scale < 3) { scale += 0.25; rerender(); } });
+zoomOut.addEventListener('click', () => { if (scale > 0.5) { scale = Math.max(0.5, scale - 0.25); rerender(); } });
+prevBtn.addEventListener('click', () => { const p = pages.find((x) => x.pageNumber === Math.max(1, visiblePage - 1)); if (p) p.wrapper.scrollIntoView({ behavior: 'smooth' }); });
+nextBtn.addEventListener('click', () => { const p = pages.find((x) => x.pageNumber === Math.min(pdfDoc.numPages, visiblePage + 1)); if (p) p.wrapper.scrollIntoView({ behavior: 'smooth' }); });
+
+document.getElementById('night-btn').addEventListener('click', () => {
+  document.body.classList.toggle('night');
+  document.documentElement.setAttribute('data-theme', document.body.classList.contains('night') ? 'dark' : 'light');
+});
+
+/* ---------- فتح من الجهاز ---------- */
+document.getElementById('open-btn').addEventListener('click', () => fileInput.click());
+document.getElementById('choose-btn').addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', (e) => openFile(e.target.files[0]));
+
+['dragenter', 'dragover'].forEach((evt) => document.addEventListener(evt, (e) => { e.preventDefault(); drop.classList.add('dragging'); }));
+['dragleave', 'drop'].forEach((evt) => document.addEventListener(evt, (e) => { e.preventDefault(); drop.classList.remove('dragging'); }));
+document.addEventListener('drop', (e) => { const file = e.dataTransfer.files && e.dataTransfer.files[0]; if (file) openFile(file); });
+</script>
+</body>
+</html>
