@@ -84,6 +84,21 @@
     .btn span.txt { display: none; }
     .viewer { padding: 12px 6px 30px; }
   }
+
+  /* ---------- الطباعة ---------- */
+  @media print {
+    header, .toast, .progress, .drop { display: none !important; }
+    body { height: auto; display: block; background: #fff; }
+    main { overflow: visible; height: auto; }
+    .viewer { display: block; padding: 0; }
+    .page-box {
+      box-shadow: none; border-radius: 0; margin: 0 auto 10px;
+      break-after: page; page-break-after: always;
+    }
+    .page-box:last-child { break-after: auto; page-break-after: auto; }
+    .page-box .loading { display: none; }
+    body.night .page-box canvas { filter: none; }
+  }
 </style>
 </head>
 <body>
@@ -102,6 +117,9 @@
   </button>
   <button class="btn icon" id="zoom-out" title="تصغير" disabled>−</button>
   <button class="btn icon" id="zoom-in" title="تكبير" disabled>+</button>
+  <button class="btn icon" id="print-btn" title="طباعة" disabled>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect width="12" height="8" x="6" y="14" rx="1"/></svg>
+  </button>
   <button class="btn icon" id="night-btn" title="الوضع الليلي">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
   </button>
@@ -164,12 +182,21 @@ const openData = async (data, name) => {
   fileName.textContent = name || '';
   setProgress(15);
   try {
-    pdfDoc = await pdfjsLib.getDocument({ data }).promise;
+    pdfDoc = await pdfjsLib.getDocument({
+      data,
+      // دعم كل الخطوط واللغات:
+      cMapUrl: './vendor/cmaps/',
+      cMapPacked: true,
+      standardFontDataUrl: './vendor/standard_fonts/',
+      useSystemFonts: true,
+      disableFontFace: false
+    }).promise;
     setProgress(60);
     await buildPages();
     setProgress(100);
     setTimeout(() => setProgress(0), 600);
     zoomIn.disabled = zoomOut.disabled = prevBtn.disabled = nextBtn.disabled = false;
+    document.getElementById('print-btn').disabled = false;
   } catch (err) {
     console.error(err);
     toast('تعذر فتح الملف — قد يكون تالفًا أو محميًا بكلمة سر');
@@ -266,6 +293,20 @@ nextBtn.addEventListener('click', () => { const p = pages.find((x) => x.pageNumb
 document.getElementById('night-btn').addEventListener('click', () => {
   document.body.classList.toggle('night');
   document.documentElement.setAttribute('data-theme', document.body.classList.contains('night') ? 'dark' : 'light');
+});
+
+document.getElementById('print-btn').addEventListener('click', async () => {
+  if (!pdfDoc) return;
+  toast('جارٍ تجهيز الطباعة…');
+  // نرسم كل الصفحات أولًا حتى تُطبع كاملة حتى لو لم تُمرَّر بعد.
+  for (const item of pages) {
+    await renderPage(item);
+  }
+  if (window.AndroidPrint && typeof window.AndroidPrint.print === 'function') {
+    window.AndroidPrint.print();
+  } else {
+    window.print();
+  }
 });
 
 /* ---------- فتح من الجهاز ---------- */
