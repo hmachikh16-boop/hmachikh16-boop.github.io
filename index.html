@@ -644,14 +644,18 @@
   }
   function platformHTML(p, app) {
     if (p.key === 'android' && p.pkg && isAndroid) {
+      var bridge = window.AndroidStore || null;
+      var canOpenNative = !!(bridge && typeof bridge.openApp === 'function');
       var native = null;
       try {
-        if (window.AndroidStore && typeof window.AndroidStore.getInstalledVersion === 'function') {
-          native = window.AndroidStore.getInstalledVersion(p.pkg) || '';
+        if (bridge && typeof bridge.getInstalledVersion === 'function') {
+          native = bridge.getInstalledVersion(p.pkg) || '';
         }
       } catch (e) { native = null; }
       var inst = native !== null ? (native || null) : (installedVersions[app.name] || null);
-      var upToDate = inst && cmpVersion(inst, app.version) >= 0;
+      // داخل تطبيق المتجر لا نُظهر «فتح» إن لم يكن الجسر الأصلي يدعمه (حتى لا يكون الزر بلا أثر).
+      var canOpen = bridge ? canOpenNative : true;
+      var upToDate = canOpen && inst && cmpVersion(inst, app.version) >= 0;
       if (upToDate) {
         return '<a class="pf-btn open" data-pkg="' + p.pkg + '" data-app="' + app.name + '" href="' + openAppIntent(p.pkg) + '">' +
           '<span class="ic">' + ICONS.open + '</span><span class="pf-label">فتح</span></a>';
