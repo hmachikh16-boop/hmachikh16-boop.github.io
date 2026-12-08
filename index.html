@@ -126,18 +126,18 @@
   .btn-line { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
   .btn-line:hover { background: rgba(255,255,255,.1); }
 
-  /* ===== App cards ===== */
-  .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 8px 10px; }
+  /* ===== App cards (Huawei AppGallery style) ===== */
+  .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0 14px; }
   .app-card {
-    display: flex; flex-direction: column; gap: 12px; padding: 16px 12px; border-radius: 14px;
-    transition: background .15s;
+    display: flex; flex-direction: column; gap: 8px; padding: 12px 6px; border-radius: 0;
+    border-bottom: 1px solid var(--line); transition: background .15s; cursor: pointer;
   }
   .app-card:hover { background: #f8f9fa; }
-  .app-top { display: flex; gap: 14px; align-items: flex-start; }
+  .app-top { display: flex; gap: 12px; align-items: center; }
   .app-icon {
-    width: 62px; height: 62px; border-radius: 16px; flex-shrink: 0;
+    width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
     display: grid; place-items: center; overflow: hidden;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, .15);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .12);
   }
   .app-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .app-icon.purple { background: linear-gradient(160deg, #8b5cf6, #6d28d9); }
@@ -146,9 +146,12 @@
   .app-icon.gold { background: linear-gradient(160deg, #fbbf24, #b45309); }
   .app-icon.teal { background: linear-gradient(160deg, #14b8a6, #0f766e); }
   .app-meta { flex: 1; min-width: 0; }
-  .app-title { font-size: 16px; font-weight: 700; margin: 2px 0 2px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .app-dev { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .app-stats { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin-top: 3px; flex-wrap: wrap; }
+  .app-title { font-size: 15px; font-weight: 700; margin: 0 0 2px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app-dev { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app-stats { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); margin-top: 3px; flex-wrap: wrap; }
+  .app-action { flex-shrink: 0; align-self: center; }
+  .app-action .pf-btn { padding: 5px 12px; font-size: 11.5px; gap: 5px; }
+  .app-card .app-desc { display: none; }
   .stars { display: inline-flex; align-items: center; gap: 2px; color: var(--ink); font-weight: 700; }
   .stars svg { width: 12px; height: 12px; color: var(--amber); }
   .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
@@ -682,7 +685,16 @@
   }
 
   function appCard(app) {
-    var platforms = app.platforms.map(function (p) { return platformHTML(p, app); }).join('');
+    var primary = app.platforms.find(function (p) { return p.key === 'android'; })
+      || app.platforms.find(function (p) { return p.key === 'web'; })
+      || app.platforms[0];
+    var action = '';
+    if (primary && primary.key === 'web') {
+      action = '<a class="pf-btn web" href="' + primary.href + '" target="_blank" rel="noopener">' +
+        '<span class="ic">' + ICONS.web + '</span><span class="pf-label">فتح</span></a>';
+    } else if (primary) {
+      action = platformHTML(primary, app);
+    }
     var iconCls = 'app-icon' + (app.iconClass ? ' ' + app.iconClass : '');
     var iconStyle = app.iconBg ? ' style="background:' + app.iconBg + '"' : '';
     return '<article class="app-card" data-platforms="' + app.platforms.map(function (p) { return p.key; }).join(' ') + '" data-name="' + app.name + ' ' + app.dev + ' ' + app.category + '">' +
@@ -698,9 +710,9 @@
             '<span class="dot"></span><span class="free">مجاني</span>' +
           '</div>' +
         '</div>' +
+        '<div class="app-action">' + action + '</div>' +
       '</div>' +
       '<p class="app-desc">' + app.desc + '</p>' +
-      '<div class="platforms">' + platforms + '</div>' +
     '</article>';
   }
 
