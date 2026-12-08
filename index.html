@@ -325,16 +325,23 @@
   .sheet-title { font-size: 22px; font-weight: 800; margin: 2px 0 2px; line-height: 1.3; }
   .sheet-dev { color: var(--green); font-weight: 700; font-size: 13px; }
   .sheet-stats { color: var(--muted); font-size: 12.5px; display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
-  .shots { display: flex; gap: 12px; overflow-x: auto; padding: 4px 0 10px; margin: 14px -6px 0; scroll-snap-type: x mandatory; }
-  .shot-frame {
-    flex-shrink: 0; width: 280px; border-radius: 14px; overflow: hidden;
-    border: 1px solid var(--line); background: var(--surface); margin: 0; scroll-snap-align: start;
-    box-shadow: var(--shadow-sm);
+  .shots {
+    display: flex; gap: 12px; overflow-x: auto; padding: 4px 22px 14px;
+    margin: 16px -22px 0; scroll-snap-type: x mandatory; scrollbar-width: thin;
   }
-  .shot-frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; }
+  .shot-frame {
+    flex: 0 0 auto; width: clamp(230px, 62vw, 300px); margin: 0;
+    border-radius: 18px; overflow: hidden; scroll-snap-align: center;
+    border: 1px solid var(--line); background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .shot-frame:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .shot-frame img { width: 100%; height: auto; display: block; }
   .shot-frame figcaption {
-    padding: 6px 10px; font-size: 11px; color: var(--muted); font-weight: 700;
-    border-top: 1px solid var(--line); background: var(--surface-2);
+    padding: 8px 12px; font-size: 11.5px; color: var(--muted); font-weight: 700;
+    border-top: 1px solid var(--line); background: var(--surface);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .app-sheet h3 { font-size: 16px; margin: 18px 0 6px; }
   .sheet-long { color: var(--muted); font-size: 13.5px; line-height: 1.95; margin: 0; }
@@ -377,7 +384,6 @@
   .settings-note { text-align: center; color: var(--muted); font-size: 11.5px; margin: 18px 0 0; }
   @media (max-width: 640px) {
     .meta-table { grid-template-columns: 1fr; }
-    .shot-frame { width: 180px; }
   }
 
   /* ===== Empty state ===== */
