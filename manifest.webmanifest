@@ -1,0 +1,20 @@
+{
+  "name": "متجر تطبيقاتي",
+  "short_name": "المتجر",
+  "description": "متجر تطبيقاتي: نزّل التطبيقات على الهاتف (APK) أو الحاسوب (EXE) أو افتحها على الويب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#0f9d76",
+  "icons": [
+    {
+      "src": "assets/icons/store.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
