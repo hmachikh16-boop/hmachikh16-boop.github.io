@@ -1,7 +1,7 @@
 {
-  "version": "1.6.0",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.6.0/apps-store-1.6.0.apk",
+  "version": "1.6.1",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.6.1/apps-store-1.6.1.apk",
   "desktopVersion": "1.2.0",
   "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-desktop-v1.2.0/AppsStore-Setup-1.2.0.exe",
-  "notes": "تحديث إلزامي: يجب تحديث المتجر للمتابعة. يعمل المتجر الآن بدون إنترنت لعرض التطبيقات، والتحميل والتحديث يحتاجان اتصالًا."
+  "notes": "تحديث إلزامي: يجب تحديث المتجر للمتابعة. يعمل المتجر بدون إنترنت لعرض التطبيقات، والتحميل والتحديث يحتاجان اتصالًا. أُصلح التثبيت وأصبحت نافذة التحديث تعرض تقدم التنزيل والتثبيت."
 }
