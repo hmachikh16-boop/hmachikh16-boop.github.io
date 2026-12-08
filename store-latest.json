@@ -1,7 +1,7 @@
 {
-  "version": "1.5.1",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.5.1/apps-store-1.5.1.apk",
+  "version": "1.5.2",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.5.2/apps-store-1.5.2.apk",
   "desktopVersion": "1.1.0",
   "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-desktop-v1.1.0/AppsStore-Setup-1.1.0.exe",
-  "notes": "تحديث إلزامي: يجب تحديث المتجر للمتابعة. يدعم فتح التطبيقات المثبتة والتنزيل المحلي والتثبيت والتحديث."
+  "notes": "تحديث إلزامي: يجب تحديث المتجر للمتابعة. يظهر الآن «فتح» للتطبيقات المثبتة و«تحديث» عند وجود إصدار أحدث، مع التنزيل المحلي والتثبيت."
 }

@@ -493,14 +493,14 @@
       rating: 4.9,
       desc: 'التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.',
       longDesc: 'متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.',
-      version: '1.5.1',
+      version: '1.5.2',
       updated: 'ديسمبر 2026',
-      size: 'EXE 97 MB · APK 3.0 MB',
+      size: 'EXE 97 MB · APK 3.1 MB',
       shots: [{ src: 'assets/shots/store-1.jpg', cap: 'واجهة المتجر' }, { src: 'assets/shots/store-2.jpg', cap: 'تفاصيل التطبيق' }, { src: 'assets/shots/store-3.jpg', cap: 'الإعدادات' }],
       icon: 'assets/icons/store.png',
       platforms: [
         { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-desktop-v1.1.0/AppsStore-Setup-1.1.0.exe' },
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.5.1/apps-store-1.5.1.apk' },
+        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.5.2/apps-store-1.5.2.apk', pkg: 'com.hmachikh.appsstore' },
         { key: 'web', href: 'https://hmachikh16-boop.github.io/' }
       ]
     },
@@ -538,7 +538,7 @@
       iconClass: 'purple',
       platforms: [
         { key: 'windows', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI_1.1.25_x64-setup.exe' },
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI-1.1.25-universal.apk' },
+        { key: 'android', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI-1.1.25-universal.apk', pkg: 'dz.exposeai.desktop' },
         { key: 'web', href: 'https://hmachikh16-boop.github.io/Expose-AI/' }
       ]
     },
@@ -556,7 +556,7 @@
       icon: 'assets/icons/kitabi.png',
       platforms: [
         { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/kitabi-v1.0.16/Kitabi_1.0.16_x64-setup.exe' },
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/kitabi-v1.0.16/Kitabi-1.0.16-universal.apk' }
+        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/kitabi-v1.0.16/Kitabi-1.0.16-universal.apk', pkg: 'dz.kitabi.desktop' }
       ]
     },
     {
@@ -573,7 +573,7 @@
       icon: 'assets/icons/pdf-reader.png',
       platforms: [
         { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/pdf-reader-v1.0.0/PDF-Reader_1.0.3_x64-setup.exe' },
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/pdf-reader-v1.0.0/pdf-reader-1.0.3.apk' },
+        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/pdf-reader-v1.0.0/pdf-reader-1.0.3.apk', pkg: 'com.hmachikh.pdfreader' },
         { key: 'web', href: 'https://hmachikh16-boop.github.io/pdf-reader/' }
       ]
     },
@@ -607,7 +607,7 @@
       icon: 'coin',
       iconClass: 'gold',
       platforms: [
-        { key: 'android', href: 'https://hmachikh16-boop.github.io/lin-go-gold-1.1.83.apk' },
+        { key: 'android', href: 'https://hmachikh16-boop.github.io/lin-go-gold-1.1.83.apk', pkg: 'com.englishtok.gold' },
         { key: 'web', href: 'https://englishtok-eight.vercel.app/' }
       ]
     }
@@ -887,10 +887,13 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshAndroidStates(); });
 
   /* ====== واجهة تقدم التنزيل (الهاتف والحاسوب) ====== */
-  // بعد تنزيل تطبيق أندرويد نفترض تثبيته، فيتحول الزر إلى «فتح».
+  // في المتصفح فقط (لا جسر أصلي): بعد تنزيل تطبيق أندرويد نفترض تثبيته.
+  // داخل تطبيق المتجر نترك الحالة الحقيقية للجسر (getInstalledVersion) حتى لا
+  // نستبدل الزر أثناء التنزيل فنفقد شريط التقدم.
   document.addEventListener('click', function (e) {
     var link = e.target.closest('a.pf-btn.android[data-app]');
     if (!link) return;
+    if (window.AndroidStore) return;
     var name = link.dataset.app;
     var version = link.dataset.version;
     setTimeout(function () {
