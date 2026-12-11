@@ -488,6 +488,20 @@
   .update-screen.open { display: block; animation: updateFade .28s ease; }
   .update-screen [hidden] { display: none !important; }
   @keyframes updateFade { from { opacity: 0; } }
+  .update-close {
+    position: absolute; top: 20px; left: 20px; z-index: 2;
+    width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08);
+    color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center;
+    transition: background .15s, border-color .15s;
+  }
+  .update-close:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .4); }
+  .update-install { margin: 16px auto 0; max-width: 420px; width: 100%; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .update-install-bar { width: 100%; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+  .update-install-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #2dd4bf, #a7fff0); transition: width .25s ease; }
+  .update-install span { font-size: 12px; font-weight: 700; color: rgba(226, 255, 250, .8); text-align: center; }
+  .update-install.error span { color: #ffb4a8; }
+  .update-install.error .update-install-bar i { background: #f87171; }
   .update-screen::before {
     content: ""; position: fixed; inset: 0; pointer-events: none;
     background-image: radial-gradient(rgba(255, 255, 255, .10) 1px, transparent 1px);
@@ -739,6 +753,7 @@
   <span class="update-orb a" aria-hidden="true"></span>
   <span class="update-orb b" aria-hidden="true"></span>
   <div class="update-inner">
+    <button class="update-close" id="update-close" aria-label="إغلاق شاشة التحديث" hidden>✕</button>
     <div class="update-brand">
       <img src="assets/icons/store.png" alt="" />
       <span>متجر تطبيقاتي</span>
@@ -781,8 +796,13 @@
         </a>
         <a class="update-action" id="update-downloads" href="https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-          التحميلات
+          <span id="update-downloads-label">التحميلات</span>
         </a>
+      </div>
+
+      <div class="update-install" id="update-install" hidden role="status" aria-live="polite">
+        <div class="update-install-bar"><i id="update-install-bar"></i></div>
+        <span id="update-install-text"></span>
       </div>
 
       <div class="update-notes" id="update-notes" hidden><b>الجديد في هذا الإصدار:</b><span id="update-notes-text"></span></div>
@@ -1355,6 +1375,7 @@
     return true;
   }
   window.__storeDownloadProgress = function (percent, status) {
+    if (typeof window.__updateScreenProgress === 'function') window.__updateScreenProgress(percent, status);
     if (!activeDownload) return;
     var bar = activeDownload.progress.querySelector('.dl-bar i');
     var pct = activeDownload.progress.querySelector('.dl-pct');
@@ -1469,26 +1490,93 @@
   /* ====== شاشة التحديث الكبيرة ====== */
   var updateScreen = document.getElementById('update-screen');
   var updateManifest = null;
+  var updateState = null;
   var countdownTimer = null;
+  var desktopUpdateReady = false;
   var STORE_APP = APPS.find(function (a) { return a.name === 'متجر تطبيقاتي'; });
+  var UPDATE_DISMISS_KEY = 'apps-store:update-dismissed:v1';
+  var UPDATE_DEVICE_KEY = 'apps-store:device:v1';
   /* معاينة: افتح الصفحة بـ ?update=1 لرؤية الشاشة دون إصدار أحدث. */
   var previewUpdate = /[?&]update=1(&|$)/.test(location.search);
+
+  function storePlatform() {
+    try {
+      if (window.AndroidStore && typeof window.AndroidStore.getInstalledVersion === 'function') return 'android';
+      if (window.DesktopStore && typeof window.DesktopStore.getInstalledVersion === 'function') return 'desktop';
+    } catch (e) { /* ignore */ }
+    return 'web';
+  }
 
   /* كل منصة تقارن إصدارها الصحيح: الهاتف مع version والحاسوب مع desktopVersion. */
   function storeUpdateState(manifest) {
     var m = manifest || {};
+    var platform = storePlatform();
     var current = '';
+    if (platform === 'android') {
+      try { current = window.AndroidStore.getInstalledVersion('com.hmachikh.appsstore') || ''; } catch (e) { current = ''; }
+      return { platform: platform, current: current || (STORE_APP ? STORE_APP.version : '0'), next: m.version || '', min: m.minSupportedVersion || '' };
+    }
+    if (platform === 'desktop') {
+      try { current = window.DesktopStore.getInstalledVersion('Apps Store') || ''; } catch (e) { current = ''; }
+      return { platform: platform, current: current || '0', next: m.desktopVersion || m.version || '', min: m.desktopMinSupportedVersion || m.minSupportedVersion || '' };
+    }
+    return { platform: platform, current: STORE_APP ? STORE_APP.version : '0', next: m.version || '', min: '' };
+  }
+
+  function updateIsMandatory(manifest, st) {
+    if (manifest && manifest.mandatory === true) return true;
+    return !!(st && st.min && isNewer(st.min, st.current));
+  }
+
+  /* إصدار تدريجي: نسبة ثابتة لكل جهاز حتى لا تتغيّر الحالة في كل فتح. */
+  function deviceBucket() {
+    var id = '';
     try {
-      if (window.AndroidStore && typeof window.AndroidStore.getInstalledVersion === 'function') {
-        current = window.AndroidStore.getInstalledVersion('com.hmachikh.appsstore') || '';
-        return { current: current || (STORE_APP ? STORE_APP.version : '0'), next: m.version || '' };
+      id = localStorage.getItem(UPDATE_DEVICE_KEY) || '';
+      if (!id) {
+        id = Date.now().toString(36) + Math.random().toString(36).slice(2);
+        localStorage.setItem(UPDATE_DEVICE_KEY, id);
       }
-      if (window.DesktopStore && typeof window.DesktopStore.getInstalledVersion === 'function') {
-        current = window.DesktopStore.getInstalledVersion('Apps Store') || '';
-        return { current: current || '0', next: m.desktopVersion || m.version || '' };
-      }
-    } catch (e) { /* ignore */ }
-    return { current: STORE_APP ? STORE_APP.version : '0', next: m.version || '' };
+    } catch (e) { id = navigator.userAgent || 'device'; }
+    var h = 0;
+    for (var i = 0; i < id.length; i++) h = ((h << 5) - h + id.charCodeAt(i)) | 0;
+    return Math.abs(h) % 100;
+  }
+
+  function rolloutAllows(manifest) {
+    var r = Number(manifest && manifest.rollout);
+    if (!isFinite(r) || r >= 100) return true;
+    if (r <= 0) return false;
+    return deviceBucket() < r;
+  }
+
+  function isUpdateDismissed(manifest) {
+    try { return localStorage.getItem(UPDATE_DISMISS_KEY) === String((manifest && manifest.version) || ''); } catch (e) { return false; }
+  }
+
+  function setUpdateInstallStatus(text, percent, isError) {
+    var box = document.getElementById('update-install');
+    var bar = document.getElementById('update-install-bar');
+    var label = document.getElementById('update-install-text');
+    if (!box || !bar || !label) return;
+    if (text === null) { box.hidden = true; return; }
+    box.hidden = false;
+    box.classList.toggle('error', !!isError);
+    label.textContent = text;
+    bar.style.width = Math.max(0, Math.min(100, percent || 0)) + '%';
+  }
+
+  /* يستدعيها الجسر الأصلي عبر __storeDownloadProgress. */
+  window.__updateScreenProgress = function (percent, status) {
+    if (!updateScreen || !updateScreen.classList.contains('open')) return;
+    if (status === 'error' || percent < 0) { setUpdateInstallStatus('تعذّر التحديث — أعد المحاولة أو حمّله من صفحة الإصدارات.', 0, true); return; }
+    if (status === 'done') { setUpdateInstallStatus('تم التثبيت بنجاح ✓', 100); return; }
+    if (status === 'installing' || percent >= 100) { setUpdateInstallStatus('اكتمل التنزيل — أكمل التثبيت من نافذة النظام.', 100); return; }
+    setUpdateInstallStatus('جارٍ تنزيل التحديث… ' + percent + '%', percent);
+  };
+
+  function stopCountdown() {
+    if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
   }
 
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
@@ -1500,7 +1588,7 @@
     var seconds = document.getElementById('cd-seconds');
     var dateEl = document.getElementById('update-date');
     var countdownEl = document.getElementById('countdown');
-    if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+    stopCountdown();
     if (!target || isNaN(target.getTime())) {
       if (countdownEl) countdownEl.hidden = true;
       if (dateEl) dateEl.textContent = 'التحديث متاح الآن — نزّل الإصدار الجديد من زر التحميلات.';
@@ -1549,20 +1637,43 @@
     }
   }
 
-  function showUpdateScreen(manifest, current, target) {
-    if (!updateScreen || !manifest) return;
+  function configureUpdateDownloads(st, manifest) {
+    var a = document.getElementById('update-downloads');
+    var label = document.getElementById('update-downloads-label');
+    if (!a) return;
+    var canAndroid = st.platform === 'android' && window.AndroidStore &&
+      typeof window.AndroidStore.downloadApkVerified === 'function' && manifest.apkUrl;
+    var canDesktop = st.platform === 'desktop' && window.DesktopStore &&
+      (typeof window.DesktopStore.downloadAppUpdate === 'function' || typeof window.DesktopStore.downloadFile === 'function');
+    if (canAndroid || canDesktop) {
+      a.href = '#';
+      a.removeAttribute('target');
+      a.removeAttribute('rel');
+      if (label) label.textContent = 'تحديث الآن';
+    } else {
+      a.href = manifest.downloadsUrl || manifest.apkUrl || '#';
+      a.target = '_blank';
+      a.rel = 'noopener';
+      if (label) label.textContent = 'التحميلات';
+    }
+  }
+
+  function showUpdateScreen(manifest, st, mandatory) {
+    if (!updateScreen || !manifest || !st) return;
     updateManifest = manifest;
-    var next = target || manifest.version || '';
-    var newer = next && isNewer(next, current);
+    updateState = { manifest: manifest, st: st, mandatory: !!mandatory };
+    desktopUpdateReady = false;
+    var next = st.next || manifest.version || '';
+    var newer = next && isNewer(next, st.current);
     var line = document.getElementById('update-version-line');
     if (line) {
-      if (newer) { line.hidden = false; line.textContent = current + ' → ' + next; }
+      if (newer) { line.hidden = false; line.textContent = st.current + ' → ' + next; }
       else { line.hidden = true; line.textContent = ''; }
     }
     var currentEl = document.getElementById('update-current');
-    if (currentEl) currentEl.textContent = 'الإصدار الحالي: ' + current;
+    if (currentEl) currentEl.textContent = 'الإصدار الحالي: ' + st.current;
     var kicker = document.getElementById('update-kicker');
-    if (kicker) kicker.textContent = newer ? '✦ إصدار ' + next + ' قادم' : '✦ معاينة شاشة التحديث';
+    if (kicker) kicker.textContent = mandatory ? '✦ تحديث مهم مطلوب' : newer ? '✦ إصدار ' + next + ' متاح' : '✦ معاينة شاشة التحديث';
     var notesEl = document.getElementById('update-notes');
     var notesText = document.getElementById('update-notes-text');
     if (notesEl && notesText) {
@@ -1573,28 +1684,97 @@
     setUpdateLink('update-support', manifest.supportUrl);
     setUpdateLink('update-contact', manifest.contactUrl);
     setUpdateLink('update-notifications', manifest.notificationsUrl);
-    setUpdateLink('update-downloads', manifest.downloadsUrl || manifest.apkUrl);
+    configureUpdateDownloads(st, manifest);
+    var close = document.getElementById('update-close');
+    if (close) close.hidden = !!mandatory;
+    updateScreen.classList.toggle('mandatory', !!mandatory);
+    setUpdateInstallStatus(null);
     setCountdown(manifest.releaseAt ? new Date(manifest.releaseAt) : null);
     updateScreen.classList.add('open');
     document.body.classList.add('update-lock');
-    var cta = document.getElementById('update-site');
-    if (cta && cta.focus) { try { cta.focus({ preventScroll: true }); } catch (e) { cta.focus(); } }
+    var focusEl = document.getElementById(mandatory ? 'update-site' : 'update-close');
+    if (focusEl && focusEl.focus) { try { focusEl.focus({ preventScroll: true }); } catch (e) { focusEl.focus(); } }
   }
 
-  function loadStoreManifest() {
+  function closeUpdateScreen() {
+    if (!updateScreen) return;
+    if (updateState && !updateState.mandatory) {
+      try { localStorage.setItem(UPDATE_DISMISS_KEY, String(updateState.manifest.version || '')); } catch (e) { /* ignore */ }
+    }
+    updateScreen.classList.remove('open');
+    document.body.classList.remove('update-lock');
+    stopCountdown();
+    desktopUpdateReady = false;
+  }
+
+  function startInAppUpdate(e) {
+    if (!updateState) return;
+    var m = updateState.manifest;
+    var st = updateState.st;
+    if (st.platform === 'android' && window.AndroidStore &&
+        typeof window.AndroidStore.downloadApkVerified === 'function' && m.apkUrl) {
+      e.preventDefault();
+      setUpdateInstallStatus('جارٍ تنزيل التحديث…', 0);
+      try { window.AndroidStore.downloadApkVerified(m.apkUrl, m.apkSha256 || ''); }
+      catch (err) { setUpdateInstallStatus('تعذّر بدء التحديث.', 0, true); }
+      return;
+    }
+    if (st.platform === 'desktop' && window.DesktopStore) {
+      if (desktopUpdateReady && typeof window.DesktopStore.installAppUpdate === 'function') {
+        e.preventDefault();
+        window.DesktopStore.installAppUpdate();
+        return;
+      }
+      if (typeof window.DesktopStore.downloadAppUpdate === 'function') {
+        e.preventDefault();
+        setUpdateInstallStatus('جارٍ تجهيز التحديث…', 0);
+        window.DesktopStore.downloadAppUpdate().then(function (ok) {
+          if (ok) {
+            desktopUpdateReady = true;
+            var label = document.getElementById('update-downloads-label');
+            if (label) label.textContent = 'إعادة التشغيل والتثبيت';
+            setUpdateInstallStatus('اكتمل التنزيل — اضغط «إعادة التشغيل والتثبيت».', 100);
+          } else {
+            setUpdateInstallStatus('تعذّر تنزيل التحديث.', 0, true);
+          }
+        }).catch(function () { setUpdateInstallStatus('تعذّر تنزيل التحديث.', 0, true); });
+        return;
+      }
+      if (typeof window.DesktopStore.downloadFile === 'function' && m.desktopUrl) {
+        e.preventDefault();
+        window.DesktopStore.downloadFile(m.desktopUrl, m.desktopSha256 || '');
+        return;
+      }
+    }
+  }
+
+  function loadStoreManifest(force) {
     return fetch('store-latest.json', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         updateManifest = j || null;
-        if (j && j.version) {
-          var sv = document.getElementById('settings-version');
-          if (sv) sv.textContent = j.version;
-          var st = storeUpdateState(j);
-          if (isNewer(st.next, st.current) || previewUpdate) showUpdateScreen(j, st.current, st.next);
-        }
+        if (!j || !j.version) return j;
+        var sv = document.getElementById('settings-version');
+        if (sv) sv.textContent = j.version;
+        var st = storeUpdateState(j);
+        var newer = isNewer(st.next, st.current);
+        var mandatory = updateIsMandatory(j, st);
+        var allowed = mandatory || (rolloutAllows(j) && !isUpdateDismissed(j));
+        if ((newer && (force || allowed)) || previewUpdate) showUpdateScreen(j, st, mandatory);
         return j;
       })
       .catch(function () { return null; });
+  }
+
+  var updateCloseBtn = document.getElementById('update-close');
+  if (updateCloseBtn) updateCloseBtn.addEventListener('click', closeUpdateScreen);
+  var updateDownloadsBtn = document.getElementById('update-downloads');
+  if (updateDownloadsBtn) updateDownloadsBtn.addEventListener('click', startInAppUpdate);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && updateScreen.classList.contains('open') && updateState && !updateState.mandatory) closeUpdateScreen();
+  });
+  if (window.DesktopStore && typeof window.DesktopStore.onUpdateProgress === 'function') {
+    window.DesktopStore.onUpdateProgress(function (percent, status) { window.__updateScreenProgress(percent, status); });
   }
   loadStoreManifest();
 
@@ -1623,17 +1803,13 @@
   applyTheme();
 
   var checkUpdates = document.getElementById('check-updates');
-  if (window.AndroidStore && typeof window.AndroidStore.checkForUpdates === 'function') {
-    checkUpdates.addEventListener('click', function () { window.AndroidStore.checkForUpdates(); });
-  } else {
-    checkUpdates.addEventListener('click', function () {
-      loadStoreManifest().then(function (j) {
-        if (!j || !j.version) { toast('تعذّر التحقق من التحديثات'); return; }
-        var st = storeUpdateState(j);
-        if (!isNewer(st.next, st.current) && !updateScreen.classList.contains('open')) toast('لديك أحدث إصدار من المتجر');
-      });
+  if (checkUpdates) checkUpdates.addEventListener('click', function () {
+    loadStoreManifest(true).then(function (j) {
+      if (!j || !j.version) { toast('تعذّر التحقق من التحديثات'); return; }
+      var st = storeUpdateState(j);
+      if (!isNewer(st.next, st.current) && !updateScreen.classList.contains('open')) toast('لديك أحدث إصدار من المتجر');
     });
-  }
+  });
 
   /* ====== bottom nav (mobile) ====== */
   document.querySelector('.bottom-nav').addEventListener('click', function (e) {
