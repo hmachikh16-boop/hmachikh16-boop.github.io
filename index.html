@@ -825,14 +825,14 @@
       rating: 4.9,
       desc: 'التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.',
       longDesc: 'متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.',
-      version: '1.6.2',
+      version: '1.7.0',
       updated: 'ديسمبر 2026',
       size: 'EXE 97 MB · APK 4.2 MB',
       shots: [{ src: 'assets/shots/store-1.jpg', cap: 'واجهة المتجر' }, { src: 'assets/shots/store-2.jpg', cap: 'تفاصيل التطبيق' }, { src: 'assets/shots/store-3.jpg', cap: 'الإعدادات' }],
       icon: 'assets/icons/store.png',
       platforms: [
-        { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-desktop-v1.2.0/AppsStore-Setup-1.2.0.exe', win: 'Apps Store', winVersion: '1.2.0' },
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.6.2/apps-store-1.6.2.apk', pkg: 'com.hmachikh.appsstore' },
+        { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.0/AppsStore-Setup-1.3.0.exe', win: 'Apps Store', winVersion: '1.3.0' },
+        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.0/apps-store-1.7.0.apk', pkg: 'com.hmachikh.appsstore' },
         { key: 'web', href: 'https://hmachikh16-boop.github.io/' }
       ]
     },
@@ -1474,16 +1474,21 @@
   /* معاينة: افتح الصفحة بـ ?update=1 لرؤية الشاشة دون إصدار أحدث. */
   var previewUpdate = /[?&]update=1(&|$)/.test(location.search);
 
-  function currentStoreVersion() {
-    var v = '';
+  /* كل منصة تقارن إصدارها الصحيح: الهاتف مع version والحاسوب مع desktopVersion. */
+  function storeUpdateState(manifest) {
+    var m = manifest || {};
+    var current = '';
     try {
       if (window.AndroidStore && typeof window.AndroidStore.getInstalledVersion === 'function') {
-        v = window.AndroidStore.getInstalledVersion('com.hmachikh.appsstore') || '';
-      } else if (window.DesktopStore && typeof window.DesktopStore.getInstalledVersion === 'function') {
-        v = window.DesktopStore.getInstalledVersion('Apps Store') || '';
+        current = window.AndroidStore.getInstalledVersion('com.hmachikh.appsstore') || '';
+        return { current: current || (STORE_APP ? STORE_APP.version : '0'), next: m.version || '' };
       }
-    } catch (e) { v = ''; }
-    return v || (STORE_APP ? STORE_APP.version : '0');
+      if (window.DesktopStore && typeof window.DesktopStore.getInstalledVersion === 'function') {
+        current = window.DesktopStore.getInstalledVersion('Apps Store') || '';
+        return { current: current || '0', next: m.desktopVersion || m.version || '' };
+      }
+    } catch (e) { /* ignore */ }
+    return { current: STORE_APP ? STORE_APP.version : '0', next: m.version || '' };
   }
 
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
@@ -1544,10 +1549,10 @@
     }
   }
 
-  function showUpdateScreen(manifest, current) {
+  function showUpdateScreen(manifest, current, target) {
     if (!updateScreen || !manifest) return;
     updateManifest = manifest;
-    var next = manifest.version || '';
+    var next = target || manifest.version || '';
     var newer = next && isNewer(next, current);
     var line = document.getElementById('update-version-line');
     if (line) {
@@ -1584,8 +1589,8 @@
         if (j && j.version) {
           var sv = document.getElementById('settings-version');
           if (sv) sv.textContent = j.version;
-          var current = currentStoreVersion();
-          if (isNewer(j.version, current) || previewUpdate) showUpdateScreen(j, current);
+          var st = storeUpdateState(j);
+          if (isNewer(st.next, st.current) || previewUpdate) showUpdateScreen(j, st.current, st.next);
         }
         return j;
       })
@@ -1624,8 +1629,8 @@
     checkUpdates.addEventListener('click', function () {
       loadStoreManifest().then(function (j) {
         if (!j || !j.version) { toast('تعذّر التحقق من التحديثات'); return; }
-        var current = currentStoreVersion();
-        if (!isNewer(j.version, current) && !updateScreen.classList.contains('open')) toast('لديك أحدث إصدار من المتجر');
+        var st = storeUpdateState(j);
+        if (!isNewer(st.next, st.current) && !updateScreen.classList.contains('open')) toast('لديك أحدث إصدار من المتجر');
       });
     });
   }

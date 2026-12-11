@@ -1,13 +1,13 @@
 {
-  "version": "1.6.2",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.6.2/apps-store-1.6.2.apk",
-  "desktopVersion": "1.2.0",
-  "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-desktop-v1.2.0/AppsStore-Setup-1.2.0.exe",
+  "version": "1.7.0",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.0/apps-store-1.7.0.apk",
+  "desktopVersion": "1.3.0",
+  "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.0/AppsStore-Setup-1.3.0.exe",
   "releaseAt": "2026-12-20T18:00:00+01:00",
   "siteUrl": "https://hmachikh16-boop.github.io/",
   "supportUrl": "https://www.facebook.com/hma.chikh14/?locale=ar_AR",
   "contactUrl": "tel:0665003037",
   "notificationsUrl": "https://www.facebook.com/hma.chikh14/?locale=ar_AR",
   "downloadsUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases",
-  "notes": "تحديث إلزامي: يجب تحديث المتجر للمتابعة. يعمل المتجر بدون إنترنت لعرض التطبيقات، والتحميل والتحديث يحتاجان اتصالًا. تحسين: رسائل واضحة عند رفض التثبيت (Play Protect، توقيع مختلف، مساحة…) وخيار متابعة بعد تكرار الفشل."
+  "notes": "تحديث كبير: شاشة تحديث احترافية بعدّاد تنازلي وروابط الدعم والإشعارات والتحميلات، وتحسين أزرار فتح/تحديث التطبيقات المثبّتة. يجب تحديث المتجر للمتابعة. يعمل المتجر بدون إنترنت للعرض، والتحميل والتحديث يحتاجان اتصالًا."
 }
