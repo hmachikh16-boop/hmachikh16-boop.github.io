@@ -33,12 +33,33 @@ function copy(src, dest) {
   }
 }
 
+/*
+ * المانيفست المضمّن داخل التطبيق لا يمكن أن يحمل بصمة حزمته نفسها (مرجعية
+ * ذاتية مستحيلة)، لذا نُزيل البصمات من النسخ المضمّنة فقط. التطبيق يجلب
+ * المانيفست الحيّ أولًا (وهو يحمل البصمات الصحيحة دائمًا)، وتُترك البصمة
+ * فارغة في الوضع الاحتياطي ليتجاوز الفحص بدل رفض تحديث صحيح.
+ */
+function copyManifest(src, dest) {
+  copy(src, dest);
+  try {
+    const data = JSON.parse(fs.readFileSync(dest, 'utf8'));
+    let changed = false;
+    for (const key of ['apkSha256', 'desktopSha256']) {
+      if (data[key]) { delete data[key]; changed = true; }
+    }
+    if (changed) fs.writeFileSync(dest, JSON.stringify(data, null, 2) + '\n');
+  } catch (e) {
+    console.warn('warn: could not strip hashes from', dest, '-', e.message);
+  }
+}
+
 for (const target of targets) {
   fs.mkdirSync(target, { recursive: true });
   for (const entry of entries) {
     const src = path.join(root, entry);
     if (!fs.existsSync(src)) continue;
-    copy(src, path.join(target, entry));
+    if (entry === 'store-latest.json') copyManifest(src, path.join(target, entry));
+    else copy(src, path.join(target, entry));
   }
   console.log('synced ->', path.relative(project, target));
 }

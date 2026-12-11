@@ -1,10 +1,10 @@
 {
-  "version": "1.7.0",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.0/apps-store-1.7.0.apk",
-  "apkSha256": "4c59fe85a5df661ec94205f01a1dcf662453f24033b5a3f2ee140dd95431bcfd",
-  "desktopVersion": "1.3.0",
-  "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.0/AppsStore-Setup-1.3.0.exe",
-  "desktopSha256": "2cae3837df6d06ffc06fc69f1e4abcbbd54e96d15639edfb48d70d55fb77636f",
+  "version": "1.7.1",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.1/apps-store-1.7.1.apk",
+  "apkSha256": "8f1ba362dd8d53f0474ee781d3f066f012f49a11fc89b87f8bddb25f821f7c6a",
+  "desktopVersion": "1.3.1",
+  "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.1/AppsStore-Setup-1.3.1.exe",
+  "desktopSha256": "7d3d6440e1eaac0666496d80ef1c49abd317520b6529e7cc4a49888ed066ffec",
   "releaseAt": "2026-12-20T18:00:00+01:00",
   "minSupportedVersion": "1.6.0",
   "desktopMinSupportedVersion": "1.1.0",
@@ -15,5 +15,5 @@
   "contactUrl": "tel:0665003037",
   "notificationsUrl": "https://www.facebook.com/hma.chikh14/?locale=ar_AR",
   "downloadsUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases",
-  "notes": "تحديث كبير: شاشة تحديث احترافية بعدّاد تنازلي وروابط الدعم والإشعارات والتحميلات، وتحسين أزرار فتح/تحديث التطبيقات المثبّتة. يجب تحديث المتجر للمتابعة. يعمل المتجر بدون إنترنت للعرض، والتحميل والتحديث يحتاجان اتصالًا."
+  "notes": "تحديث احترافي: جلب فوري لبيانات التحديث من الموقع مع نسخة احتياطية تعمل دون إنترنت، وتنزيل وتثبيت من داخل التطبيق، وتحقق من بصمة الملفات، وحركات وتحسينات في شاشة التحديث."
 }

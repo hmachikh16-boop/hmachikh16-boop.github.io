@@ -555,6 +555,10 @@
   }
   .cd-cell span { display: block; margin-top: 8px; font-size: 11.5px; font-weight: 700; color: rgba(214, 255, 247, .68); }
   .cd-cell::after { content: ""; position: absolute; inset: auto 12px 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(45, 212, 191, .6), transparent); }
+  .cd-cell.bump b { animation: cdBump .35s ease; }
+  @keyframes cdBump {
+    40% { transform: translateY(-4px); color: #a7fff0; text-shadow: 0 0 18px rgba(45, 212, 191, .55); }
+  }
   .update-date { margin: 0 0 26px; font-size: 12.5px; color: rgba(214, 255, 247, .62); font-weight: 600; }
   .update-cta {
     display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -589,6 +593,12 @@
     color: rgba(214, 255, 247, .5); font-size: 11.5px; font-weight: 600;
   }
   body.update-lock { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) {
+    .update-screen.open { animation: none; }
+    .update-orb { animation: none !important; }
+    .cd-cell.bump b { animation: none; }
+    .update-cta, .update-action, .update-close, .update-install-bar i { transition: none; }
+  }
   @media (max-width: 560px) {
     .update-inner { padding: 20px 16px 24px; }
     .countdown { gap: 7px; }
@@ -765,7 +775,7 @@
       <p class="update-sub">نجهّز لك تجربة متجر أسرع وأجمل مع مزايا جديدة. ترقّب الإصدار القادم — سيظهر هنا فور توفره.</p>
       <span class="update-version-line" id="update-version-line" hidden></span>
 
-      <div class="countdown" id="countdown" aria-live="polite" aria-label="العد التنازلي لموعد الإصدار">
+      <div class="countdown" id="countdown" aria-label="العد التنازلي لموعد الإصدار">
         <div class="cd-cell"><b id="cd-days">00</b><span>يوم</span></div>
         <div class="cd-cell"><b id="cd-hours">00</b><span>ساعة</span></div>
         <div class="cd-cell"><b id="cd-minutes">00</b><span>دقيقة</span></div>
@@ -845,9 +855,9 @@
       rating: 4.9,
       desc: 'التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.',
       longDesc: 'متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.',
-      version: '1.7.0',
+      version: '1.7.1',
       updated: 'ديسمبر 2026',
-      size: 'EXE 97 MB · APK 4.2 MB',
+      size: 'EXE 98 MB · APK 4.2 MB',
       shots: [{ src: 'assets/shots/store-1.jpg', cap: 'واجهة المتجر' }, { src: 'assets/shots/store-2.jpg', cap: 'تفاصيل التطبيق' }, { src: 'assets/shots/store-3.jpg', cap: 'الإعدادات' }],
       icon: 'assets/icons/store.png',
       platforms: [
@@ -1581,6 +1591,17 @@
 
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
+  function setCdCell(el, value) {
+    if (!el || el.textContent === value) return;
+    el.textContent = value;
+    var cell = el.parentElement;
+    if (cell && cell.classList) {
+      cell.classList.remove('bump');
+      void cell.offsetWidth; /* إعادة تشغيل الحركة */
+      cell.classList.add('bump');
+    }
+  }
+
   function setCountdown(target) {
     var days = document.getElementById('cd-days');
     var hours = document.getElementById('cd-hours');
@@ -1612,10 +1633,10 @@
         if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
         return;
       }
-      if (days) days.textContent = pad2(Math.floor(diff / 86400000));
-      if (hours) hours.textContent = pad2(Math.floor(diff / 3600000) % 24);
-      if (minutes) minutes.textContent = pad2(Math.floor(diff / 60000) % 60);
-      if (seconds) seconds.textContent = pad2(Math.floor(diff / 1000) % 60);
+      if (days) setCdCell(days, pad2(Math.floor(diff / 86400000)));
+      if (hours) setCdCell(hours, pad2(Math.floor(diff / 3600000) % 24));
+      if (minutes) setCdCell(minutes, pad2(Math.floor(diff / 60000) % 60));
+      if (seconds) setCdCell(seconds, pad2(Math.floor(diff / 1000) % 60));
       if (dateEl) dateEl.textContent = 'موعد الإصدار: ' + dateText;
     }
     tick();
@@ -1748,22 +1769,114 @@
     }
   }
 
-  function loadStoreManifest(force) {
-    return fetch('store-latest.json', { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        updateManifest = j || null;
-        if (!j || !j.version) return j;
-        var sv = document.getElementById('settings-version');
-        if (sv) sv.textContent = j.version;
-        var st = storeUpdateState(j);
-        var newer = isNewer(st.next, st.current);
-        var mandatory = updateIsMandatory(j, st);
-        var allowed = mandatory || (rolloutAllows(j) && !isUpdateDismissed(j));
-        if ((newer && (force || allowed)) || previewUpdate) showUpdateScreen(j, st, mandatory);
-        return j;
+  /* ====== جلب مانيفست التحديث — متعدد المصادر حتى لا يتعطل وصول التحديث ======
+     1) النسخة الحيّة المنشورة على الموقع (تصل فورًا لكل الأجهزة والتطبيقات)
+     2) نسخة محفوظة محليًا (عند انقطاع الشبكة أو بطء الخادم)
+     3) النسخة المضمّنة داخل التطبيق (مصدر أخير لا يعطل الواجهة أبدًا)
+     مع مهلة زمنية لكل محاولة وإعادة محاولة وتحقق من صحة البيانات. */
+  var MANIFEST_LIVE_URL = 'https://hmachikh16-boop.github.io/store-latest.json';
+  var MANIFEST_LIVE_ORIGIN = 'https://hmachikh16-boop.github.io';
+  var MANIFEST_CACHE_KEY = 'apps-store:manifest-cache:v1';
+  var MANIFEST_CACHE_MAX_AGE = 45 * 24 * 60 * 60 * 1000; /* 45 يومًا */
+  var manifestRetryCount = 0;
+  var manifestRetryTimer = null;
+
+  function validateManifest(j) {
+    if (!j || typeof j !== 'object') return null;
+    if (!/^\d+(\.\d+){0,3}$/.test(String(j.version || ''))) return null;
+    var urlFields = ['apkUrl', 'desktopUrl', 'siteUrl', 'supportUrl', 'contactUrl', 'notificationsUrl', 'downloadsUrl'];
+    for (var i = 0; i < urlFields.length; i++) {
+      var u = j[urlFields[i]];
+      if (u != null && u !== '' && !/^(https|tel|mailto):/i.test(String(u))) return null;
+    }
+    if (j.rollout != null && j.rollout !== '' && !(Number(j.rollout) >= 0 && Number(j.rollout) <= 100)) return null;
+    return j;
+  }
+
+  function fetchManifestOnce(url, timeoutMs) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = null;
+    if (ctrl) {
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) { /* ignore */ } }, timeoutMs || 8000);
+    }
+    function done() { if (timer) clearTimeout(timer); }
+    return fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
       })
-      .catch(function () { return null; });
+      .then(function (j) {
+        done();
+        var v = validateManifest(j);
+        if (!v) throw new Error('بيانات مانيفست غير صالحة');
+        return v;
+      }, function (err) { done(); throw err; });
+  }
+
+  function fetchManifestRetry(url, attempts, delayMs) {
+    return fetchManifestOnce(url).catch(function (err) {
+      if (attempts <= 1) throw err;
+      return new Promise(function (resolve) { setTimeout(resolve, delayMs || 800); })
+        .then(function () { return fetchManifestRetry(url, attempts - 1, delayMs); });
+    });
+  }
+
+  function saveManifestCache(j) {
+    try { localStorage.setItem(MANIFEST_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: j })); } catch (e) { /* ignore */ }
+  }
+
+  function loadManifestCache() {
+    try {
+      var o = JSON.parse(localStorage.getItem(MANIFEST_CACHE_KEY) || 'null');
+      if (!o || !o.data || (Date.now() - (o.ts || 0)) > MANIFEST_CACHE_MAX_AGE) return null;
+      return validateManifest(o.data);
+    } catch (e) { return null; }
+  }
+
+  function scheduleManifestRetry() {
+    if (updateManifest || manifestRetryCount >= 5 || manifestRetryTimer) return;
+    manifestRetryCount++;
+    manifestRetryTimer = setTimeout(function () {
+      manifestRetryTimer = null;
+      loadStoreManifest(false);
+    }, 4000 * manifestRetryCount);
+  }
+
+  function applyStoreManifest(j, force) {
+    updateManifest = j || null;
+    if (!j || !j.version) return j;
+    var sv = document.getElementById('settings-version');
+    if (sv) sv.textContent = j.version;
+    var st = storeUpdateState(j);
+    var newer = isNewer(st.next, st.current);
+    var mandatory = updateIsMandatory(j, st);
+    var allowed = mandatory || (rolloutAllows(j) && !isUpdateDismissed(j));
+    if ((newer && (force || allowed)) || previewUpdate) showUpdateScreen(j, st, mandatory);
+    return j;
+  }
+
+  function loadStoreManifest(force) {
+    var sources = [MANIFEST_LIVE_URL];
+    if (location.origin !== MANIFEST_LIVE_ORIGIN) sources.push('store-latest.json');
+    var chain = Promise.reject(new Error('start'));
+    sources.forEach(function (url) {
+      chain = chain.catch(function () { return fetchManifestRetry(url, 2, 800); });
+    });
+    return chain
+      .then(function (j) {
+        manifestRetryCount = 0;
+        saveManifestCache(j);
+        try { return applyStoreManifest(j, force); } catch (e) { return null; }
+      })
+      .catch(function () {
+        var cached = null;
+        try { cached = loadManifestCache(); } catch (e) { cached = null; }
+        if (cached) {
+          try { return applyStoreManifest(cached, force); } catch (e) { return null; }
+        }
+        if (!force) scheduleManifestRetry();
+        return null;
+      });
   }
 
   var updateCloseBtn = document.getElementById('update-close');
@@ -1777,6 +1890,28 @@
     window.DesktopStore.onUpdateProgress(function (percent, status) { window.__updateScreenProgress(percent, status); });
   }
   loadStoreManifest();
+  /* عند عودة الشبكة نجلب أحدث مانيفست فورًا — يضمن وصول التحديث لكل الأجهزة. */
+  window.addEventListener('online', function () {
+    manifestRetryCount = 0;
+    if (manifestRetryTimer) { clearTimeout(manifestRetryTimer); manifestRetryTimer = null; }
+    loadStoreManifest(false);
+  });
+  /* حبس التركيز داخل شاشة التحديث حتى لا يهرب المؤشر إلى الخلفية. */
+  updateScreen.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || !updateScreen.classList.contains('open')) return;
+    var nodes = updateScreen.querySelectorAll('button, a[href]');
+    var items = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!n.hidden && n.offsetParent !== null) items.push(n);
+    }
+    if (!items.length) { e.preventDefault(); return; }
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (items.indexOf(document.activeElement) === -1) { e.preventDefault(); first.focus(); }
+  });
 
   /* ====== المظهر: فاتح / داكن / تلقائي ====== */
   var THEME_KEY = 'apps-store:theme:v1';
