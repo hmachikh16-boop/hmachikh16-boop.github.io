@@ -1021,11 +1021,34 @@
     toast('لا يوجد اتصال بالإنترنت — التحميل يحتاج اتصالًا');
   }, true);
 
-  var INSTALLED_KEY = 'apps-store:installed:v1';
-  var installedVersions = {};
-  try { installedVersions = JSON.parse(localStorage.getItem(INSTALLED_KEY) || 'null') || {}; } catch (e) { installedVersions = {}; }
+  /* العلامات تخزين v2 بصيغة {v,t} وصلاحية أسبوع:
+     - القديم (v1) يُتجاهل نهائيًا ⇒ من كانت علامته عالقة بزر «فتح» يعود زر
+       «تحميل» فورًا عند أول فتح للموقع.
+     - الصلاحية تمنع بقاء علامة خاطئة إلى الأبد لو لم ينقر المستخدم. */
+  var INSTALLED_KEY = 'apps-store:installed:v2';
+  var INSTALLED_TTL = 7 * 24 * 60 * 60 * 1000;
+  var installedVersions = {}; /* اسم التطبيق -> { v: الإصدار, t: وقت الحفظ } */
+  try { localStorage.removeItem('apps-store:installed:v1'); } catch (e) { /* ignore */ }
+  try {
+    var rawInstalled = JSON.parse(localStorage.getItem(INSTALLED_KEY) || 'null') || {};
+    Object.keys(rawInstalled).forEach(function (k) {
+      var rec = rawInstalled[k];
+      if (rec && typeof rec === 'object' && rec.v) installedVersions[k] = rec;
+    });
+  } catch (e) { installedVersions = {}; }
   function saveInstalled() {
     try { localStorage.setItem(INSTALLED_KEY, JSON.stringify(installedVersions)); } catch (e) { /* ignore */ }
+  }
+  /* الإصدار المحفوظ فقط ما دامت العلامة سارية (أسبوع). */
+  function installedVersionOf(name) {
+    var rec = installedVersions[name];
+    if (!rec || typeof rec !== 'object') return null;
+    if (!rec.t || (Date.now() - rec.t) > INSTALLED_TTL) {
+      delete installedVersions[name];
+      saveInstalled();
+      return null;
+    }
+    return rec.v || null;
   }
   function cmpVersion(a, b) {
     var pa = String(a || '0').split('.').map(Number);
@@ -1036,9 +1059,24 @@
     }
     return 0;
   }
-  function openAppIntent(pkg) {
+  /* رابط احتياطي مضمون: إن لم يكن التطبيق مثبّتًا يعود المتصفح إلى نفس الصفحة
+     بعلامة openfailed فنُعيد زر التحميل فورًا. بدونه يفتح Chrome متجر Play
+     وتُخفى الصفحة فيظن الكود خطأً أن الفتح نجح (سبب علامة «فتح» العالقة). */
+  function openFailedUrl(name) {
+    try {
+      var u = new URL(location.href);
+      u.hash = '';
+      u.searchParams.set('openfailed', name || '');
+      return u.toString();
+    } catch (e) {
+      return location.origin + '/?openfailed=' + encodeURIComponent(name || '');
+    }
+  }
+  function openAppIntent(pkg, appName) {
     return 'intent://#Intent;package=' + pkg +
-      ';action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end';
+      ';action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER' +
+      ';S.browser_fallback_url=' + encodeURIComponent(openFailedUrl(appName)) +
+      ';end';
   }
   function platformHTML(p, app) {
     /* تطبيقات ويندوز داخل متجر الحاسوب: فتح / تحديث / تحميل. */
@@ -1069,12 +1107,12 @@
           native = bridge.getInstalledVersion(p.pkg) || '';
         }
       } catch (e) { native = null; }
-      var inst = native !== null ? (native || null) : (installedVersions[app.name] || null);
+      var inst = native !== null ? (native || null) : installedVersionOf(app.name);
       // داخل تطبيق المتجر لا نُظهر «فتح» إن لم يكن الجسر الأصلي يدعمه (حتى لا يكون الزر بلا أثر).
       var canOpen = bridge ? canOpenNative : true;
       var upToDate = canOpen && inst && cmpVersion(inst, app.version) >= 0;
       if (upToDate) {
-        return '<a class="pf-btn open" data-platform="android" data-pkg="' + p.pkg + '" data-app="' + app.name + '" href="' + openAppIntent(p.pkg) + '">' +
+        return '<a class="pf-btn open" data-platform="android" data-pkg="' + p.pkg + '" data-app="' + app.name + '" href="' + openAppIntent(p.pkg, app.name) + '">' +
           '<span class="ic">' + ICONS.open + '</span><span class="pf-label">فتح</span></a>';
       }
       var isUpdate = inst && cmpVersion(inst, app.version) < 0;
@@ -1330,6 +1368,24 @@
   });
   window.addEventListener('pagehide', cancelOpenCheck);
 
+  /* عودة من الرابط الاحتياطي (التطبيق غير مثبّت): نحذف العلامة، نُنظّف الرابط،
+     ونعيد زر التحميل مع رسالة واضحة. */
+  (function checkOpenFailed() {
+    var name = null;
+    try { name = new URL(location.href).searchParams.get('openfailed'); } catch (e) { name = null; }
+    if (!name) return;
+    if (installedVersions[name]) { delete installedVersions[name]; saveInstalled(); }
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete('openfailed');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* ignore */ }
+    setTimeout(function () {
+      refreshAndroidStates();
+      toast('لم نجد التطبيق مثبّتًا على جهازك — يمكنك تحميله الآن');
+    }, 350);
+  })();
+
   /* عند العودة إلى المتجر بعد التثبيت نحدّث الحالة (تحميل/تحديث/فتح). */
   function refreshAndroidStates() {
     APPS.forEach(function (app) {
@@ -1378,7 +1434,7 @@
     var name = link.dataset.app;
     var version = link.dataset.version;
     setTimeout(function () {
-      installedVersions[name] = version;
+      installedVersions[name] = { v: version, t: Date.now() };
       saveInstalled();
       var app = APPS.find(function (a) { return a.name === name; });
       if (!app) return;
