@@ -1296,15 +1296,39 @@
 
   }
 
-  /* فتح التطبيق المثبّت: عبر الجسر الأصلي في تطبيق المتجر، أو intent في المتصفح. */
+  /* فتح التطبيق المثبّت: عبر الجسر الأصلي في تطبيق المتجر، أو intent في المتصفح.
+     في المتصفح نتحقق بعد النقر أن التطبيق فعلًا فتح: إن بقيت الصفحة ظاهرة
+     خلال لحظات فالم التطبيق محذوف — نحذف العلامة ونعيد زر «تحميل» بدل ترك
+     الزر معطوبًا على «فتح». */
+  var openCheck = null;
+  function cancelOpenCheck() {
+    if (openCheck) { clearTimeout(openCheck.timer); openCheck = null; }
+  }
+  function failOpenCheck(name) {
+    openCheck = null;
+    if (!installedVersions[name]) return;
+    delete installedVersions[name];
+    saveInstalled();
+    refreshAndroidStates();
+    toast('لم نجد التطبيق مثبّتًا على جهازك — يمكنك تحميله الآن');
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a.pf-btn.open[data-pkg]');
     if (!a) return;
     if (window.AndroidStore && typeof window.AndroidStore.openApp === 'function') {
       e.preventDefault();
       window.AndroidStore.openApp(a.dataset.pkg);
+      return;
     }
+    cancelOpenCheck();
+    var name = a.dataset.app;
+    openCheck = { name: name, timer: setTimeout(function () { failOpenCheck(name); }, 2500) };
   }, true);
+  /* الصفحة اختفت ⇒ التطبيق فتح بنجاح — نُلغي المراقبة. */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) cancelOpenCheck();
+  });
+  window.addEventListener('pagehide', cancelOpenCheck);
 
   /* عند العودة إلى المتجر بعد التثبيت نحدّث الحالة (تحميل/تحديث/فتح). */
   function refreshAndroidStates() {
