@@ -473,6 +473,116 @@
     transition: .25s; z-index: 80; max-width: 88vw; text-align: center;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ===== شاشة التحديث الكبيرة ===== */
+  .update-screen {
+    position: fixed; inset: 0; z-index: 100; display: none; overflow-y: auto; overflow-x: hidden;
+    color: #f2fffb;
+    background:
+      radial-gradient(1000px 560px at 88% -12%, rgba(45, 212, 191, .42), transparent 62%),
+      radial-gradient(760px 460px at -8% 108%, rgba(129, 140, 248, .30), transparent 62%),
+      radial-gradient(560px 340px at 50% 38%, rgba(20, 184, 166, .16), transparent 70%),
+      linear-gradient(155deg, #04110f 0%, #0a2c26 42%, #0f5e52 78%, #0b3d33 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+  .update-screen.open { display: block; animation: updateFade .28s ease; }
+  .update-screen [hidden] { display: none !important; }
+  @keyframes updateFade { from { opacity: 0; } }
+  .update-screen::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, .10) 1px, transparent 1px);
+    background-size: 26px 26px; opacity: .5;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 18%, #000 0%, transparent 72%);
+    mask-image: radial-gradient(ellipse at 50% 18%, #000 0%, transparent 72%);
+  }
+  .update-orb { position: fixed; border-radius: 50%; filter: blur(70px); pointer-events: none; opacity: .5; }
+  .update-orb.a { width: 380px; height: 380px; top: -140px; right: -80px; background: #2dd4bf; animation: orbFloat 12s ease-in-out infinite; }
+  .update-orb.b { width: 320px; height: 320px; bottom: -120px; left: -90px; background: #818cf8; animation: orbFloat 15s ease-in-out infinite reverse; }
+  @keyframes orbFloat { 50% { transform: translate3d(-24px, 30px, 0) scale(1.08); } }
+  .update-inner {
+    position: relative; z-index: 1; max-width: 780px; margin: 0 auto; min-height: 100%;
+    display: flex; flex-direction: column; padding: 26px 22px 30px;
+  }
+  .update-brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 16px; color: rgba(255, 255, 255, .92); }
+  .update-brand img { width: 40px; height: 40px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+  .update-hero { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 36px 0 24px; text-align: center; }
+  .update-kicker {
+    align-self: center; display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 800; letter-spacing: .2px; color: #a7fff0;
+    background: rgba(45, 212, 191, .14); border: 1px solid rgba(45, 212, 191, .30);
+    border-radius: 999px; padding: 6px 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  }
+  .update-title {
+    margin: 18px 0 10px; font-size: clamp(32px, 7vw, 56px); font-weight: 800;
+    line-height: 1.18; letter-spacing: -.5px; text-wrap: balance;
+    background: linear-gradient(180deg, #ffffff, #bffcf0);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 18px 40px rgba(45, 212, 191, .22));
+  }
+  .update-sub { margin: 0 auto; max-width: 560px; color: rgba(226, 255, 250, .74); font-size: 14.5px; line-height: 1.8; }
+  .update-version-line {
+    display: inline-flex; gap: 8px; align-items: center; margin-top: 14px;
+    font-size: 12.5px; font-weight: 700; color: #d8fff8; direction: ltr;
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+    padding: 5px 14px; border-radius: 999px;
+  }
+  .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 520px; width: 100%; margin: 26px auto 12px; }
+  .cd-cell {
+    position: relative; padding: 16px 6px 12px; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .05));
+    border: 1px solid rgba(255, 255, 255, .16);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .14);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .cd-cell b {
+    display: block; font-size: clamp(26px, 6vw, 42px); font-weight: 800; line-height: 1;
+    font-variant-numeric: tabular-nums; letter-spacing: -1px; color: #fff;
+    text-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+  }
+  .cd-cell span { display: block; margin-top: 8px; font-size: 11.5px; font-weight: 700; color: rgba(214, 255, 247, .68); }
+  .cd-cell::after { content: ""; position: absolute; inset: auto 12px 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(45, 212, 191, .6), transparent); }
+  .update-date { margin: 0 0 26px; font-size: 12.5px; color: rgba(214, 255, 247, .62); font-weight: 600; }
+  .update-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    align-self: center; min-width: min(100%, 330px); padding: 15px 28px;
+    border-radius: 16px; font-weight: 800; font-size: 15.5px; color: #05322b;
+    background: linear-gradient(180deg, #ffffff, #c9fff4);
+    box-shadow: 0 16px 40px rgba(45, 212, 191, .35), inset 0 1px 0 #fff;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .update-cta:hover { transform: translateY(-2px); box-shadow: 0 22px 50px rgba(45, 212, 191, .45), inset 0 1px 0 #fff; }
+  .update-cta svg { width: 18px; height: 18px; }
+  .update-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+  .update-action {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border-radius: 13px; font-size: 13px; font-weight: 700;
+    color: #eafffb; background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .18);
+    transition: background .15s, border-color .15s, transform .1s;
+  }
+  .update-action:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .3); }
+  .update-action:active { transform: scale(.97); }
+  .update-action svg { width: 16px; height: 16px; }
+  .update-notes {
+    margin: 22px auto 0; max-width: 620px; padding: 14px 16px; border-radius: 14px;
+    background: rgba(0, 0, 0, .18); border: 1px solid rgba(255, 255, 255, .10);
+    color: rgba(226, 255, 250, .72); font-size: 12.5px; line-height: 1.9; text-align: right;
+  }
+  .update-notes b { color: #fff; }
+  .update-foot {
+    display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .10);
+    color: rgba(214, 255, 247, .5); font-size: 11.5px; font-weight: 600;
+  }
+  body.update-lock { overflow: hidden; }
+  @media (max-width: 560px) {
+    .update-inner { padding: 20px 16px 24px; }
+    .countdown { gap: 7px; }
+    .cd-cell { padding: 12px 4px 10px; border-radius: 14px; }
+    .cd-cell span { font-size: 10.5px; }
+    .update-title { font-size: 30px; }
+    .update-action { flex: 1 1 42%; }
+  }
 </style>
 </head>
 <body id="top">
@@ -621,6 +731,67 @@
     </div>
 
     <p class="settings-note">متجر تطبيقاتي · كل التطبيقات مجانية</p>
+  </div>
+</div>
+
+<!-- شاشة التحديث: تظهر إلزاميًا عند توفر إصدار أحدث من المتجر -->
+<div class="update-screen" id="update-screen" role="dialog" aria-modal="true" aria-labelledby="update-title">
+  <span class="update-orb a" aria-hidden="true"></span>
+  <span class="update-orb b" aria-hidden="true"></span>
+  <div class="update-inner">
+    <div class="update-brand">
+      <img src="assets/icons/store.png" alt="" />
+      <span>متجر تطبيقاتي</span>
+    </div>
+
+    <div class="update-hero">
+      <span class="update-kicker" id="update-kicker">✦ إصدار جديد قادم</span>
+      <h1 class="update-title" id="update-title">تحديث كبير جدًا قادم</h1>
+      <p class="update-sub">نجهّز لك تجربة متجر أسرع وأجمل مع مزايا جديدة. ترقّب الإصدار القادم — سيظهر هنا فور توفره.</p>
+      <span class="update-version-line" id="update-version-line" hidden></span>
+
+      <div class="countdown" id="countdown" aria-live="polite" aria-label="العد التنازلي لموعد الإصدار">
+        <div class="cd-cell"><b id="cd-days">00</b><span>يوم</span></div>
+        <div class="cd-cell"><b id="cd-hours">00</b><span>ساعة</span></div>
+        <div class="cd-cell"><b id="cd-minutes">00</b><span>دقيقة</span></div>
+        <div class="cd-cell"><b id="cd-seconds">00</b><span>ثانية</span></div>
+      </div>
+      <p class="update-date" id="update-date"></p>
+
+      <a class="update-cta" id="update-site" href="https://hmachikh16-boop.github.io/" target="_blank" rel="noopener">
+        الانتقال إلى الموقع
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M21 3 10 14"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+      </a>
+
+      <div class="update-actions">
+        <a class="update-action" id="update-support" href="https://www.facebook.com/hma.chikh14/?locale=ar_AR" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a10 10 0 0 1 20 0v4a3 3 0 0 1-3 3 3 3 0 0 1-3-3v-4"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>
+          الدعم الفني
+        </a>
+        <a class="update-action" id="update-contact" href="tel:0665003037">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          تواصل معنا
+        </a>
+      </div>
+
+      <div class="update-actions">
+        <a class="update-action" id="update-notifications" href="https://www.facebook.com/hma.chikh14/?locale=ar_AR" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          الإشعارات
+        </a>
+        <a class="update-action" id="update-downloads" href="https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          التحميلات
+        </a>
+      </div>
+
+      <div class="update-notes" id="update-notes" hidden><b>الجديد في هذا الإصدار:</b><span id="update-notes-text"></span></div>
+    </div>
+
+    <div class="update-foot">
+      <span id="update-current">الإصدار الحالي: —</span>
+      <span>Windows · Android · Web</span>
+    </div>
   </div>
 </div>
 
@@ -1295,10 +1466,132 @@
   settingsSheet.querySelector('[data-action="close-settings"]').addEventListener('click', closeSettings);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSettings(); });
 
-  fetch('store-latest.json', { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
-    .then(function (j) { if (j && j.version) document.getElementById('settings-version').textContent = j.version; })
-    .catch(function () { /* بلا اتصال */ });
+  /* ====== شاشة التحديث الكبيرة ====== */
+  var updateScreen = document.getElementById('update-screen');
+  var updateManifest = null;
+  var countdownTimer = null;
+  var STORE_APP = APPS.find(function (a) { return a.name === 'متجر تطبيقاتي'; });
+  /* معاينة: افتح الصفحة بـ ?update=1 لرؤية الشاشة دون إصدار أحدث. */
+  var previewUpdate = /[?&]update=1(&|$)/.test(location.search);
+
+  function currentStoreVersion() {
+    var v = '';
+    try {
+      if (window.AndroidStore && typeof window.AndroidStore.getInstalledVersion === 'function') {
+        v = window.AndroidStore.getInstalledVersion('com.hmachikh.appsstore') || '';
+      } else if (window.DesktopStore && typeof window.DesktopStore.getInstalledVersion === 'function') {
+        v = window.DesktopStore.getInstalledVersion('Apps Store') || '';
+      }
+    } catch (e) { v = ''; }
+    return v || (STORE_APP ? STORE_APP.version : '0');
+  }
+
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+  function setCountdown(target) {
+    var days = document.getElementById('cd-days');
+    var hours = document.getElementById('cd-hours');
+    var minutes = document.getElementById('cd-minutes');
+    var seconds = document.getElementById('cd-seconds');
+    var dateEl = document.getElementById('update-date');
+    var countdownEl = document.getElementById('countdown');
+    if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+    if (!target || isNaN(target.getTime())) {
+      if (countdownEl) countdownEl.hidden = true;
+      if (dateEl) dateEl.textContent = 'التحديث متاح الآن — نزّل الإصدار الجديد من زر التحميلات.';
+      return;
+    }
+    if (countdownEl) countdownEl.hidden = false;
+    var dateText;
+    try {
+      dateText = new Intl.DateTimeFormat('ar', { dateStyle: 'full', timeStyle: 'short' }).format(target);
+    } catch (e) {
+      dateText = target.toLocaleString();
+    }
+    function tick() {
+      var diff = target.getTime() - Date.now();
+      if (diff <= 0) {
+        if (days) days.textContent = '00';
+        if (hours) hours.textContent = '00';
+        if (minutes) minutes.textContent = '00';
+        if (seconds) seconds.textContent = '00';
+        if (dateEl) dateEl.textContent = 'موعد الإصدار: ' + dateText + ' · الإصدار متاح الآن';
+        if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+        return;
+      }
+      if (days) days.textContent = pad2(Math.floor(diff / 86400000));
+      if (hours) hours.textContent = pad2(Math.floor(diff / 3600000) % 24);
+      if (minutes) minutes.textContent = pad2(Math.floor(diff / 60000) % 60);
+      if (seconds) seconds.textContent = pad2(Math.floor(diff / 1000) % 60);
+      if (dateEl) dateEl.textContent = 'موعد الإصدار: ' + dateText;
+    }
+    tick();
+    countdownTimer = setInterval(tick, 1000);
+  }
+
+  function setUpdateLink(id, url) {
+    var a = document.getElementById(id);
+    if (!a) return;
+    if (!url) { a.hidden = true; return; }
+    a.hidden = false;
+    a.href = url;
+    if (/^https?:/i.test(url)) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    } else {
+      a.removeAttribute('target');
+      a.removeAttribute('rel');
+    }
+  }
+
+  function showUpdateScreen(manifest, current) {
+    if (!updateScreen || !manifest) return;
+    updateManifest = manifest;
+    var next = manifest.version || '';
+    var newer = next && isNewer(next, current);
+    var line = document.getElementById('update-version-line');
+    if (line) {
+      if (newer) { line.hidden = false; line.textContent = current + ' → ' + next; }
+      else { line.hidden = true; line.textContent = ''; }
+    }
+    var currentEl = document.getElementById('update-current');
+    if (currentEl) currentEl.textContent = 'الإصدار الحالي: ' + current;
+    var kicker = document.getElementById('update-kicker');
+    if (kicker) kicker.textContent = newer ? '✦ إصدار ' + next + ' قادم' : '✦ معاينة شاشة التحديث';
+    var notesEl = document.getElementById('update-notes');
+    var notesText = document.getElementById('update-notes-text');
+    if (notesEl && notesText) {
+      if (manifest.notes) { notesText.textContent = ' ' + manifest.notes; notesEl.hidden = false; }
+      else { notesText.textContent = ''; notesEl.hidden = true; }
+    }
+    setUpdateLink('update-site', manifest.siteUrl || 'https://hmachikh16-boop.github.io/');
+    setUpdateLink('update-support', manifest.supportUrl);
+    setUpdateLink('update-contact', manifest.contactUrl);
+    setUpdateLink('update-notifications', manifest.notificationsUrl);
+    setUpdateLink('update-downloads', manifest.downloadsUrl || manifest.apkUrl);
+    setCountdown(manifest.releaseAt ? new Date(manifest.releaseAt) : null);
+    updateScreen.classList.add('open');
+    document.body.classList.add('update-lock');
+    var cta = document.getElementById('update-site');
+    if (cta && cta.focus) { try { cta.focus({ preventScroll: true }); } catch (e) { cta.focus(); } }
+  }
+
+  function loadStoreManifest() {
+    return fetch('store-latest.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        updateManifest = j || null;
+        if (j && j.version) {
+          var sv = document.getElementById('settings-version');
+          if (sv) sv.textContent = j.version;
+          var current = currentStoreVersion();
+          if (isNewer(j.version, current) || previewUpdate) showUpdateScreen(j, current);
+        }
+        return j;
+      })
+      .catch(function () { return null; });
+  }
+  loadStoreManifest();
 
   /* ====== المظهر: فاتح / داكن / تلقائي ====== */
   var THEME_KEY = 'apps-store:theme:v1';
@@ -1328,7 +1621,13 @@
   if (window.AndroidStore && typeof window.AndroidStore.checkForUpdates === 'function') {
     checkUpdates.addEventListener('click', function () { window.AndroidStore.checkForUpdates(); });
   } else {
-    checkUpdates.style.display = 'none';
+    checkUpdates.addEventListener('click', function () {
+      loadStoreManifest().then(function (j) {
+        if (!j || !j.version) { toast('تعذّر التحقق من التحديثات'); return; }
+        var current = currentStoreVersion();
+        if (!isNewer(j.version, current) && !updateScreen.classList.contains('open')) toast('لديك أحدث إصدار من المتجر');
+      });
+    });
   }
 
   /* ====== bottom nav (mobile) ====== */
