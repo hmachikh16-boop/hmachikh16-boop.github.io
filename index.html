@@ -780,6 +780,22 @@
     background: var(--surface); color: var(--muted); cursor: pointer; align-self: center;
   }
   .dev-platform .dev-mini:hover { color: var(--danger); border-color: var(--danger); }
+  .dev-shot {
+    display: flex; gap: 10px; align-items: center; border: 1px solid var(--line);
+    border-radius: 12px; padding: 7px; margin-bottom: 8px;
+  }
+  .dev-shot .thumb { width: 72px; height: 44px; border-radius: 8px; overflow: hidden; background: var(--surface-2); flex-shrink: 0; }
+  .dev-shot .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dev-shot input {
+    flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 9px;
+    padding: 7px 10px; background: var(--surface); font-size: 12.5px; outline: none;
+  }
+  .dev-shot input:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+  .dev-shot .dev-mini {
+    width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--muted); cursor: pointer; flex-shrink: 0;
+  }
+  .dev-shot .dev-mini:hover { color: var(--danger); border-color: var(--danger); }
   .dev-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
   .dev-log {
     margin-top: 13px; background: var(--surface-2); border-radius: 12px; padding: 12px 14px;
@@ -1068,6 +1084,12 @@
         <label class="dev-field" style="flex:1">الأيقونة <input id="dev-icon" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" /></label>
       </div>
 
+      <h3>صور التطبيق</h3>
+      <p class="dev-hint">تظهر للمستخدم في صفحة التفاصيل قبل التحميل.</p>
+      <div class="dev-shots" id="dev-shots"></div>
+      <button class="dev-btn ghost" id="dev-add-shots">+ إضافة صور</button>
+      <input type="file" id="dev-shots-file" accept="image/png,image/jpeg,image/webp" multiple hidden />
+
       <h3>المنصات</h3>
       <div id="dev-platforms"></div>
       <button class="dev-btn ghost" id="dev-add-platform">+ إضافة منصة</button>
@@ -1112,7 +1134,7 @@
       "rating": 4.9,
       "desc": "التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.",
       "longDesc": "متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.",
-      "version": "1.8.1",
+      "version": "1.8.2",
       "updated": "ديسمبر 2026",
       "size": "EXE 98 MB · APK 4.2 MB",
       "shots": [
@@ -2522,6 +2544,7 @@
   var devEditingName = '';
   var devIconPath = '';
   var pendingIcon = null;
+  var devShots = [];
 
   function devEsc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -2585,6 +2608,22 @@
     if (pendingIcon) return; /* المعاينة من الملف المختار تُعرض مباشرة */
     box.innerHTML = isImagePath(devIconPath) ? '<img src="' + devEsc(devIconPath) + '" alt="" />' : '—';
   }
+  function liveOrigin(p) {
+    if (/^https?:/i.test(p || '')) return p;
+    return 'https://hmachikh16-boop.github.io/' + String(p || '').replace(/^\/+/, '');
+  }
+  function renderDevShots() {
+    var host = document.getElementById('dev-shots');
+    if (!devShots.length) { host.innerHTML = '<p class="dev-hint">لا صور بعد.</p>'; return; }
+    host.innerHTML = devShots.map(function (shot, i) {
+      var src = shot.pending ? shot.pending.dataUrl : liveOrigin(shot.src);
+      return '<div class="dev-shot">' +
+        '<span class="thumb"><img src="' + devEsc(src) + '" alt="" loading="lazy" /></span>' +
+        '<input data-shot-cap="' + i + '" value="' + devEsc(shot.cap || '') + '" placeholder="وصف الصورة…" />' +
+        '<button class="dev-mini" data-remove-shot="' + i + '" title="حذف الصورة">✕</button>' +
+      '</div>';
+    }).join('');
+  }
   function platformRow(p) {
     var keys = [['windows', 'ويندوز'], ['android', 'أندرويد'], ['web', 'ويب']];
     return '<div class="dev-platform">' +
@@ -2614,6 +2653,8 @@
   }
   function resetDevForm() {
     devEditing = -1; devEditingName = ''; devIconPath = ''; pendingIcon = null;
+    devShots = [];
+    renderDevShots();
     document.getElementById('dev-name').value = '';
     document.getElementById('dev-dev').value = 'Hma Chikh';
     document.getElementById('dev-category').value = '';
@@ -2637,6 +2678,8 @@
     var app = APPS[index];
     if (!app) return;
     devEditing = index; devEditingName = app.name; devIconPath = app.icon || ''; pendingIcon = null;
+    devShots = (app.shots || []).map(function (s) { return { src: s.src, cap: s.cap || '' }; });
+    renderDevShots();
     document.getElementById('dev-name').value = app.name || '';
     document.getElementById('dev-dev').value = app.dev || 'Hma Chikh';
     document.getElementById('dev-category').value = app.category || '';
@@ -2709,7 +2752,6 @@
     };
     if (devEditing >= 0 && APPS[devEditing]) {
       var old = APPS[devEditing];
-      app.shots = old.shots || [];
       if (old.iconClass) app.iconClass = old.iconClass;
       if (old.iconBg) app.iconBg = old.iconBg;
     }
@@ -2726,6 +2768,20 @@
         pendingIcon = null;
         devLog('<span class="ok">✓</span> رُفعت الأيقونة.');
       }
+      var finalShots = [];
+      for (var si = 0; si < devShots.length; si++) {
+        var shot = devShots[si];
+        if (shot.pending) {
+          var shotPath = 'assets/shots/dev-' + Date.now() + '-' + si + shot.pending.ext;
+          devLog('جارٍ رفع صورة…');
+          await ghPutFile(token, shotPath, shot.pending.base64, 'Store: add app screenshot ' + shotPath);
+          finalShots.push({ src: shotPath, cap: shot.cap || '' });
+          devLog('<span class="ok">✓</span> رُفعت صورة.');
+        } else {
+          finalShots.push({ src: shot.src, cap: shot.cap || '' });
+        }
+      }
+      app.shots = finalShots;
       devLog('جارٍ جلب الكتالوج من GitHub…');
       var file = await ghGetFile(token, 'apps-catalog.json');
       var apps = JSON.parse(base64ToUtf8(file.content));
@@ -2799,7 +2855,33 @@
     };
     reader.readAsDataURL(file);
   });
+  document.getElementById('dev-add-shots').addEventListener('click', function () { document.getElementById('dev-shots-file').click(); });
+  document.getElementById('dev-shots-file').addEventListener('change', function (e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    files.forEach(function (file) {
+      var ext = ((file.name.match(/\.\w+$/) || ['.jpg'])[0]).toLowerCase();
+      if (['.png', '.jpg', '.jpeg', '.webp'].indexOf(ext) === -1) ext = '.jpg';
+      var reader = new FileReader();
+      reader.onload = function () {
+        devShots.push({ cap: '', pending: { base64: String(reader.result).split(',')[1], ext: ext, dataUrl: String(reader.result) } });
+        renderDevShots();
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+  document.getElementById('dev-shots').addEventListener('input', function (e) {
+    var i = e.target.getAttribute('data-shot-cap');
+    if (i != null && devShots[Number(i)]) devShots[Number(i)].cap = e.target.value;
+  });
+  document.getElementById('dev-shots').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-remove-shot]');
+    if (!btn) return;
+    devShots.splice(Number(btn.getAttribute('data-remove-shot')), 1);
+    renderDevShots();
+  });
   renderDevPlatforms(null);
+  renderDevShots();
   updateDevIconPreview();
 
   // الشارات تحتاج phoneMode جاهزًا.
