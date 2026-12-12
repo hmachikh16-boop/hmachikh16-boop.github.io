@@ -1,7 +1,7 @@
 {
-  "version": "1.7.8",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.8/apps-store-1.7.8.apk",
-  "apkSha256": "54b1e8aa0392fce29dcef103637e7454e900149f2800ba7059544add17bb3b2d",
+  "version": "1.7.9",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.9/apps-store-1.7.9.apk",
+  "apkSha256": "f9ab46d0e8ab4725ed61da87983580f374b415cbad0c38477f18978b920b135e",
   "desktopVersion": "1.3.3",
   "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.3/AppsStore-Setup-1.3.3.exe",
   "desktopSha256": "d2ffd47cc66bf87a15a038924b24aff38c09e59d83476e5d19ce760d2474c255",
@@ -15,5 +15,5 @@
   "contactUrl": "tel:0665003037",
   "notificationsUrl": "https://www.facebook.com/hma.chikh14/?locale=ar_AR",
   "downloadsUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases",
-  "notes": "نافذة تحديث واحدة فقط: أُزيلت النافذة الأصلية «تحديث المتجر مطلوب» التي كانت تظهر فوق الشاشة الكبيرة. الشاشة الكبيرة تتولى الآن التحديث كاملًا في الهاتف: التنزيل والتحقق والتثبيت مع شريط التقدم."
+  "notes": "الكتالوج الحيّ: المتجر يجلب قائمة التطبيقات من الموقع عند كل فتح (مع نسخة مضمّنة تعمل دون إنترنت)، فالتطبيقات التي تُنشر من لوحة التحكم الجديدة على الحاسوب تصل لكل الأجهزة دون إعادة تثبيت."
 }
