@@ -855,7 +855,7 @@
       rating: 4.9,
       desc: 'التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.',
       longDesc: 'متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.',
-      version: '1.7.2',
+      version: '1.7.3',
       updated: 'ديسمبر 2026',
       size: 'EXE 98 MB · APK 4.2 MB',
       shots: [{ src: 'assets/shots/store-1.jpg', cap: 'واجهة المتجر' }, { src: 'assets/shots/store-2.jpg', cap: 'تفاصيل التطبيق' }, { src: 'assets/shots/store-3.jpg', cap: 'الإعدادات' }],
@@ -1119,7 +1119,7 @@
       return '<a class="pf-btn android' + (isUpdate ? ' update' : '') + (navigator.onLine ? '' : ' offline') + '" aria-disabled="' + (navigator.onLine ? 'false' : 'true') + '" data-platform="android" href="' + p.href + '" target="_blank" rel="noopener" data-app="' + app.name + '" data-version="' + app.version + '">' +
         '<span class="ic">' + ICONS.android + '</span><span class="pf-label">' + (isUpdate ? 'تحديث' : 'تحميل') + '</span></a>';
     }
-    return '<a class="pf-btn ' + p.key + '" href="' + p.href + '"' + (p.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
+    return '<a class="pf-btn ' + p.key + '" href="' + p.href + '" data-platform="' + p.key + '" data-app="' + app.name + '"' + (p.href.indexOf('http') === 0 ? ' target="_blank" rel="noopener"' : '') + '>' +
       '<span class="ic">' + ICONS[p.key] + '</span><span class="pf-label">' + PLATFORM_LABEL[p.key] + '</span></a>';
   }
 
@@ -1859,6 +1859,7 @@
   var MANIFEST_CACHE_KEY = 'apps-store:manifest-cache:v1';
   var MANIFEST_CACHE_MAX_AGE = 45 * 24 * 60 * 60 * 1000; /* 45 يومًا */
   var manifestRetryCount = 0;
+  var lastManifestFetch = 0;
   var manifestRetryTimer = null;
 
   function validateManifest(j) {
@@ -1922,9 +1923,27 @@
     }, 4000 * manifestRetryCount);
   }
 
+  /* بطاقة المتجر داخل الصفحة تتبع البيان الحيّ دائمًا (مصدر واحد):
+     أحدث APK وEXE وإصداراتهما — حتى لا تعرض البطاقة روابط إصدارات قديمة. */
+  function syncStoreCardLinks(j) {
+    var app = APPS.find(function (a) {
+      return (a.platforms || []).some(function (p) { return p.pkg === 'com.hmachikh.appsstore'; });
+    });
+    if (!app) return;
+    var changed = false;
+    if (j.version && app.version !== j.version) { app.version = j.version; changed = true; }
+    var wp = app.platforms.find(function (p) { return p.key === 'windows'; });
+    if (wp && j.desktopUrl && wp.href !== j.desktopUrl) { wp.href = j.desktopUrl; changed = true; }
+    if (wp && j.desktopVersion && wp.winVersion !== j.desktopVersion) { wp.winVersion = j.desktopVersion; changed = true; }
+    var ap = app.platforms.find(function (p) { return p.key === 'android'; });
+    if (ap && j.apkUrl && ap.href !== j.apkUrl) { ap.href = j.apkUrl; changed = true; }
+    if (changed) { refreshAndroidStates(); refreshDesktopStates(); }
+  }
+
   function applyStoreManifest(j, force) {
     updateManifest = j || null;
     if (!j || !j.version) return j;
+    syncStoreCardLinks(j);
     var sv = document.getElementById('settings-version');
     if (sv) sv.textContent = j.version;
     var st = storeUpdateState(j);
@@ -1945,6 +1964,7 @@
     return chain
       .then(function (j) {
         manifestRetryCount = 0;
+        lastManifestFetch = Date.now();
         saveManifestCache(j);
         try { return applyStoreManifest(j, force); } catch (e) { return null; }
       })
@@ -1976,6 +1996,13 @@
     if (manifestRetryTimer) { clearTimeout(manifestRetryTimer); manifestRetryTimer = null; }
     loadStoreManifest(false);
   });
+  /* تحديث دوري للبيان والصفحة مفتوحة طويلًا: تحديث جديد يصل دون إعادة تحميل.
+     يُعيد الجلب فقط إذا مرّ 30 دقيقة منذ آخر نجاح ( بلا إزعاج ). */
+  setInterval(function () {
+    if (document.hidden) return;
+    if (Date.now() - lastManifestFetch < 30 * 60 * 1000) return;
+    loadStoreManifest(false);
+  }, 5 * 60 * 1000);
   /* حبس التركيز داخل شاشة التحديث حتى لا يهرب المؤشر إلى الخلفية. */
   updateScreen.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab' || !updateScreen.classList.contains('open')) return;
