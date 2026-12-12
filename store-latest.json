@@ -1,7 +1,7 @@
 {
-  "version": "1.7.3",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.3/apps-store-1.7.3.apk",
-  "apkSha256": "e7a2831150a82a521834fd977bcb2d4a5f004b1b2d871d9cf45a6f02d631ef38",
+  "version": "1.7.4",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.4/apps-store-1.7.4.apk",
+  "apkSha256": "e34f36ece49c6dd0fe1d1977b9f84c2ef862c8054430ce62443ad5744eb6694f",
   "desktopVersion": "1.3.3",
   "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.3/AppsStore-Setup-1.3.3.exe",
   "desktopSha256": "d2ffd47cc66bf87a15a038924b24aff38c09e59d83476e5d19ce760d2474c255",
@@ -15,5 +15,5 @@
   "contactUrl": "tel:0665003037",
   "notificationsUrl": "https://www.facebook.com/hma.chikh14/?locale=ar_AR",
   "downloadsUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases",
-  "notes": "تحديث احترافي: جلب فوري لبيانات التحديث من الموقع مع نسخة احتياطية تعمل دون إنترنت، وتنزيل وتثبيت من داخل التطبيق، وتحقق من بصمة الملفات، وحركات وتحسينات في شاشة التحديث."
+  "notes": "إصلاح وصول التحديث إلى تطبيق الهاتف: كان فحص التحديث الأصلي معرّفًا لكن لا يُستدعى أبدًا، فأصبح الآن يعمل مع كل تحميل للصفحة وتعرض نافذة التحديث على الهاتف كما على الحاسوب. يضاف إلى ذلك: جلب فوري لبيانات التحديث من الموقع مع نسخة احتياطية تعمل دون إنترنت، وتنزيل وتثبيت من داخل التطبيق، وتحقق من بصمة الملفات، وحركات وتحسينات في شاشة التحديث."
 }
