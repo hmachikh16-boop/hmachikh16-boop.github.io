@@ -1,7 +1,7 @@
 {
-  "version": "1.7.9",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.9/apps-store-1.7.9.apk",
-  "apkSha256": "f9ab46d0e8ab4725ed61da87983580f374b415cbad0c38477f18978b920b135e",
+  "version": "1.8.0",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.8.0/apps-store-1.8.0.apk",
+  "apkSha256": "4e8bacd333592c665fc0f20420f692a182d7df11194cf1051c4e4b31b3386a46",
   "desktopVersion": "1.3.3",
   "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.3/AppsStore-Setup-1.3.3.exe",
   "desktopSha256": "d2ffd47cc66bf87a15a038924b24aff38c09e59d83476e5d19ce760d2474c255",
@@ -15,5 +15,5 @@
   "contactUrl": "tel:0665003037",
   "notificationsUrl": "https://www.facebook.com/hma.chikh14/?locale=ar_AR",
   "downloadsUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases",
-  "notes": "الكتالوج الحيّ: المتجر يجلب قائمة التطبيقات من الموقع عند كل فتح (مع نسخة مضمّنة تعمل دون إنترنت)، فالتطبيقات التي تُنشر من لوحة التحكم الجديدة على الحاسوب تصل لكل الأجهزة دون إعادة تثبيت."
+  "notes": "لوحة المطوّر داخل المتجر نفسه: انشر التطبيقات من الهاتف أو الموقع أو تطبيق الحاسوب. افتح الإعدادات ← وضع المطوّر، أدخل كلمة سر المطوّر، احفظ رمز GitHub على جهازك فقط، ثم أضف أو عدّل تطبيقًا (المعلومات والأيقونة والمنصات) وانشره مباشرة في الكتالوج الحيّ."
 }
