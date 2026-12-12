@@ -1,7 +1,7 @@
 {
-  "version": "1.8.0",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.8.0/apps-store-1.8.0.apk",
-  "apkSha256": "4e8bacd333592c665fc0f20420f692a182d7df11194cf1051c4e4b31b3386a46",
+  "version": "1.8.1",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.8.1/apps-store-1.8.1.apk",
+  "apkSha256": "bd040d24dc564380579a51daeade139321e1d6e007cabcff47cb0a3b7a80f904",
   "desktopVersion": "1.3.3",
   "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.3/AppsStore-Setup-1.3.3.exe",
   "desktopSha256": "d2ffd47cc66bf87a15a038924b24aff38c09e59d83476e5d19ce760d2474c255",
@@ -15,5 +15,5 @@
   "contactUrl": "tel:0665003037",
   "notificationsUrl": "https://www.facebook.com/hma.chikh14/?locale=ar_AR",
   "downloadsUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases",
-  "notes": "لوحة المطوّر داخل المتجر نفسه: انشر التطبيقات من الهاتف أو الموقع أو تطبيق الحاسوب. افتح الإعدادات ← وضع المطوّر، أدخل كلمة سر المطوّر، احفظ رمز GitHub على جهازك فقط، ثم أضف أو عدّل تطبيقًا (المعلومات والأيقونة والمنصات) وانشره مباشرة في الكتالوج الحيّ."
+  "notes": "إصلاح التثبيت على الهاتف: أصبح ملف APK موقّعًا بـ v1 إلى جانب v2/v3، فتتمكن النسخ المثبتة القديمة من قراءة توقيعه وقبول التحديث بدل رفضه خطأً، ويظل التوقيع بنفس شهادة المطوّر دون أي تغيير."
 }
