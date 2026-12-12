@@ -1,7 +1,7 @@
 {
-  "version": "1.7.6",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.6/apps-store-1.7.6.apk",
-  "apkSha256": "813b559280c2037dad4f1f7b624f3c3b04d9bbd0c8c97712b47eab7fd66bdd42",
+  "version": "1.7.7",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.7/apps-store-1.7.7.apk",
+  "apkSha256": "d5343e2b1702cf2024869617e10813f460733ddc2fbe13809fca7216e92aa563",
   "desktopVersion": "1.3.3",
   "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.3/AppsStore-Setup-1.3.3.exe",
   "desktopSha256": "d2ffd47cc66bf87a15a038924b24aff38c09e59d83476e5d19ce760d2474c255",
@@ -15,5 +15,5 @@
   "contactUrl": "tel:0665003037",
   "notificationsUrl": "https://www.facebook.com/hma.chikh14/?locale=ar_AR",
   "downloadsUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases",
-  "notes": "إصلاح التثبيت: كان المحدّث قد يرفض تحديثًا سليمًا خطأً عندما يتعذّر على أندرويد قراءة توقيع الـ APK (موقّع v2 فقط)، وكانت نافذة التحديث قد تحجب المتجر حتى للتحديثات الاختيارية. الآن تُقارن الشهادات ببصمات SHA-256، ويُتسامح مع التوقيع غير المقروء (المثبّت النظامي يتحقق دائمًا)، وتُعرض البصمتان عند الاختلاف الحقيقي، ويمكن تخطي التحديث الاختياري."
+  "notes": "تطبيق جديد في المتجر: Souq POS 2.1.2 (نقطة بيع للمتاجر تعمل دون إنترنت على ويندوز) مع أيقونته ووصفه ورابط تحميله من إصداره الرسمي. وفي الهاتف تُعرض الآن تطبيقات أندرويد فقط."
 }
