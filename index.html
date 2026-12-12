@@ -948,149 +948,307 @@
   'use strict';
 
   /* ====== بيانات التطبيقات ====== */
+  /* APPS-CATALOG:START */
   var APPS = [
     {
-      name: 'متجر تطبيقاتي',
-      dev: 'Hma Chikh',
-      category: 'أدوات',
-      rating: 4.9,
-      desc: 'التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.',
-      longDesc: 'متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.',
-      version: '1.7.8',
-      updated: 'ديسمبر 2026',
-      size: 'EXE 98 MB · APK 4.2 MB',
-      shots: [{ src: 'assets/shots/store-1.jpg', cap: 'واجهة المتجر' }, { src: 'assets/shots/store-2.jpg', cap: 'تفاصيل التطبيق' }, { src: 'assets/shots/store-3.jpg', cap: 'الإعدادات' }],
-      icon: 'assets/icons/store.png',
-      platforms: [
-        { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.0/AppsStore-Setup-1.3.0.exe', win: 'Apps Store', winVersion: '1.3.0' },
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.0/apps-store-1.7.0.apk', pkg: 'com.hmachikh.appsstore' },
-        { key: 'web', href: 'https://hmachikh16-boop.github.io/' }
+      "name": "متجر تطبيقاتي",
+      "dev": "Hma Chikh",
+      "category": "أدوات",
+      "rating": 4.9,
+      "desc": "التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.",
+      "longDesc": "متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.",
+      "version": "1.7.8",
+      "updated": "ديسمبر 2026",
+      "size": "EXE 98 MB · APK 4.2 MB",
+      "shots": [
+        {
+          "src": "assets/shots/store-1.jpg",
+          "cap": "واجهة المتجر"
+        },
+        {
+          "src": "assets/shots/store-2.jpg",
+          "cap": "تفاصيل التطبيق"
+        },
+        {
+          "src": "assets/shots/store-3.jpg",
+          "cap": "الإعدادات"
+        }
+      ],
+      "icon": "assets/icons/store.png",
+      "platforms": [
+        {
+          "key": "windows",
+          "href": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.0/AppsStore-Setup-1.3.0.exe",
+          "win": "Apps Store",
+          "winVersion": "1.3.0"
+        },
+        {
+          "key": "android",
+          "href": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.0/apps-store-1.7.0.apk",
+          "pkg": "com.hmachikh.appsstore"
+        },
+        {
+          "key": "web",
+          "href": "https://hmachikh16-boop.github.io/"
+        }
       ]
     },
     {
-      name: 'دفتر الديون',
-      dev: 'Hma Chikh',
-      category: 'أدوات مالية',
-      rating: 4.8,
-      desc: 'تطبيق احترافي لإدارة الديون والمدفوعات: أقساط ودفعات جزئية، تصفية وبحث، وتقارير PDF عربية.',
-      longDesc: 'دفتر الديون يساعدك على تتبّع كل ما عليك من ديون وما لك عند الآخرين: سجّل كل دين مع الجهة والمبلغ الكلي وتاريخ الاستحقاق، وأضف دفعات جزئية وتابع نسبة السداد بشريط لكل دين. لوحة تحكم برسم دائري وتوزيع حسب التصنيف وحركة السداد، وزر تصدير تقرير PDF عربي كامل للديون، مع دعم العملات والإصدارات المتعددة. يحفظ بياناتك محليًا على الجهاز ويعمل بدون إنترنت.',
-      version: '1.1.0',
-      updated: 'ديسمبر 2026',
-      size: '97.6 MB',
-      shots: [{ src: 'assets/shots/debt-1.jpg', cap: 'لوحة التحكم' }, { src: 'assets/shots/debt-2.jpg', cap: 'إدارة الديون' }, { src: 'assets/shots/debt-3.jpg', cap: 'سجل المدفوعات' }],
-      icon: 'assets/icons/daftar-alduyoon.png',
-      iconBg: '#0d9488',
-      platforms: [
-        { key: 'windows', href: 'https://github.com/hmachikh16-boop/Expos-AI/releases/download/daftar-alduyoon-latest/DaftarAlDuyoon-Setup-1.1.0.exe', win: 'Daftar Al-Duyoon' },
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/daftar-alduyoon-v1.1.0/daftar-alduyoon-1.1.0.apk', pkg: 'com.hmachikh.daftaralduyoon' },
-        { key: 'web', href: 'https://hmachikh16-boop.github.io/daftar-alduyoon.html' }
+      "name": "دفتر الديون",
+      "dev": "Hma Chikh",
+      "category": "أدوات مالية",
+      "rating": 4.8,
+      "desc": "تطبيق احترافي لإدارة الديون والمدفوعات: أقساط ودفعات جزئية، تصفية وبحث، وتقارير PDF عربية.",
+      "longDesc": "دفتر الديون يساعدك على تتبّع كل ما عليك من ديون وما لك عند الآخرين: سجّل كل دين مع الجهة والمبلغ الكلي وتاريخ الاستحقاق، وأضف دفعات جزئية وتابع نسبة السداد بشريط لكل دين. لوحة تحكم برسم دائري وتوزيع حسب التصنيف وحركة السداد، وزر تصدير تقرير PDF عربي كامل للديون، مع دعم العملات والإصدارات المتعددة. يحفظ بياناتك محليًا على الجهاز ويعمل بدون إنترنت.",
+      "version": "1.1.0",
+      "updated": "ديسمبر 2026",
+      "size": "97.6 MB",
+      "shots": [
+        {
+          "src": "assets/shots/debt-1.jpg",
+          "cap": "لوحة التحكم"
+        },
+        {
+          "src": "assets/shots/debt-2.jpg",
+          "cap": "إدارة الديون"
+        },
+        {
+          "src": "assets/shots/debt-3.jpg",
+          "cap": "سجل المدفوعات"
+        }
+      ],
+      "icon": "assets/icons/daftar-alduyoon.png",
+      "iconBg": "#0d9488",
+      "platforms": [
+        {
+          "key": "windows",
+          "href": "https://github.com/hmachikh16-boop/Expos-AI/releases/download/daftar-alduyoon-latest/DaftarAlDuyoon-Setup-1.1.0.exe",
+          "win": "Daftar Al-Duyoon"
+        },
+        {
+          "key": "android",
+          "href": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/daftar-alduyoon-v1.1.0/daftar-alduyoon-1.1.0.apk",
+          "pkg": "com.hmachikh.daftaralduyoon"
+        },
+        {
+          "key": "web",
+          "href": "https://hmachikh16-boop.github.io/daftar-alduyoon.html"
+        }
       ]
     },
     {
-      name: 'Souq POS',
-      dev: 'Hma Chikh',
-      category: 'أعمال',
-      rating: 4.8,
-      desc: 'نقطة بيع كاملة للمتاجر تعمل دون إنترنت: بيع سريع بالباركود، مخزون، فواتير وإيصالات حرارية، تقارير ونسخ احتياطي.',
-      longDesc: 'Souq POS نقطة بيع كاملة للمتاجر الكبرى والصغيرة تعمل دون إنترنت: واجهة بيع سريعة مع قارئ الباركود، إدارة المنتجات والمخزون والصلاحية، فواتير وإيصالات حرارية 80mm، تقارير المبيعات والأرباح، تصدير CSV، نسخ احتياطي واستعادة لبياناتك، وواجهة عربية/إنجليزية مع تحديثات تلقائية. تُحفظ البيانات محليًا على جهازك.',
-      version: '2.1.2',
-      updated: 'ديسمبر 2026',
-      size: '98 MB',
-      icon: 'assets/icons/souqpos.png',
-      platforms: [
-        { key: 'windows', href: 'https://github.com/hmachikh16-boop/souq-pos/releases/download/v2.1.2/SouqPOS-Setup-2.1.2.exe', win: 'Souq POS', winVersion: '2.1.2' }
+      "name": "Souq POS",
+      "dev": "Hma Chikh",
+      "category": "أعمال",
+      "rating": 4.8,
+      "desc": "نقطة بيع كاملة للمتاجر تعمل دون إنترنت: بيع سريع بالباركود، مخزون، فواتير وإيصالات حرارية، تقارير ونسخ احتياطي.",
+      "longDesc": "Souq POS نقطة بيع كاملة للمتاجر الكبرى والصغيرة تعمل دون إنترنت: واجهة بيع سريعة مع قارئ الباركود، إدارة المنتجات والمخزون والصلاحية، فواتير وإيصالات حرارية 80mm، تقارير المبيعات والأرباح، تصدير CSV، نسخ احتياطي واستعادة لبياناتك، وواجهة عربية/إنجليزية مع تحديثات تلقائية. تُحفظ البيانات محليًا على جهازك.",
+      "version": "2.1.2",
+      "updated": "ديسمبر 2026",
+      "size": "98 MB",
+      "icon": "assets/icons/souqpos.png",
+      "platforms": [
+        {
+          "key": "windows",
+          "href": "https://github.com/hmachikh16-boop/souq-pos/releases/download/v2.1.2/SouqPOS-Setup-2.1.2.exe",
+          "win": "Souq POS",
+          "winVersion": "2.1.2"
+        }
       ]
     },
     {
-      name: 'Exposé AI',
-      dev: 'Hma Chikh',
-      category: 'تعليم',
-      rating: 4.7,
-      desc: 'منصة أكاديمية عربية للطلبة: مساعد بحثي، محرر فصول، مراجع وهوامش أكاديمية، وتصدير PDF وWord.',
-      longDesc: 'Exposé AI منصة أكاديمية عربية للطلبة الجامعيين، ترافقك من فهم الموضوع إلى الإشكالية والخطة والفصول والمراجع والعرض التقديمي: مساعد ذكي يوجّهك عبر 9 مراحل، محرر بحث غني، إدارة مراجع حقيقية مع تمييز «متحقق منه»، هوامش أكاديمية احترافية، معايير جامعية جزائرية قابلة للتخصيص، وتصدير إلى PDF وWord وPowerPoint. متاحة على الويب وويندوز وأندرويد.',
-      version: '1.1.25',
-      updated: 'ديسمبر 2026',
-      size: 'حسب المنصة',
-      shots: [{ src: 'assets/shots/expose-1.jpg', cap: 'الصفحة الرئيسية' }, { src: 'assets/shots/expose-2.jpg', cap: 'المزايا' }, { src: 'assets/shots/expose-3.jpg', cap: 'أقسام المنصة' }],
-      icon: 'cap',
-      iconClass: 'purple',
-      platforms: [
-        { key: 'windows', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI_1.1.25_x64-setup.exe', win: 'Expose-AI' },
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI-1.1.25-universal.apk', pkg: 'dz.exposeai.desktop' },
-        { key: 'web', href: 'https://hmachikh16-boop.github.io/Expose-AI/' }
+      "name": "Exposé AI",
+      "dev": "Hma Chikh",
+      "category": "تعليم",
+      "rating": 4.7,
+      "desc": "منصة أكاديمية عربية للطلبة: مساعد بحثي، محرر فصول، مراجع وهوامش أكاديمية، وتصدير PDF وWord.",
+      "longDesc": "Exposé AI منصة أكاديمية عربية للطلبة الجامعيين، ترافقك من فهم الموضوع إلى الإشكالية والخطة والفصول والمراجع والعرض التقديمي: مساعد ذكي يوجّهك عبر 9 مراحل، محرر بحث غني، إدارة مراجع حقيقية مع تمييز «متحقق منه»، هوامش أكاديمية احترافية، معايير جامعية جزائرية قابلة للتخصيص، وتصدير إلى PDF وWord وPowerPoint. متاحة على الويب وويندوز وأندرويد.",
+      "version": "1.1.25",
+      "updated": "ديسمبر 2026",
+      "size": "حسب المنصة",
+      "shots": [
+        {
+          "src": "assets/shots/expose-1.jpg",
+          "cap": "الصفحة الرئيسية"
+        },
+        {
+          "src": "assets/shots/expose-2.jpg",
+          "cap": "المزايا"
+        },
+        {
+          "src": "assets/shots/expose-3.jpg",
+          "cap": "أقسام المنصة"
+        }
+      ],
+      "icon": "cap",
+      "iconClass": "purple",
+      "platforms": [
+        {
+          "key": "windows",
+          "href": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI_1.1.25_x64-setup.exe",
+          "win": "Expose-AI"
+        },
+        {
+          "key": "android",
+          "href": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.25/Expose-AI-1.1.25-universal.apk",
+          "pkg": "dz.exposeai.desktop"
+        },
+        {
+          "key": "web",
+          "href": "https://hmachikh16-boop.github.io/Expose-AI/"
+        }
       ]
     },
     {
-      name: 'كتابي',
-      dev: 'Hma Chikh',
-      category: 'كتابة وإبداع',
-      rating: 4.8,
-      desc: 'أنشئ كتبًا وروايات من الصفر: محرر كتابة، فصول، أغلفة جاهزة، وتصدير.',
-      longDesc: 'كتابي تطبيق لإنشاء الكتب والروايات من الصفر: محرر كتابة مريح، تنظيم العمل على شكل فصول، قوالب أغلفة جاهزة، خطوط عربية متعددة، وحفظ تلقائي لمشروعك. متاح على ويندوز وأندرويد.',
-      version: '1.0.16',
-      updated: 'ديسمبر 2026',
-      size: 'EXE 3.7 MB · APK 13.4 MB',
-      shots: [{ src: 'assets/shots/kitabi-1.jpg', cap: 'محرر الكتابة' }, { src: 'assets/shots/kitabi-2.jpg', cap: 'تصميم الغلاف' }, { src: 'assets/shots/kitabi-3.jpg', cap: 'إدارة الفصول' }],
-      icon: 'assets/icons/kitabi.png',
-      platforms: [
-        { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/kitabi-v1.0.16/Kitabi_1.0.16_x64-setup.exe', win: 'Kitabi' },
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/kitabi-v1.0.16/Kitabi-1.0.16-universal.apk', pkg: 'dz.kitabi.desktop' }
+      "name": "كتابي",
+      "dev": "Hma Chikh",
+      "category": "كتابة وإبداع",
+      "rating": 4.8,
+      "desc": "أنشئ كتبًا وروايات من الصفر: محرر كتابة، فصول، أغلفة جاهزة، وتصدير.",
+      "longDesc": "كتابي تطبيق لإنشاء الكتب والروايات من الصفر: محرر كتابة مريح، تنظيم العمل على شكل فصول، قوالب أغلفة جاهزة، خطوط عربية متعددة، وحفظ تلقائي لمشروعك. متاح على ويندوز وأندرويد.",
+      "version": "1.0.16",
+      "updated": "ديسمبر 2026",
+      "size": "EXE 3.7 MB · APK 13.4 MB",
+      "shots": [
+        {
+          "src": "assets/shots/kitabi-1.jpg",
+          "cap": "محرر الكتابة"
+        },
+        {
+          "src": "assets/shots/kitabi-2.jpg",
+          "cap": "تصميم الغلاف"
+        },
+        {
+          "src": "assets/shots/kitabi-3.jpg",
+          "cap": "إدارة الفصول"
+        }
+      ],
+      "icon": "assets/icons/kitabi.png",
+      "platforms": [
+        {
+          "key": "windows",
+          "href": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/kitabi-v1.0.16/Kitabi_1.0.16_x64-setup.exe",
+          "win": "Kitabi"
+        },
+        {
+          "key": "android",
+          "href": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/kitabi-v1.0.16/Kitabi-1.0.16-universal.apk",
+          "pkg": "dz.kitabi.desktop"
+        }
       ]
     },
     {
-      name: 'قارئ PDF',
-      dev: 'Hma Chikh',
-      category: 'أدوات',
-      rating: 4.7,
-      desc: 'قارئ PDF خفيف وسريع: افتح ملفات PDF واقرأها مع تكبير وتنقل ووضع ليلي.',
-      longDesc: 'قارئ PDF تطبيق خفيف لقراءة ملفات PDF على الهاتف والحاسوب: افتح أي ملف من جهازك أو اسحبه إلى النافذة، أو انقر على ملف PDF في مدير الملفات ليفتح محتواه مباشرة دون فتح التطبيق وإدخال الملف. يدعم كل الخطوط واللغات (خطوط قياسية وجداول ترميز CJK وغيرها) فيعرض النصوص العربية وغيرها دون تقطيع. يمكنك التكبير والتصغير، التنقل بين الصفحات، الطباعة (ورق أو حفظ PDF)، والوضع الليلي المريح للعين. كل ذلك بدون إنترنت وبدون إرسال ملفاتك إلى أي خادم.',
-      version: '1.0.3',
-      updated: 'ديسمبر 2026',
-      size: 'EXE 3.9 MB · APK 5.0 MB',
-      shots: [{ src: 'assets/shots/pdf-1.jpg', cap: 'قراءة ملف PDF عربي' }],
-      icon: 'assets/icons/pdf-reader.png',
-      platforms: [
-        { key: 'windows', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/pdf-reader-v1.0.0/PDF-Reader_1.0.3_x64-setup.exe', win: 'PDF Reader' },
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/pdf-reader-v1.0.0/pdf-reader-1.0.3.apk', pkg: 'com.hmachikh.pdfreader' },
-        { key: 'web', href: 'https://hmachikh16-boop.github.io/pdf-reader/' }
+      "name": "قارئ PDF",
+      "dev": "Hma Chikh",
+      "category": "أدوات",
+      "rating": 4.7,
+      "desc": "قارئ PDF خفيف وسريع: افتح ملفات PDF واقرأها مع تكبير وتنقل ووضع ليلي.",
+      "longDesc": "قارئ PDF تطبيق خفيف لقراءة ملفات PDF على الهاتف والحاسوب: افتح أي ملف من جهازك أو اسحبه إلى النافذة، أو انقر على ملف PDF في مدير الملفات ليفتح محتواه مباشرة دون فتح التطبيق وإدخال الملف. يدعم كل الخطوط واللغات (خطوط قياسية وجداول ترميز CJK وغيرها) فيعرض النصوص العربية وغيرها دون تقطيع. يمكنك التكبير والتصغير، التنقل بين الصفحات، الطباعة (ورق أو حفظ PDF)، والوضع الليلي المريح للعين. كل ذلك بدون إنترنت وبدون إرسال ملفاتك إلى أي خادم.",
+      "version": "1.0.3",
+      "updated": "ديسمبر 2026",
+      "size": "EXE 3.9 MB · APK 5.0 MB",
+      "shots": [
+        {
+          "src": "assets/shots/pdf-1.jpg",
+          "cap": "قراءة ملف PDF عربي"
+        }
+      ],
+      "icon": "assets/icons/pdf-reader.png",
+      "platforms": [
+        {
+          "key": "windows",
+          "href": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/pdf-reader-v1.0.0/PDF-Reader_1.0.3_x64-setup.exe",
+          "win": "PDF Reader"
+        },
+        {
+          "key": "android",
+          "href": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/pdf-reader-v1.0.0/pdf-reader-1.0.3.apk",
+          "pkg": "com.hmachikh.pdfreader"
+        },
+        {
+          "key": "web",
+          "href": "https://hmachikh16-boop.github.io/pdf-reader/"
+        }
       ]
     },
     {
-      name: 'القرآن الكريم',
-      dev: 'Hma Chikh',
-      category: 'دين وقرآن',
-      rating: 4.9,
-      desc: 'مصحف ورش عن نافع بطبعة الجزائر: ٧٠٧ صفحات مصوّرة بنقاط كاملة تُقلَّب بالسحب، مع الانتقال برقم الصفحة والعلامة.',
-      longDesc: 'القرآن الكريم برواية ورش عن نافع في طبعة الجزائر (المصحف الشريف بخط محمد سعيد شريفي): ٧٠٧ صفحات مصوّرة، تُقلَّب بسحب الصورة يمينًا ويسارًا كما في المصحف الورقي وبلا أزرار. يتضمّن الانتقال المباشر إلى أي صفحة، وحفظ علامة والرجوع إليها، وحفظ آخر صفحة قرأتها. يعمل بدون إنترنت. اقرأه على طهارة وتدبّره.',
-      version: '1.3.3',
-      updated: 'ديسمبر 2026',
-      size: 'APK 156 MB',
-      shots: [{ src: 'assets/shots/quran-1.jpg', cap: 'قراءة صفحة من مصحف الجزائر' }, { src: 'assets/shots/quran-2.jpg', cap: 'الانتقال إلى صفحة' }],
-      icon: 'assets/icons/quran.png',
-      platforms: [
-        { key: 'android', href: 'https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/quran-v1.3.3/quran-warsh-1.3.3.apk', pkg: 'com.hmachikh.quranwarsh' }
+      "name": "القرآن الكريم",
+      "dev": "Hma Chikh",
+      "category": "دين وقرآن",
+      "rating": 4.9,
+      "desc": "مصحف ورش عن نافع بطبعة الجزائر: ٧٠٧ صفحات مصوّرة بنقاط كاملة تُقلَّب بالسحب، مع الانتقال برقم الصفحة والعلامة.",
+      "longDesc": "القرآن الكريم برواية ورش عن نافع في طبعة الجزائر (المصحف الشريف بخط محمد سعيد شريفي): ٧٠٧ صفحات مصوّرة، تُقلَّب بسحب الصورة يمينًا ويسارًا كما في المصحف الورقي وبلا أزرار. يتضمّن الانتقال المباشر إلى أي صفحة، وحفظ علامة والرجوع إليها، وحفظ آخر صفحة قرأتها. يعمل بدون إنترنت. اقرأه على طهارة وتدبّره.",
+      "version": "1.3.3",
+      "updated": "ديسمبر 2026",
+      "size": "APK 156 MB",
+      "shots": [
+        {
+          "src": "assets/shots/quran-1.jpg",
+          "cap": "قراءة صفحة من مصحف الجزائر"
+        },
+        {
+          "src": "assets/shots/quran-2.jpg",
+          "cap": "الانتقال إلى صفحة"
+        }
+      ],
+      "icon": "assets/icons/quran.png",
+      "platforms": [
+        {
+          "key": "android",
+          "href": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/quran-v1.3.3/quran-warsh-1.3.3.apk",
+          "pkg": "com.hmachikh.quranwarsh"
+        }
       ]
     },
     {
-      name: 'Lin Go Gold',
-      dev: 'Hma Chikh',
-      category: 'تعليم',
-      rating: 4.8,
-      desc: 'تعلّم الإنجليزية بأسلوب ممتع: دروس قصيرة وتمارين تفاعلية ومحتوى متجدد يُحدَّث عن بُعد.',
-      longDesc: 'Lin Go Gold تطبيق تعلّم الإنجليزية بأسلوب ممتع: دروس قصيرة منظمة في مراحل، تمارين تفاعلية واختبارات، شخصيات تدريسية (ليو وجيجي)، محتوى متجدد يُحدَّث عن بُعد دون إعادة تثبيت، وتتبّع تقدمك ونقاطك يومًا بيوم. متاح على أندرويد وعلى الويب.',
-      version: '1.1.83',
-      updated: 'ديسمبر 2026',
-      size: '88.9 MB',
-      shots: [{ src: 'assets/shots/lingo-1.jpg', cap: 'الرئيسية' }, { src: 'assets/shots/lingo-2.jpg', cap: 'صفحة التنزيل' }, { src: 'assets/shots/lingo-3.jpg', cap: 'محتوى التطبيق' }],
-      icon: 'coin',
-      iconClass: 'gold',
-      platforms: [
-        { key: 'android', href: 'https://hmachikh16-boop.github.io/lin-go-gold-1.1.83.apk', pkg: 'com.englishtok.gold' },
-        { key: 'web', href: 'https://englishtok-eight.vercel.app/' }
+      "name": "Lin Go Gold",
+      "dev": "Hma Chikh",
+      "category": "تعليم",
+      "rating": 4.8,
+      "desc": "تعلّم الإنجليزية بأسلوب ممتع: دروس قصيرة وتمارين تفاعلية ومحتوى متجدد يُحدَّث عن بُعد.",
+      "longDesc": "Lin Go Gold تطبيق تعلّم الإنجليزية بأسلوب ممتع: دروس قصيرة منظمة في مراحل، تمارين تفاعلية واختبارات، شخصيات تدريسية (ليو وجيجي)، محتوى متجدد يُحدَّث عن بُعد دون إعادة تثبيت، وتتبّع تقدمك ونقاطك يومًا بيوم. متاح على أندرويد وعلى الويب.",
+      "version": "1.1.83",
+      "updated": "ديسمبر 2026",
+      "size": "88.9 MB",
+      "shots": [
+        {
+          "src": "assets/shots/lingo-1.jpg",
+          "cap": "الرئيسية"
+        },
+        {
+          "src": "assets/shots/lingo-2.jpg",
+          "cap": "صفحة التنزيل"
+        },
+        {
+          "src": "assets/shots/lingo-3.jpg",
+          "cap": "محتوى التطبيق"
+        }
+      ],
+      "icon": "coin",
+      "iconClass": "gold",
+      "platforms": [
+        {
+          "key": "android",
+          "href": "https://hmachikh16-boop.github.io/lin-go-gold-1.1.83.apk",
+          "pkg": "com.englishtok.gold"
+        },
+        {
+          "key": "web",
+          "href": "https://englishtok-eight.vercel.app/"
+        }
       ]
     }
   ];
+  /* APPS-CATALOG:END */
 
+  var FALLBACK_APPS = APPS;
+
+  /*
+   * يبدأ المتجر بالكتالوج الحيّ من الموقع (مصدر واحد: أي تطبيق يُنشر من لوحة
+   * التحكم يظهر هنا فورًا على كل الأجهزة)، وإن تعذّر الجلب يعمل بالنسخة
+   * المضمّنة داخل التطبيق بلا أي تعطّل.
+   */
+  function boot(APPS) {
   var ICONS = {
     store: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
     cap: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>',
@@ -2201,6 +2359,36 @@
 
   // الشارات تحتاج phoneMode جاهزًا.
   updateBadges();
+  }
+
+  (function loadLiveCatalog() {
+    var url = 'https://hmachikh16-boop.github.io/apps-catalog.json?t=' + Date.now();
+    var settled = false;
+    function useBundled() {
+      if (settled) return;
+      settled = true;
+      if (window.console && console.info) console.info('apps-store: catalog=bundled');
+      boot(FALLBACK_APPS);
+    }
+    if (typeof fetch !== 'function') { useBundled(); return; }
+    var controller = null;
+    var timer = null;
+    try {
+      controller = new AbortController();
+      timer = setTimeout(function () { try { controller.abort(); } catch (e) { /* ignore */ } }, 5000);
+    } catch (e) { controller = null; }
+    fetch(url, { cache: 'no-store', signal: controller ? controller.signal : undefined })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (list) {
+        if (timer) clearTimeout(timer);
+        if (!Array.isArray(list) || !list.length) { useBundled(); return; }
+        if (settled) return;
+        settled = true;
+        if (window.console && console.info) console.info('apps-store: catalog=live');
+        boot(list);
+      })
+      .catch(function () { if (timer) clearTimeout(timer); useBundled(); });
+  })();
 })();
 </script>
 </body>
