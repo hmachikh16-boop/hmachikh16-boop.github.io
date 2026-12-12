@@ -855,7 +855,7 @@
       rating: 4.9,
       desc: 'التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.',
       longDesc: 'متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.',
-      version: '1.7.1',
+      version: '1.7.2',
       updated: 'ديسمبر 2026',
       size: 'EXE 98 MB · APK 4.2 MB',
       shots: [{ src: 'assets/shots/store-1.jpg', cap: 'واجهة المتجر' }, { src: 'assets/shots/store-2.jpg', cap: 'تفاصيل التطبيق' }, { src: 'assets/shots/store-3.jpg', cap: 'الإعدادات' }],
@@ -1479,30 +1479,30 @@
     if (status === 'installing' || percent >= 100) setTimeout(resetDownloadUI, 3000);
   };
 
-  /* داخل تطبيق الهاتف: تنزيل وتثبيت مباشر. */
-  if (phoneMode && window.AndroidStore && typeof window.AndroidStore.downloadApk === 'function') {
-    document.addEventListener('click', function (e) {
-      var link = e.target.closest('a.pf-btn.android');
-      if (!link) return;
-      e.preventDefault();
-      if (startDownloadUI(link)) window.AndroidStore.downloadApk(link.href);
-    }, true);
-  }
+  /* داخل تطبيق الهاتف: تنزيل وتثبيت مباشر من التطبيق بلا متصفح إطلاقًا.
+     نتحقق من الجسر عند النقر لا عند تحميل الصفحة، حتى لا يُفوَت التسجيل لو
+     تأخّر ظهور الجسر أو كان phoneMode غير صحيح — الزر يبقى داخليًا دائمًا. */
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a.pf-btn.android');
+    if (!link) return;
+    if (!window.AndroidStore || typeof window.AndroidStore.downloadApk !== 'function') return; /* متصفح عادي: التنزيل المعتاد */
+    e.preventDefault();
+    if (startDownloadUI(link)) window.AndroidStore.downloadApk(link.href);
+  }, true);
 
-  /* داخل تطبيق الحاسوب: تنزيل مع شريط تقدم ثم تشغيل المثبّت. */
-  if (window.DesktopStore && typeof window.DesktopStore.downloadFile === 'function') {
-    if (typeof window.DesktopStore.onProgress === 'function') {
-      window.DesktopStore.onProgress(function (percent, status) {
-        window.__storeDownloadProgress(percent, status);
-      });
-    }
-    document.addEventListener('click', function (e) {
-      var link = e.target.closest('a.pf-btn.windows');
-      if (!link) return;
-      e.preventDefault();
-      if (startDownloadUI(link)) window.DesktopStore.downloadFile(link.href);
-    }, true);
+  /* داخل تطبيق الحاسوب: تنزيل داخلي مع شريط تقدم ثم تشغيل المثبّت — بلا متصفح. */
+  if (window.DesktopStore && typeof window.DesktopStore.onProgress === 'function') {
+    window.DesktopStore.onProgress(function (percent, status) {
+      window.__storeDownloadProgress(percent, status);
+    });
   }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a.pf-btn.windows');
+    if (!link) return;
+    if (!window.DesktopStore || typeof window.DesktopStore.downloadFile !== 'function') return; /* متصفح عادي */
+    e.preventDefault();
+    if (startDownloadUI(link)) window.DesktopStore.downloadFile(link.href);
+  }, true);
 
   /* ====== app details sheet ====== */
   var backdrop = document.getElementById('sheet-backdrop');
