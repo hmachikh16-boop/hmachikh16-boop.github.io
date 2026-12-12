@@ -1,7 +1,7 @@
 {
-  "version": "1.7.4",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.4/apps-store-1.7.4.apk",
-  "apkSha256": "ce9fe9b4d59aaf2cee13a22151dd8c68487e6872a5b1184157f1e017ded07272",
+  "version": "1.7.5",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.5/apps-store-1.7.5.apk",
+  "apkSha256": "8c755c130bb97788dd976977c8cf43f6960e7eb83a9e4072b96e2e333d8b1a60",
   "desktopVersion": "1.3.3",
   "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.3/AppsStore-Setup-1.3.3.exe",
   "desktopSha256": "d2ffd47cc66bf87a15a038924b24aff38c09e59d83476e5d19ce760d2474c255",
@@ -15,5 +15,5 @@
   "contactUrl": "tel:0665003037",
   "notificationsUrl": "https://www.facebook.com/hma.chikh14/?locale=ar_AR",
   "downloadsUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases",
-  "notes": "إصلاح وصول التحديث إلى تطبيق الهاتف: كان فحص التحديث الأصلي معرّفًا لكن لا يُستدعى أبدًا، فأصبح الآن يعمل مع كل تحميل للصفحة وتعرض نافذة التحديث على الهاتف كما على الحاسوب. يضاف إلى ذلك: جلب فوري لبيانات التحديث من الموقع مع نسخة احتياطية تعمل دون إنترنت، وتنزيل وتثبيت من داخل التطبيق، وتحقق من بصمة الملفات، وحركات وتحسينات في شاشة التحديث."
+  "notes": "تحسينات بصرية احترافية: ظل الشريط العلوي عند التمرير، دخول متتالٍ لبطاقات التطبيقات، عدّادات للتصنيفات، مقبض سحب أنيق للوحة التفاصيل على الهاتف، تدفق ضوئي في شريط التنزيل، لمعان خفيف على زر التحديث، رابط تجاوز وفتح البطاقات بلوحة المفاتيح، وتباين أعلى للنصوص (وصولية 100/100 في الوضعين الفاتح والداكن)."
 }

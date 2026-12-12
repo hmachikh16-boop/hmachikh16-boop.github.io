@@ -132,8 +132,9 @@
     transition: border-color .15s, background .15s, box-shadow .15s;
   }
   .search:focus-within { border-color: var(--green); background: var(--surface); box-shadow: 0 0 0 4px var(--green-soft); }
-  .search input { flex: 1; border: 0; background: transparent; outline: none; min-width: 0; }
-  .search input::placeholder { color: var(--muted); }
+  .search input { flex: 1; border: 0; background: transparent; outline: none; min-width: 0; color: var(--ink); }
+  .search input::placeholder { color: #5b6b80; }
+  [data-theme="dark"] .search input::placeholder { color: var(--muted); }
   .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
   .search-kbd {
     font: inherit; font-size: 11px; font-weight: 700; color: var(--muted);
@@ -246,7 +247,7 @@
   .stars { display: inline-flex; align-items: center; gap: 2px; color: var(--ink); font-weight: 700; }
   .stars svg { width: 12px; height: 12px; color: var(--amber); }
   .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
-  .free { color: var(--green); font-weight: 700; }
+  .free { color: var(--green-dark); font-weight: 700; }
 
   .app-desc {
     color: var(--muted); font-size: 12.5px; margin: 0; line-height: 1.7;
@@ -284,7 +285,7 @@
   .app-badge { display: none; font-size: 10.5px; font-weight: 800; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
   .app-badge.show { display: inline-flex; align-items: center; gap: 3px; }
   .app-badge.new { background: var(--green-soft); color: var(--green-dark); }
-  .app-badge.update { background: rgba(245, 158, 11, .16); color: #b45309; }
+  .app-badge.update { background: rgba(245, 158, 11, .16); color: #92400e; }
   [data-theme="dark"] .app-badge.update { color: var(--amber); }
   .updates-shelf { margin: 2px 0 12px; }
   .shelf-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
@@ -607,9 +608,109 @@
     .update-title { font-size: 30px; }
     .update-action { flex: 1 1 42%; }
   }
+
+  /* ================= لمسات احترافية ================= */
+  /* رابط تجاوز للمحتوى: يظهر عند التنقل بلوحة المفاتيح فقط */
+  .skip-link {
+    position: fixed; top: 10px; right: 50%; transform: translate(50%, -220%);
+    z-index: 200; background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 12px; padding: 8px 16px;
+    font-weight: 800; font-size: 13px; box-shadow: var(--shadow-md);
+    transition: transform .2s ease;
+  }
+  .skip-link:focus-visible { transform: translate(50%, 0); }
+
+  /* شريط تمرير رفيع بهوية المتجر */
+  html { scrollbar-width: thin; scrollbar-color: var(--surface-3) transparent; }
+  html::-webkit-scrollbar { width: 10px; height: 10px; }
+  html::-webkit-scrollbar-track { background: transparent; }
+  html::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 999px; border: 2px solid var(--bg); }
+  html::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* ظل ناعم للشريط العلوي بعد التمرير */
+  .topbar { transition: box-shadow .25s ease, background-color .25s ease; }
+  .topbar.scrolled { box-shadow: 0 10px 30px rgba(15, 23, 42, .08); }
+  [data-theme="dark"] .topbar.scrolled { box-shadow: 0 12px 34px rgba(0, 0, 0, .45); }
+
+  /* عنوان قسم بلمسة لونية */
+  .section-head h2::before {
+    content: ""; display: inline-block; width: 4px; height: 15px; border-radius: 999px;
+    margin-inline-end: 8px; vertical-align: -2px;
+    background: linear-gradient(180deg, var(--green), #14b8a6);
+  }
+
+  /* عدّادات التصنيفات داخل الأزرار */
+  .chip > span:not(:empty) {
+    min-width: 19px; height: 19px; padding: 0 6px; border-radius: 999px;
+    background: var(--surface-2); color: var(--ink-2);
+    font-size: 10.5px; font-weight: 800; display: inline-grid; place-items: center;
+  }
+  .chip.active > span:not(:empty) { background: rgba(15, 157, 118, .14); color: var(--ink); }
+
+  /* دخول متتالٍ للبطاقات */
+  @keyframes cardIn { from { opacity: 0; transform: translateY(10px) scale(.99); } }
+  .apps-grid .app-card { animation: cardIn .45s cubic-bezier(.2, .7, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 32ms); }
+
+  /* على شاشات اللمس: لا نُبقي تأثير hover عالقًا */
+  @media (hover: none) {
+    .app-card:hover { transform: none; box-shadow: var(--shadow-sm); border-color: var(--line); }
+    .shot-frame:hover { transform: none; box-shadow: var(--shadow-sm); }
+  }
+  .app-card:active { transform: scale(.995); }
+  .pf-btn:active, .chip:active, .btn:active, .update-action:active { transform: scale(.97); }
+
+  /* مقبض سحب أنيق للوحة التفاصيل على الهاتف */
+  @media (max-width: 759px) {
+    .app-sheet::before {
+      content: ""; position: sticky; top: 0; z-index: 2; display: block;
+      width: 44px; height: 4px; border-radius: 999px;
+      background: var(--surface-3); margin: -10px auto 14px;
+    }
+  }
+
+  /* لمعان خفيف على زر التحديث الرئيسي */
+  .update-cta { position: relative; overflow: hidden; }
+  .update-cta::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, .8) 48%, transparent 64%);
+    transform: translateX(-140%); transition: transform .75s ease;
+  }
+  .update-cta:hover::after { transform: translateX(140%); }
+
+  /* تدفق ضوئي في شريط التثبيت أثناء التنزيل */
+  .update-install-bar i {
+    background: linear-gradient(90deg, #2dd4bf, #a7fff0, #2dd4bf);
+    background-size: 200% 100%; animation: installFlow 1.5s linear infinite;
+  }
+  @keyframes installFlow { to { background-position: -200% 0; } }
+  .update-install.error .update-install-bar i { animation: none; background: #f87171; }
+
+  /* أرقام ثابتة العرض حتى لا تهتز أثناء العد */
+  .app-stats, .meta-table b, .dl-pct, .cd-cell b { font-variant-numeric: tabular-nums; }
+
+  /* مسافة تمرير مناسبة تحت الشريط اللاصق */
+  #apps, #top { scroll-margin-top: 84px; }
+
+  /* بديل صلب عند غياب الضبابية الخلفية */
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .topbar, .bottom-nav { background: var(--bg); }
+  }
+
+  /* تفاعل شعار المتجر */
+  .brand-mark { transition: transform .2s ease; }
+  .brand:hover .brand-mark { transform: scale(1.06); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .apps-grid .app-card { animation: none; }
+    .update-cta::after { display: none; }
+    .update-install-bar i { animation: none; }
+    .skip-link { transition: none; }
+    .topbar { transition: none; }
+  }
 </style>
 </head>
 <body id="top">
+<a class="skip-link" href="#apps">تجاوز إلى التطبيقات</a>
 
 <header class="topbar">
   <div class="wrap topbar-in">
@@ -628,7 +729,7 @@
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap">
   <div class="offline-banner" id="offline-banner" role="status">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg>
     <span>لا يوجد اتصال بالإنترنت — يمكنك تصفح التطبيقات، لكن التحميل والتحديث يحتاجان اتصالًا.</span>
@@ -691,7 +792,7 @@
       <p>جرّب كلمة بحث أخرى أو اختر تصنيفًا مختلفًا.</p>
     </div>
   </section>
-</div>
+</main>
 
 <footer>
   <div class="wrap footer-in">
@@ -855,7 +956,7 @@
       rating: 4.9,
       desc: 'التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.',
       longDesc: 'متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.',
-      version: '1.7.4',
+      version: '1.7.5',
       updated: 'ديسمبر 2026',
       size: 'EXE 98 MB · APK 4.2 MB',
       shots: [{ src: 'assets/shots/store-1.jpg', cap: 'واجهة المتجر' }, { src: 'assets/shots/store-2.jpg', cap: 'تفاصيل التطبيق' }, { src: 'assets/shots/store-3.jpg', cap: 'الإعدادات' }],
@@ -1149,7 +1250,7 @@
     }
     var iconCls = 'app-icon' + (app.iconClass ? ' ' + app.iconClass : '');
     var iconStyle = app.iconBg ? ' style="background:' + app.iconBg + '"' : '';
-    return '<article class="app-card" data-platforms="' + app.platforms.map(function (p) { return p.key; }).join(' ') + '" data-name="' + app.name + ' ' + app.dev + ' ' + app.category + '">' +
+    return '<article class="app-card" tabindex="0" role="button" data-platforms="' + app.platforms.map(function (p) { return p.key; }).join(' ') + '" data-name="' + app.name + ' ' + app.dev + ' ' + app.category + '">' +
       '<div class="app-top">' +
         '<div class="' + iconCls + '"' + iconStyle + '>' + iconHTML(app) + '</div>' +
         '<div class="app-meta">' +
@@ -1169,8 +1270,9 @@
   }
 
   var grid = document.getElementById('apps-grid');
-  var cards = APPS.map(function (app) {
+  var cards = APPS.map(function (app, index) {
     var node = el(appCard(app));
+    node.style.setProperty('--i', String(index));
     grid.appendChild(node);
     return node;
   });
@@ -1257,6 +1359,12 @@
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ظل الشريط العلوي بعد بدء التمرير */
+  var topbar = document.querySelector('.topbar');
+  var syncTopbar = function () { topbar.classList.toggle('scrolled', window.scrollY > 6); };
+  window.addEventListener('scroll', syncTopbar, { passive: true });
+  syncTopbar();
 
   /* ====== filtering + search ====== */
   var empty = document.getElementById('empty');
@@ -1558,6 +1666,12 @@
     card.style.cursor = 'pointer';
     card.addEventListener('click', function (e) {
       if (e.target.closest('a')) return;
+      openSheet(APPS[index]);
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.target.closest('a')) return;
+      e.preventDefault();
       openSheet(APPS[index]);
     });
   });
