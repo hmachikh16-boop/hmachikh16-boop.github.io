@@ -338,7 +338,7 @@
     "rating": 4.8,
     "desc": "دورة إنجليزية بأسلوب روزيتا ستون: دروس تفاعلية بالنطق والكتابة والاستماع، تعمل دون إنترنت.",
     "longDesc": "Lingo Gold تطبيق تعلّم الإنجليزية بأسلوب كلاسيكي: وحدات ودروس متدرجة تغطي النطق والمفردات والقواعد والكتابة والاستماع والتحدث والمراجعة، مع تمارين تفاعلية وصور وأصوات، وميكروفون للنطق، وحفظ تقدمك على جهازك. متاح على ويندوز وأندرويد ويعمل دون إنترنت، ويستقبل تحديثاته بنفسه عند صدور إصدار جديد.",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "updated": "ديسمبر 2026",
     "size": "APK 121 MB · EXE 141 MB",
     "shots": [
@@ -361,7 +361,7 @@
       },
       {
         "key": "android",
-        "href": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/lingo-v1.0.1/LingoGold-1.0.1.apk",
+        "href": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/lingo-v1.0.2/LingoGold-1.0.2.apk",
         "pkg": "com.hmachikh.lingogold"
       }
     ]
