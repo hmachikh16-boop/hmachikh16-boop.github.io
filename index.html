@@ -965,6 +965,8 @@
     </button>
   </div>
 
+  <div class="chips chips-cats" id="cat-filters" aria-label="تصفية حسب التصنيف"></div>
+
   <section class="updates-shelf" id="updates-shelf" hidden></section>
 
   <section class="featured" id="featured"></section>
@@ -975,6 +977,7 @@
       <div class="head-tools">
         <select id="sort-select" class="sort-select" aria-label="ترتيب التطبيقات">
           <option value="default">الترتيب الافتراضي</option>
+          <option value="newest">الأحدث</option>
           <option value="rating">الأعلى تقييمًا</option>
           <option value="name">أبجديًا</option>
         </select>
@@ -1235,7 +1238,7 @@
       "rating": 4.9,
       "desc": "التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.",
       "longDesc": "متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.",
-      "version": "1.8.4",
+      "version": "1.8.5",
       "updated": "ديسمبر 2026",
       "size": "EXE 98 MB · APK 4.2 MB",
       "shots": [
@@ -1708,7 +1711,7 @@
       '<span class="ic">' + ICONS[p.key] + '</span><span class="pf-label">' + PLATFORM_LABEL[p.key] + '</span></a>';
   }
 
-  var state = { filter: 'all', q: '' };
+  var state = { filter: 'all', category: 'all', q: '' };
 
   function el(html) {
     var t = document.createElement('template');
@@ -1734,7 +1737,7 @@
     }
     var iconCls = 'app-icon' + (app.iconClass ? ' ' + app.iconClass : '');
     var iconStyle = app.iconBg ? ' style="background:' + app.iconBg + '"' : '';
-    return '<article class="app-card" tabindex="0" role="button" data-platforms="' + app.platforms.map(function (p) { return p.key; }).join(' ') + '" data-name="' + app.name + ' ' + app.dev + ' ' + app.category + '">' +
+    return '<article class="app-card" tabindex="0" role="button" data-platforms="' + app.platforms.map(function (p) { return p.key; }).join(' ') + '" data-category="' + app.category + '" data-name="' + app.name + ' ' + app.dev + ' ' + app.category + '">' +
       '<div class="app-top">' +
         '<div class="' + iconCls + '"' + iconStyle + '>' + iconHTML(app) + '</div>' +
         '<div class="app-meta">' +
@@ -1877,25 +1880,46 @@
     cards.forEach(function (card) {
       var platforms = (card.dataset.platforms || '').split(' ');
       var matchPlatform = state.filter === 'all' || platforms.indexOf(state.filter) !== -1;
+      var matchCategory = state.category === 'all' || card.dataset.category === state.category;
       var matchPhone = !phoneMode || platforms.indexOf('android') !== -1;
       var matchQuery = !q || (card.dataset.name || '').toLowerCase().indexOf(q) !== -1 || card.textContent.toLowerCase().indexOf(q) !== -1;
-      var show = matchPlatform && matchQuery && matchPhone;
+      var show = matchPlatform && matchCategory && matchQuery && matchPhone;
       card.style.display = show ? '' : 'none';
       if (show) visible++;
     });
     empty.classList.toggle('show', visible === 0);
+    var base = phoneMode ? 'تطبيقات الهاتف' : 'التطبيقات';
     document.getElementById('apps-heading').textContent = q
-      ? 'نتائج البحث'
-      : phoneMode ? 'تطبيقات الهاتف' : 'التطبيقات';
+      ? 'نتائج البحث · ' + visible
+      : (state.filter !== 'all' || state.category !== 'all' ? base + ' · ' + visible : base);
   }
 
   document.getElementById('filters').addEventListener('click', function (e) {
     var chip = e.target.closest('.chip');
     if (!chip) return;
     state.filter = chip.dataset.filter;
-    document.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+    document.querySelectorAll('#filters .chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
     render();
   });
+
+  /* تصفية حسب التصنيف: أزرار تُبنى من الكتالوج نفسه. */
+  (function buildCategoryChips() {
+    var host = document.getElementById('cat-filters');
+    if (!host) return;
+    var seen = [];
+    APPS.forEach(function (a) {
+      if (a.category && seen.indexOf(a.category) === -1) seen.push(a.category);
+    });
+    host.innerHTML = '<button class="chip active" data-cat="all">كل التصنيفات</button>' +
+      seen.map(function (c) { return '<button class="chip" data-cat="' + c + '">' + c + '</button>'; }).join('');
+    host.addEventListener('click', function (e) {
+      var chip = e.target.closest('.chip');
+      if (!chip) return;
+      state.category = chip.dataset.cat;
+      host.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+      render();
+    });
+  })();
 
   document.getElementById('search-input').addEventListener('input', function (e) {
     state.q = e.target.value;
@@ -1927,6 +1951,7 @@
     var order = APPS.map(function (app, i) { return { app: app, card: cards[i], i: i }; });
     if (sortSelect.value === 'rating') order.sort(function (a, b) { return b.app.rating - a.app.rating; });
     else if (sortSelect.value === 'name') order.sort(function (a, b) { return a.app.name.localeCompare(b.app.name, 'ar'); });
+    else if (sortSelect.value === 'newest') order.sort(function (a, b) { return b.i - a.i; });
     else order.sort(function (a, b) { return a.i - b.i; });
     order.forEach(function (o) { grid.appendChild(o.card); });
   });
@@ -2117,6 +2142,31 @@
   /* ====== app details sheet ====== */
   var backdrop = document.getElementById('sheet-backdrop');
   var sheet = document.getElementById('app-sheet');
+  var lastFocused = null;
+
+  /* رابط عميق قابل للمشاركة: #app=<اسم التطبيق> */
+  function appLink(app) {
+    return 'https://hmachikh16-boop.github.io/#app=' + encodeURIComponent(app.name);
+  }
+  function openFromHash() {
+    var m = /^#app=(.+)$/.exec(location.hash || '');
+    if (!m) return;
+    var name = '';
+    try { name = decodeURIComponent(m[1]); } catch (e) { return; }
+    var app = APPS.find(function (a) { return a.name === name; });
+    if (app) openSheet(app);
+  }
+  window.addEventListener('hashchange', openFromHash);
+
+  function trapFocus(container, e) {
+    if (e.key !== 'Tab') return;
+    var nodes = container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])');
+    var items = Array.prototype.filter.call(nodes, function (n) { return n.offsetParent !== null; });
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
 
   function platformButtons(app) {
     var platforms = app.platforms.filter(function (p) {
@@ -2126,6 +2176,7 @@
   }
 
   function openSheet(app) {
+    lastFocused = document.activeElement;
     var iconCls = 'sheet-icon app-icon' + (app.iconClass ? ' ' + app.iconClass : '');
     var iconStyle = app.iconBg ? ' style="background:' + app.iconBg + '"' : '';
     sheet.innerHTML =
@@ -2157,11 +2208,13 @@
     backdrop.classList.remove('closing');
     backdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
+    try { history.replaceState(null, '', '#app=' + encodeURIComponent(app.name)); } catch (e) { /* ignore */ }
     sheet.querySelector('.sheet-close').addEventListener('click', closeSheet);
+    try { sheet.querySelector('.sheet-close').focus({ preventScroll: true }); } catch (e) { /* ignore */ }
     sheet.querySelector('#sheet-share').addEventListener('click', function () {
-      var text = app.name + ' على متجر تطبيقاتي: https://hmachikh16-boop.github.io/';
+      var text = app.name + ' على متجر تطبيقاتي: ' + appLink(app);
       try {
-        if (navigator.share) { navigator.share({ title: app.name, text: text }).catch(function () { }); return; }
+        if (navigator.share) { navigator.share({ title: app.name, text: text, url: appLink(app) }).catch(function () { }); return; }
       } catch (e) { /* ignore */ }
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2180,6 +2233,10 @@
     setTimeout(function () {
       if (!backdrop.classList.contains('closing')) return;
       backdrop.classList.remove('open', 'closing');
+      if (location.hash.indexOf('#app=') === 0) {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+      }
+      if (lastFocused && lastFocused.focus) { try { lastFocused.focus({ preventScroll: true }); } catch (e) { /* ignore */ } lastFocused = null; }
     }, 180);
     document.body.style.overflow = '';
   }
@@ -2235,16 +2292,21 @@
     setTimeout(function () {
       if (!settingsBackdrop.classList.contains('closing')) return;
       settingsBackdrop.classList.remove('open', 'closing');
+      if (lastFocused && lastFocused.focus) { try { lastFocused.focus({ preventScroll: true }); } catch (e) { /* ignore */ } lastFocused = null; }
     }, 180);
     document.body.style.overflow = '';
   }
   document.getElementById('settings-btn').addEventListener('click', function () {
+    lastFocused = document.activeElement;
     settingsBackdrop.classList.remove('closing');
     settingsBackdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
+    try { settingsSheet.querySelector('.sheet-close').focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   });
   settingsBackdrop.addEventListener('click', function (e) { if (e.target === settingsBackdrop) closeSettings(); });
+  settingsBackdrop.addEventListener('keydown', function (e) { trapFocus(settingsSheet, e); });
   enableSheetSwipe(settingsSheet, closeSettings);
+  backdrop.addEventListener('keydown', function (e) { trapFocus(sheet, e); });
   settingsSheet.querySelector('[data-action="close-settings"]').addEventListener('click', closeSettings);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSettings(); });
 
@@ -3152,6 +3214,9 @@
     if (updateScreen.classList.contains('open') && !updateScreen.classList.contains('mandatory')) { closeUpdateScreen(); return true; }
     return false;
   };
+
+  /* روابط عميقة: افتح التطبيق المطلوب عند الإقلاع أو تغيّر الهاش. */
+  openFromHash();
 
   // الشارات تحتاج phoneMode جاهزًا.
   updateBadges();
