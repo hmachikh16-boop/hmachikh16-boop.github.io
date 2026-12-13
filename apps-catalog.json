@@ -92,20 +92,20 @@
         "rating":  4.8,
         "desc":  "ظ†ظ‚ط·ط© ط¨ظٹط¹ ظƒط§ظ…ظ„ط© ظ„ظ„ظ…طھط§ط¬ط± طھط¹ظ…ظ„ ط¯ظˆظ† ط¥ظ†طھط±ظ†طھ: ط¨ظٹط¹ ط³ط±ظٹط¹ ط¨ط§ظ„ط¨ط§ط±ظƒظˆط¯طŒ ظ…ط®ط²ظˆظ†طŒ ظپظˆط§طھظٹط± ظˆط¥ظٹطµط§ظ„ط§طھ ط­ط±ط§ط±ظٹط©طŒ طھظ‚ط§ط±ظٹط± ظˆظ†ط³ط® ط§ط­طھظٹط§ط·ظٹ.",
         "longDesc":  "Souq POS ظ†ظ‚ط·ط© ط¨ظٹط¹ ظƒط§ظ…ظ„ط© ظ„ظ„ظ…طھط§ط¬ط± ط§ظ„ظƒط¨ط±ظ‰ ظˆط§ظ„طµط؛ظٹط±ط© طھط¹ظ…ظ„ ط¯ظˆظ† ط¥ظ†طھط±ظ†طھ: ظˆط§ط¬ظ‡ط© ط¨ظٹط¹ ط³ط±ظٹط¹ط© ظ…ط¹ ظ‚ط§ط±ط¦ ط§ظ„ط¨ط§ط±ظƒظˆط¯طŒ ط¥ط¯ط§ط±ط© ط§ظ„ظ…ظ†طھط¬ط§طھ ظˆط§ظ„ظ…ط®ط²ظˆظ† ظˆط§ظ„طµظ„ط§ط­ظٹط©طŒ ظپظˆط§طھظٹط± ظˆط¥ظٹطµط§ظ„ط§طھ ط­ط±ط§ط±ظٹط© 80mmطŒ طھظ‚ط§ط±ظٹط± ط§ظ„ظ…ط¨ظٹط¹ط§طھ ظˆط§ظ„ط£ط±ط¨ط§ط­طŒ طھطµط¯ظٹط± CSVطŒ ظ†ط³ط® ط§ط­طھظٹط§ط·ظٹ ظˆط§ط³طھط¹ط§ط¯ط© ظ„ط¨ظٹط§ظ†ط§طھظƒطŒ ظˆظˆط§ط¬ظ‡ط© ط¹ط±ط¨ظٹط©/ط¥ظ†ط¬ظ„ظٹط²ظٹط© ظ…ط¹ طھط­ط¯ظٹط«ط§طھ طھظ„ظ‚ط§ط¦ظٹط©. طھظڈط­ظپط¸ ط§ظ„ط¨ظٹط§ظ†ط§طھ ظ…ط­ظ„ظٹظ‹ط§ ط¹ظ„ظ‰ ط¬ظ‡ط§ط²ظƒ. ظ…طھط§ط­ ط¹ظ„ظ‰ ظˆظٹظ†ط¯ظˆط² ظˆط£ظ†ط¯ط±ظˆظٹط¯.",
-        "version":  "2.2.3",
+        "version":  "2.2.4",
         "updated":  "ط¯ظٹط³ظ…ط¨ط± 2026",
-        "size":  "EXE 99 MB آ· APK 25 MB",
+        "size":  "EXE 99 MB · APK 4 MB",
         "icon":  "assets/icons/souqpos.png",
         "platforms":  [
                           {
                               "key":  "windows",
-                              "href":  "https://github.com/hmachikh16-boop/souq-pos/releases/download/v2.2.3/SouqPOS-Setup-2.2.3.exe",
+                              "href":  "https://github.com/hmachikh16-boop/souq-pos/releases/download/v2.2.4/SouqPOS-Setup-2.2.4.exe",
                               "win":  "Souq POS",
-                              "winVersion":  "2.2.3"
+                              "winVersion":  "2.2.4"
                           },
                           {
                               "key":  "android",
-                              "href":  "https://github.com/hmachikh16-boop/souq-pos/releases/download/v2.2.3/SouqPOS-2.2.3.apk",
+                              "href":  "https://github.com/hmachikh16-boop/souq-pos/releases/download/v2.2.4/SouqPOS-2.2.4.apk",
                               "pkg":  "com.hmachikh.souqpos"
                           }
                       ]
