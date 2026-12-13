@@ -1,7 +1,7 @@
 {
-  "version": "1.8.5",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.8.5/apps-store-1.8.5.apk",
-  "apkSha256": "deb56e36928a2985d3e3d2da86e989fa6951db2a977b94b95432cd982402c3fe",
+  "version": "1.8.6",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.8.6/apps-store-1.8.6.apk",
+  "apkSha256": "542db774dc8dd9e8af7b6702a4a1a3b7d9299dfdfb8274aea3fcb06ed56d8c78",
   "desktopVersion": "1.3.3",
   "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.3/AppsStore-Setup-1.3.3.exe",
   "desktopSha256": "d2ffd47cc66bf87a15a038924b24aff38c09e59d83476e5d19ce760d2474c255",
@@ -15,5 +15,5 @@
   "contactUrl": "tel:0665003037",
   "notificationsUrl": "https://www.facebook.com/hma.chikh14/?locale=ar_AR",
   "downloadsUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases",
-  "notes": "اكتشاف وتنقّل أذكى: روابط عميقة لكل تطبيق (#app=) قابلة للمشاركة تفتح صفحته مباشرة، تصفية حسب التصنيف بشرائح تُبنى من الكتالوج، ترتيب «الأحدث»، عدّاد نتائج البحث، وقفل تركيز داخل اللوحات مع إعادة التركيز عند الإغلاق."
+  "notes": "تحديث الهوية البصرية: لوحة ألوان أدق وتباين أعلى، خلفية شبكية متدرجة، إطارات متدرجة لكل بطاقة بلون تصنيفها، أسطح متعددة الطبقات وأظلال أعمق في الوضعين الفاتح والداكن، ومعالجة أزرار التصفية والبحث واللوحات. (وصولية 100/100 في الوضعين)"
 }
