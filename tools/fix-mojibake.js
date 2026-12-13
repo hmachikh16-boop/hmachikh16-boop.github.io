@@ -31,8 +31,8 @@ function repairString(str) {
   const bytes = encode1256(str);
   if (!bytes) return str;
   const fixed = bytes.toString('utf8');
+  if (fixed === str) return str;
   if (fixed.includes('\uFFFD')) return str;
-  if (!/[\u0600-\u06FF]/.test(fixed)) return str;
   return fixed;
 }
 
