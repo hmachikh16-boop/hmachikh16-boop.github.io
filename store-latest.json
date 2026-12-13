@@ -1,11 +1,9 @@
 {
-  "version": "1.8.6",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.8.6/apps-store-1.8.6.apk",
-  "apkSha256": "542db774dc8dd9e8af7b6702a4a1a3b7d9299dfdfb8274aea3fcb06ed56d8c78",
-  "desktopVersion": "1.3.3",
-  "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.7.3/AppsStore-Setup-1.3.3.exe",
-  "desktopSha256": "d2ffd47cc66bf87a15a038924b24aff38c09e59d83476e5d19ce760d2474c255",
-  "releaseAt": "2026-12-12T00:00:00+01:00",
+  "version": "1.8.7",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.8.7/apps-store-1.8.7.apk",
+  "desktopVersion": "1.3.4",
+  "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.8.7/AppsStore-Setup-1.3.4.exe",
+  "releaseAt": "2026-12-13T18:04:46.964Z",
   "minSupportedVersion": "1.6.0",
   "desktopMinSupportedVersion": "1.1.0",
   "mandatory": false,
@@ -15,5 +13,5 @@
   "contactUrl": "tel:0665003037",
   "notificationsUrl": "https://www.facebook.com/hma.chikh14/?locale=ar_AR",
   "downloadsUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases",
-  "notes": "تحديث الهوية البصرية: لوحة ألوان أدق وتباين أعلى، خلفية شبكية متدرجة، إطارات متدرجة لكل بطاقة بلون تصنيفها، أسطح متعددة الطبقات وأظلال أعمق في الوضعين الفاتح والداكن، ومعالجة أزرار التصفية والبحث واللوحات. (وصولية 100/100 في الوضعين)"
+  "notes": "تحديث التصميم: واجهات زجاجية ضبابية عالية الجودة (Glassmorphism) — أسطح شفافة مع ضبابية عميقة، خلفية شبكية متدرجة، بطاقات ترتفع عند المرور، ونافذة تفاصيل بزجاج كثيف، في الوضعين الفاتح والداكن."
 }
