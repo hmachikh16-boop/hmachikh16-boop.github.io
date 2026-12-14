@@ -6,9 +6,9 @@
     "rating": 4.9,
     "desc": "التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.",
     "longDesc": "متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.",
-    "version": "1.8.7",
+    "version": "1.8.8",
     "updated": "ديسمبر 2026",
-    "size": "EXE 99 MB · APK 6 MB",
+    "size": "EXE 99 MB · APK 5 MB",
     "shots": [
       {
         "src": "assets/shots/store-1.jpg",
@@ -33,7 +33,7 @@
       },
       {
         "key": "android",
-        "href": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.8.7/apps-store-1.8.7.apk",
+        "href": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.8.8/apps-store-1.8.8.apk",
         "pkg": "com.hmachikh.appsstore"
       },
       {
