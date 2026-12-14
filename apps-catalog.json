@@ -365,5 +365,24 @@
         "pkg": "com.hmachikh.lingogold"
       }
     ]
+  },
+  {
+    "name": "بريكول تخمارت",
+    "dev": "Hma Chikh",
+    "category": "أدوات",
+    "rating": 4.8,
+    "desc": "تطبيق بريكول تخمارت: واجهة عربية أنيقة بتصميم زجاجي حديث تعمل على الويب والهاتف.",
+    "longDesc": "بريكول تخمارت تطبيق عربي جديد من تطوير Hma Chikh: واجهة زجاجية عصرية بالوضعين الفاتح والداكن، ساعة عربية حية وتحية حسب الوقت، مع تثبيت كتطبيق على الهاتف (PWA). يعمل مباشرة من المتصفح دون تثبيت.",
+    "version": "1.0.0",
+    "updated": "ديسمبر 2026",
+    "size": "WEB",
+    "icon": "assets/icons/brikol.png",
+    "iconBg": "#0f766e",
+    "platforms": [
+      {
+        "key": "web",
+        "href": "https://hmachikh16-boop.github.io/brikol-takhmarat/"
+      }
+    ]
   }
 ]
