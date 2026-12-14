@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 8,
   "updated": "2026-12-14",
   "categories": [
     {
@@ -4378,6 +4378,496 @@
           "image": "beethoven",
           "hint": "موسيقي ألماني صمّ في آخر حياته",
           "answer": "بتهوفن"
+        },
+        {
+          "image": "newton",
+          "hint": "عالم فيزياء ورياضيات، صاحب قوانين الحركة",
+          "answer": "إسحاق نيوتن"
+        },
+        {
+          "image": "darwin",
+          "hint": "صاحب نظرية التطور",
+          "answer": "تشارلز داروين"
+        },
+        {
+          "image": "tesla",
+          "hint": "مخترع التيار المتردد",
+          "answer": "نيكولا تسلا"
+        },
+        {
+          "image": "edison",
+          "hint": "مخترع المصباح الكهربائي",
+          "answer": "توماس إديسون"
+        },
+        {
+          "image": "pasteur",
+          "hint": "عالم أحياء ودواء، صاحب البسترة",
+          "answer": "لويس باستور"
+        },
+        {
+          "image": "freud",
+          "hint": "مؤسس التحليل النفسي",
+          "answer": "سيغموند فرويد"
+        },
+        {
+          "image": "karl-marx",
+          "hint": "فيلسوف اقتصادي صاحب «رأس المال»",
+          "answer": "كارل ماركس"
+        },
+        {
+          "image": "plato",
+          "hint": "فيلسوف يوناني تلميذ سقراط",
+          "answer": "أفلاطون"
+        },
+        {
+          "image": "socrates",
+          "hint": "فيلسوف يوناني شهير",
+          "answer": "سقراط"
+        },
+        {
+          "image": "aristotle",
+          "hint": "فيلسوف يوناني معلم الإسكندر",
+          "answer": "أرسطو"
+        },
+        {
+          "image": "caesar",
+          "hint": "قائد وإمبراطور روماني",
+          "answer": "يوليوس قيصر"
+        },
+        {
+          "image": "cleopatra",
+          "hint": "ملكة مصر القديمة",
+          "answer": "كليوباترا"
+        },
+        {
+          "image": "saladin",
+          "hint": "محرر القدس",
+          "answer": "صلاح الدين الأيوبي"
+        },
+        {
+          "image": "al-farabi",
+          "hint": "فيلسوف مسلم يُلقّب المعلم الثاني",
+          "answer": "الفارابي"
+        },
+        {
+          "image": "ibn-battuta",
+          "hint": "الرحالة الشهير",
+          "answer": "ابن بطوطة"
+        },
+        {
+          "image": "khayyam",
+          "hint": "شاعر وعالم رياضيات",
+          "answer": "عمر الخيام"
+        },
+        {
+          "image": "rumi",
+          "hint": "شاعر صوفي",
+          "answer": "جلال الدين الرومي"
+        },
+        {
+          "image": "tagore",
+          "hint": "شاعر هندي حاز نوبل",
+          "answer": "طاغور"
+        },
+        {
+          "image": "gibran",
+          "hint": "أديب ورسام لبناني",
+          "answer": "جبران خليل جبران"
+        },
+        {
+          "image": "taha-hussein",
+          "hint": "عميد الأدب العربي",
+          "answer": "طه حسين"
+        },
+        {
+          "image": "shawqi",
+          "hint": "أمير الشعراء",
+          "answer": "أحمد شوقي"
+        },
+        {
+          "image": "lennon",
+          "hint": "مغني فرقة البيتلز",
+          "answer": "جون لينون"
+        },
+        {
+          "image": "elvis",
+          "hint": "ملك الروك أند رول",
+          "answer": "إلفيس بريسلي"
+        },
+        {
+          "image": "monroe",
+          "hint": "أيقونة سينما أمريكية",
+          "answer": "مارلين مونرو"
+        },
+        {
+          "image": "hepburn",
+          "hint": "ممثلة سينما أمريكية",
+          "answer": "أودري هيبورن"
+        },
+        {
+          "image": "picasso",
+          "hint": "رسام إسباني مؤسس التكعيبية",
+          "answer": "بيكاسو"
+        },
+        {
+          "image": "van-gogh",
+          "hint": "رسام هولندي صاحب «ليلة النجوم»",
+          "answer": "فان جوخ"
+        },
+        {
+          "image": "monet",
+          "hint": "رسام انطباعي فرنسي",
+          "answer": "مونيه"
+        },
+        {
+          "image": "michelangelo",
+          "hint": "نحات ورسام عصر النهضة",
+          "answer": "مايكل أنجلو"
+        },
+        {
+          "image": "rembrandt",
+          "hint": "رسام هولندي",
+          "answer": "رامبرانت"
+        },
+        {
+          "image": "mozart",
+          "hint": "موسيقي نمساوي عبقري",
+          "answer": "موتسارت"
+        },
+        {
+          "image": "bach",
+          "hint": "موسيقي ألماني باروكي",
+          "answer": "باخ"
+        },
+        {
+          "image": "hawking",
+          "hint": "عالم فيزياء الكون",
+          "answer": "ستيفن هوكينغ"
+        },
+        {
+          "image": "armstrong",
+          "hint": "أول من مشى على القمر",
+          "answer": "نيل أرمسترونغ"
+        },
+        {
+          "image": "gagarin",
+          "hint": "أول رجل في الفضاء",
+          "answer": "يوري غاغارين"
+        },
+        {
+          "image": "pele",
+          "hint": "أسطورة كرة القدم البرازيلية",
+          "answer": "بيليه"
+        },
+        {
+          "image": "jordan",
+          "hint": "أسطورة كرة السلة",
+          "answer": "مايكل جوردان"
+        },
+        {
+          "image": "serena",
+          "hint": "لاعبة تنس أمريكية",
+          "answer": "سيرينا ويليامز"
+        },
+        {
+          "image": "elizabeth",
+          "hint": "ملكة بريطانيا",
+          "answer": "الملكة إليزابيث الثانية"
+        },
+        {
+          "image": "churchill",
+          "hint": "رئيس وزراء بريطانيا في الحرب",
+          "answer": "وينستون تشرشل"
+        },
+        {
+          "image": "thatcher",
+          "hint": "أول رئيسة وزراء بريطانيا",
+          "answer": "مارغريت تاتشر"
+        },
+        {
+          "image": "merkel",
+          "hint": "مستشارة ألمانيا السابقة",
+          "answer": "أنغيلا ميركل"
+        },
+        {
+          "image": "biden",
+          "hint": "رئيس أمريكا",
+          "answer": "جو بايدن"
+        },
+        {
+          "image": "macron",
+          "hint": "رئيس فرنسا",
+          "answer": "إيمانويل ماكرون"
+        },
+        {
+          "image": "musk",
+          "hint": "رجل أعمال صاحب تسلا وسبيس إكس",
+          "answer": "إيلون ماسك"
+        },
+        {
+          "image": "bill-gates",
+          "hint": "مؤسس مايكروسوفت",
+          "answer": "بيل غيتس"
+        },
+        {
+          "image": "steve-jobs",
+          "hint": "مؤسس آبل",
+          "answer": "ستيف جوبز"
+        },
+        {
+          "image": "zuckerberg",
+          "hint": "مؤسس فيسبوك",
+          "answer": "مارك زوكربيرغ"
+        },
+        {
+          "image": "malala",
+          "hint": "أصغر حاصلة على نوبل للسلام",
+          "answer": "ملالا يوسفزاي"
+        },
+        {
+          "image": "homer",
+          "hint": "شاعر الإلياذة والأوديسة",
+          "answer": "هوميروس"
+        },
+        {
+          "image": "hippocrates",
+          "hint": "أبو الطب",
+          "answer": "أبقراط"
+        },
+        {
+          "image": "archimedes",
+          "hint": "عالم رياضيات يوناني صاحب قانون الطفو",
+          "answer": "أرخميدس"
+        },
+        {
+          "image": "pythagoras",
+          "hint": "صاحب مبرهنة المثلث القائم",
+          "answer": "فيثاغورس"
+        },
+        {
+          "image": "euclid",
+          "hint": "أبو الهندسة",
+          "answer": "إقليدس"
+        },
+        {
+          "image": "alexander",
+          "hint": "ملك مقدونيا الفاتح",
+          "answer": "الإسكندر الأكبر"
+        },
+        {
+          "image": "augustus",
+          "hint": "أول إمبراطور روماني",
+          "answer": "أوغسطوس"
+        },
+        {
+          "image": "columbus",
+          "hint": "مكتشف أمريكا 1492",
+          "answer": "كولومبوس"
+        },
+        {
+          "image": "magellan",
+          "hint": "أول من طاف حول الأرض",
+          "answer": "ماجلان"
+        },
+        {
+          "image": "gutenberg",
+          "hint": "مخترع الطباعة",
+          "answer": "غوتنبرغ"
+        },
+        {
+          "image": "galileo",
+          "hint": "عالم فلك إيطالي",
+          "answer": "جاليليو"
+        },
+        {
+          "image": "copernicus",
+          "hint": "صاحب النموذج الشمسي",
+          "answer": "كوبرنيكوس"
+        },
+        {
+          "image": "kepler",
+          "hint": "صاحب قوانين حركة الكواكب",
+          "answer": "كبلر"
+        },
+        {
+          "image": "descartes",
+          "hint": "قال: أنا أفكر إذًا أنا موجود",
+          "answer": "ديكارت"
+        },
+        {
+          "image": "voltaire",
+          "hint": "فيلسوف فرنسي",
+          "answer": "فولتير"
+        },
+        {
+          "image": "kant",
+          "hint": "فيلسوف ألماني",
+          "answer": "كانط"
+        },
+        {
+          "image": "nietzsche",
+          "hint": "فيلسوف ألماني",
+          "answer": "نيتشه"
+        },
+        {
+          "image": "attar",
+          "hint": "شاعر فارسي",
+          "answer": "عطار"
+        },
+        {
+          "image": "jahiz",
+          "hint": "أديب صاحب «البخلاء»",
+          "answer": "الجاحظ"
+        },
+        {
+          "image": "mutanabbi",
+          "hint": "شاعر عباسي",
+          "answer": "المتنبي"
+        },
+        {
+          "image": "ibn-hazm",
+          "hint": "عالم أندلسي",
+          "answer": "ابن حزم"
+        },
+        {
+          "image": "ghazali",
+          "hint": "صاحب «إحياء علوم الدين»",
+          "answer": "الغزالي"
+        },
+        {
+          "image": "ibn-arabi",
+          "hint": "متصوف أندلسي",
+          "answer": "ابن عربي"
+        },
+        {
+          "image": "biruni",
+          "hint": "عالم موسوعي مسلم",
+          "answer": "البيروني"
+        },
+        {
+          "image": "tusi",
+          "hint": "فلكي ورياضي فارسي",
+          "answer": "نصير الدين الطوسي"
+        },
+        {
+          "image": "al-kindi",
+          "hint": "من أوائل الفلاسفة العرب",
+          "answer": "الكندي"
+        },
+        {
+          "image": "dante",
+          "hint": "صاحب «الكوميديا الإلهية»",
+          "answer": "دانتي"
+        },
+        {
+          "image": "cervantes",
+          "hint": "صاحب «دون كيخوته»",
+          "answer": "ثيربانتس"
+        },
+        {
+          "image": "tolstoy",
+          "hint": "روائي روسي",
+          "answer": "تولستوي"
+        },
+        {
+          "image": "dostoevsky",
+          "hint": "صاحب «الجريمة والعقاب»",
+          "answer": "دوستويفسكي"
+        },
+        {
+          "image": "dickens",
+          "hint": "روائي إنجليزي",
+          "answer": "ديكنز"
+        },
+        {
+          "image": "victor-hugo",
+          "hint": "صاحب «البؤساء»",
+          "answer": "فيكتور هوغو"
+        },
+        {
+          "image": "jules-verne",
+          "hint": "رائد الخيال العلمي",
+          "answer": "جول فيرن"
+        },
+        {
+          "image": "hemingway",
+          "hint": "صاحب «العجوز والبحر»",
+          "answer": "همنغواي"
+        },
+        {
+          "image": "agatha",
+          "hint": "ملكة الرواية البوليسية",
+          "answer": "أغاثا كريستي"
+        },
+        {
+          "image": "poe",
+          "hint": "شاعر وكاتب أمريكي",
+          "answer": "إدغار آلان بو"
+        },
+        {
+          "image": "jane-austen",
+          "hint": "روائية إنجليزية",
+          "answer": "جين أوستن"
+        },
+        {
+          "image": "mary-shelley",
+          "hint": "صاحبة «فرانكنشتاين»",
+          "answer": "ماري شيلي"
+        },
+        {
+          "image": "kahlo",
+          "hint": "رسامة مكسيكية",
+          "answer": "فريدا كاهلو"
+        },
+        {
+          "image": "matisse",
+          "hint": "رسام فرنسي",
+          "answer": "ماتيس"
+        },
+        {
+          "image": "dali",
+          "hint": "رسام سريالي إسباني",
+          "answer": "سالفادور دالي"
+        },
+        {
+          "image": "chagall",
+          "hint": "رسام روسي فرنسي",
+          "answer": "شاغال"
+        },
+        {
+          "image": "kandinsky",
+          "hint": "رائد الفن التجريدي",
+          "answer": "كاندينسكي"
+        },
+        {
+          "image": "warhol",
+          "hint": "رائد فن البوب",
+          "answer": "آندي وارهول"
+        },
+        {
+          "image": "gauguin",
+          "hint": "رسام فرنسي",
+          "answer": "غوغان"
+        },
+        {
+          "image": "turing",
+          "hint": "أبو علم الحوسبة",
+          "answer": "آلان تورنغ"
+        },
+        {
+          "image": "lovelace",
+          "hint": "أول مبرمجة حاسوب",
+          "answer": "آدا لوفليس"
+        },
+        {
+          "image": "mendel",
+          "hint": "أبو علم الوراثة",
+          "answer": "مندل"
+        },
+        {
+          "image": "bohr",
+          "hint": "عالم فيزياء ذرية",
+          "answer": "نيلس بور"
         }
       ]
     },
