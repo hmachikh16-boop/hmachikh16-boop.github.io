@@ -1156,6 +1156,59 @@
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .app-card, .app-sheet, .search, .chip, .settings-group { background: var(--surface); }
   }
+
+  /* ================= صور التطبيق بنمط Google Play ================= */
+  /* كاروسيل كبير بعرض الحافة مع لمحة للصورة التالية */
+  .app-sheet .shots{
+    display: flex; gap: 12px; overflow-x: auto; padding: 6px 22px 16px;
+    margin: 16px -22px 4px; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .app-sheet .shots::-webkit-scrollbar{ display: none; }
+  .app-sheet .shot-frame{
+    flex: 0 0 auto; width: clamp(250px, 74vw, 320px); margin: 0;
+    border-radius: 18px; overflow: hidden; scroll-snap-align: center;
+    border: 1px solid var(--line); background: var(--surface);
+    box-shadow: 0 10px 24px -12px rgba(10, 20, 36, .28);
+    transition: transform .18s ease, box-shadow .18s ease;
+    cursor: zoom-in;
+  }
+  .app-sheet .shot-frame:hover{ transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .app-sheet .shot-frame img{ width: 100%; height: auto; display: block; aspect-ratio: 16/10; object-fit: cover; }
+  .app-sheet .shot-frame figcaption{ padding: 9px 12px; font-size: 11.5px; color: var(--muted); font-weight: 700; border-top: 1px solid var(--line); }
+
+  /* عارض ملء الشاشة */
+  .shot-viewer{
+    position: fixed; inset: 0; z-index: 130; display: flex; align-items: center; justify-content: center;
+    background: rgba(5, 10, 20, .92); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    animation: fadeIn .18s ease; padding: 18px;
+  }
+  .shot-viewer img{
+    max-width: min(94vw, 720px); max-height: 82vh; border-radius: 14px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .55); background: #0b1220;
+  }
+  .sv-close{
+    position: absolute; top: 14px; left: 14px; width: 42px; height: 42px;
+    border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3);
+    background: rgba(255, 255, 255, .12); color: #fff; font-size: 15px; font-weight: 800;
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .sv-nav{
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .12);
+    color: #fff; font-size: 26px; font-weight: 800; line-height: 1;
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .sv-prev{ right: 12px; }
+  .sv-next{ left: 12px; }
+  .sv-count{
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    color: rgba(255, 255, 255, .85); font-size: 12.5px; font-weight: 800;
+    background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .2);
+    padding: 5px 14px; border-radius: 999px; direction: ltr;
+  }
+  .sv-nav:disabled{ opacity: .25; cursor: default; }
+
 </style>
 </head>
 <body id="top">
@@ -1462,6 +1515,15 @@
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- عارض صور التطبيق ملء الشاشة -->
+<div class="shot-viewer" id="shot-viewer" hidden role="dialog" aria-modal="true" aria-label="صور التطبيق">
+  <button class="sv-close" id="sv-close" aria-label="إغلاق">✕</button>
+  <button class="sv-nav sv-prev" id="sv-prev" aria-label="السابق">‹</button>
+  <img class="sv-img" id="sv-img" alt="" />
+  <button class="sv-nav sv-next" id="sv-next" aria-label="التالي">›</button>
+  <div class="sv-count" id="sv-count"></div>
+</div>
 
 <script>
 (function () {
@@ -3530,8 +3592,56 @@
     ptrDy = 0;
   });
 
+  /* ===== عارض صور التطبيق ملء الشاشة (نمط Google Play) ===== */
+  var shotViewer = document.getElementById('shot-viewer');
+  var shotViewerImg = document.getElementById('sv-img');
+  var shotViewerCount = document.getElementById('sv-count');
+  var shotList = [];
+  var shotIndex = 0;
+  function renderShotViewer() {
+    if (!shotList.length) return;
+    shotViewerImg.src = shotList[shotIndex].src;
+    shotViewerImg.alt = shotList[shotIndex].cap || '';
+    shotViewerCount.textContent = (shotIndex + 1) + ' / ' + shotList.length;
+    document.getElementById('sv-prev').disabled = shotIndex <= 0;
+    document.getElementById('sv-next').disabled = shotIndex >= shotList.length - 1;
+  }
+  function openShotViewer(list, index) {
+    shotList = list;
+    shotIndex = index || 0;
+    shotViewer.hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderShotViewer();
+  }
+  function closeShotViewer() {
+    shotViewer.hidden = true;
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest ? e.target.closest('.shots .shot-frame img') : null;
+    if (!img) return;
+    var frames = Array.from(img.closest('.shots').querySelectorAll('.shot-frame img'));
+    var list = frames.map(function (im) {
+      var fig = im.closest('figure');
+      var cap = fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent : '';
+      return { src: im.src, cap: cap };
+    });
+    openShotViewer(list, frames.indexOf(img));
+  });
+  document.getElementById('sv-close').addEventListener('click', closeShotViewer);
+  document.getElementById('sv-prev').addEventListener('click', function () { if (shotIndex > 0) { shotIndex--; renderShotViewer(); } });
+  document.getElementById('sv-next').addEventListener('click', function () { if (shotIndex < shotList.length - 1) { shotIndex++; renderShotViewer(); } });
+  shotViewer.addEventListener('click', function (e) { if (e.target === shotViewer) closeShotViewer(); });
+  document.addEventListener('keydown', function (e) {
+    if (shotViewer.hidden) return;
+    if (e.key === 'Escape') closeShotViewer();
+    else if (e.key === 'ArrowRight' && shotIndex > 0) { shotIndex--; renderShotViewer(); }
+    else if (e.key === 'ArrowLeft' && shotIndex < shotList.length - 1) { shotIndex++; renderShotViewer(); }
+  });
+
   /* رجوع أندرويد: يغلق النوافذ المفتوحة أولًا بدل الخروج من التطبيق. */
   window.storeBack = function () {
+    if (!shotViewer.hidden) { closeShotViewer(); return true; }
     var devScreenEl = document.getElementById('dev-screen');
     if (devScreenEl && devScreenEl.classList.contains('open')) { closeDev(); return true; }
     if (settingsBackdrop.classList.contains('open')) { closeSettings(); return true; }
