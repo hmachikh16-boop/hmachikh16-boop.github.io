@@ -1176,6 +1176,9 @@
   .app-sheet .shot-frame img{ width: 100%; height: auto; display: block; aspect-ratio: 16/10; object-fit: cover; }
   .app-sheet .shot-frame figcaption{ padding: 9px 12px; font-size: 11.5px; color: var(--muted); font-weight: 700; border-top: 1px solid var(--line); }
 
+  /* سمة hidden تغلب أي display مضبوط لاحقًا */
+  [hidden]{ display:none !important; }
+
   /* عارض ملء الشاشة */
   .shot-viewer{
     position: fixed; inset: 0; z-index: 130; display: flex; align-items: center; justify-content: center;
@@ -1539,7 +1542,7 @@
       "rating": 4.9,
       "desc": "التطبيق الذي تتصفحه الآن: اكتشف كل تطبيقاتي ونزّلها على حاسوبك أو هاتفك.",
       "longDesc": "متجر تطبيقاتي هو واجهتك الوحيدة لاكتشاف كل تطبيقاتي في مكان واحد. يعرض المتجر التطبيقات مع تقييمها وتصنيفها، ويمكنك تصفيتها حسب المنصة: ويندوز (EXE) أو أندرويد (APK) أو الويب. نزّل التطبيق على حاسوبك أو هاتفك، أو افتحه مباشرة في المتصفح دون تثبيت.",
-      "version": "1.9.1",
+      "version": "1.9.2",
       "updated": "ديسمبر 2026",
       "size": "EXE 99 MB · APK 5 MB",
       "shots": [
@@ -1906,9 +1909,9 @@
       "rating": 4.8,
       "desc": "إدارة محل مواد غذائية: منتجات وأسعار ومخزون وبيع ولوحة إدارة — على الهاتف والحاسوب.",
       "longDesc": "بريكول تخمارت تطبيق عربي لإدارة محل المواد الغذائية: كتالوج المنتجات مع الأسعار والمخزون، شاشة بيع، لوحة إدارة محمية بكلمة سر، خادم محلي بقاعدة SQLite تعمل دون إنترنت، وتطبيقات للهاتف (APK) والحاسوب (Windows). كل بياناتك تبقى على جهازك.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "updated": "ديسمبر 2026",
-      "size": "WIN 130 MB · APK 28 KB",
+      "size": "EXE 130 MB · APK 194 KB",
       "shots": [
         {
           "src": "assets/shots/brikol-home.jpeg",

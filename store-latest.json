@@ -1,6 +1,6 @@
 {
-  "version": "1.9.1",
-  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.9.1/apps-store-1.9.1.apk",
+  "version": "1.9.2",
+  "apkUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.9.2/apps-store-1.9.2.apk",
   "desktopVersion": "1.3.4",
   "desktopUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases/download/appsstore-v1.8.7/AppsStore-Setup-1.3.4.exe",
   "releaseAt": "2026-12-14T18:36:41.698Z",
@@ -13,7 +13,7 @@
   "contactUrl": "tel:0665003037",
   "notificationsUrl": "https://www.facebook.com/hma.chikh14/?locale=ar_AR",
   "downloadsUrl": "https://github.com/hmachikh16-boop/hmachikh16-boop.github.io/releases",
-  "notes": "إصلاح: أيقونات التطبيقات ولقطات الشاشة تظهر الآن في متجر الهاتف (كانت المسارات نسبية لا تُحل)، مع تحديث الكتالوج.",
-  "apkSha256": "f671f9db749797a94b5af9af4b3430de2d180e95634645785c0f542c90852159",
+  "notes": "إصلاح الشاشة السوداء: عارض صور التطبيقات كان ظاهرًا دائمًا فوق الواجهة (سمة hidden لم تكن تتغلب على display) — أُضيفت قاعدة [hidden] عامة، مع عارض الصور بنمط Google Play.",
+  "apkSha256": "2d8c1a95a8ba5893d0bbb4429ec692a7c1fe0f8905d111687435532f929c8304",
   "desktopSha256": "182129d21adf0b2ecb8e941babfa1ac0196c99181d33668103ef62bfe912bb16"
 }
