@@ -371,17 +371,38 @@
     "dev": "Hma Chikh",
     "category": "أدوات",
     "rating": 4.8,
-    "desc": "تطبيق بريكول تخمارت: واجهة عربية أنيقة بتصميم زجاجي حديث تعمل على الويب والهاتف.",
-    "longDesc": "بريكول تخمارت تطبيق عربي جديد من تطوير Hma Chikh: واجهة زجاجية عصرية بالوضعين الفاتح والداكن، ساعة عربية حية وتحية حسب الوقت، مع تثبيت كتطبيق على الهاتف (PWA). يعمل مباشرة من المتصفح دون تثبيت.",
+    "desc": "منصة الحرفيين والخدمات: قلب على مول الحرفة اللي قريب منك، شوف سمعتو وكفاءتو، واتصل بيه مباشرة.",
+    "longDesc": "بريكول تخمارت كتجمع الحرفيين والمهنيين فبلاصة وحدة: البناء، الكهرباء، السباكة، الصباغة، النجارة، البلاط والزليج، الجبص، الحدادة، الألمنيوم، التكييف، التنظيف، البستنة... التطبيق كيخدم على الهاتف (APK) وعلى الحاسوب (لوحة تحكم زجاجية فيها السيرفر). قلب بالتخصص ولا المدينة ولا الاسم، شوف التقييمات والكفاءة والخبرة، واتصل ولا صيفط طلب خدمة.",
     "version": "1.0.0",
     "updated": "ديسمبر 2026",
-    "size": "WEB",
-    "icon": "assets/icons/brikol.png",
-    "iconBg": "#0f766e",
+    "size": "EXE 130 MB · APK 29 KB",
+    "icon": "assets/icons/brikol-takhmart.png",
+    "iconBg": "#0e7a5f",
     "platforms": [
       {
         "key": "web",
         "href": "https://hmachikh16-boop.github.io/brikol-takhmarat/"
+      },
+      {
+        "key": "windows",
+        "href": "https://github.com/hmachikh16-boop/brikol-takhmarat/releases/download/v1.0.0/BricolTakhmart-1.0.0-win32-x64.zip",
+        "win": "Bricol Takhmart",
+        "winVersion": "1.0.0"
+      },
+      {
+        "key": "android",
+        "href": "https://hmachikh16-boop.github.io/bricol-takhmart.apk",
+        "pkg": "ma.bricol.takhmart"
+      }
+    ],
+    "shots": [
+      {
+        "src": "assets/shots/brikol-home.jpeg",
+        "cap": "واجهة الناس"
+      },
+      {
+        "src": "assets/shots/brikol-admin.jpeg",
+        "cap": "لوحة التحكم"
       }
     ]
   }
