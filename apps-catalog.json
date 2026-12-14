@@ -369,19 +369,30 @@
   {
     "name": "بريكول تخمارت",
     "dev": "Hma Chikh",
-    "category": "أدوات",
+    "category": "أعمال",
     "rating": 4.8,
-    "desc": "منصة الحرفيين والخدمات: قلب على مول الحرفة اللي قريب منك، شوف سمعتو وكفاءتو، واتصل بيه مباشرة.",
-    "longDesc": "بريكول تخمارت كتجمع الحرفيين والمهنيين فبلاصة وحدة: البناء، الكهرباء، السباكة، الصباغة، النجارة، البلاط والزليج، الجبص، الحدادة، الألمنيوم، التكييف، التنظيف، البستنة... التطبيق كيخدم على الهاتف (APK) وعلى الحاسوب (لوحة تحكم زجاجية فيها السيرفر). قلب بالتخصص ولا المدينة ولا الاسم، شوف التقييمات والكفاءة والخبرة، واتصل ولا صيفط طلب خدمة.",
+    "desc": "إدارة محل مواد غذائية: منتجات وأسعار ومخزون وبيع ولوحة إدارة — على الهاتف والحاسوب.",
+    "longDesc": "بريكول تخمارت تطبيق عربي لإدارة محل المواد الغذائية: كتالوج المنتجات مع الأسعار والمخزون، شاشة بيع، لوحة إدارة محمية بكلمة سر، خادم محلي بقاعدة SQLite تعمل دون إنترنت، وتطبيقات للهاتف (APK) والحاسوب (Windows). كل بياناتك تبقى على جهازك.",
     "version": "1.0.0",
     "updated": "ديسمبر 2026",
-    "size": "EXE 130 MB · APK 29 KB",
-    "icon": "assets/icons/brikol-takhmart.png",
-    "iconBg": "#0e7a5f",
+    "size": "WIN 130 MB · APK 28 KB",
+    "shots": [
+      {
+        "src": "assets/shots/brikol-home.jpeg",
+        "cap": "الواجهة الرئيسية"
+      },
+      {
+        "src": "assets/shots/brikol-admin.jpeg",
+        "cap": "لوحة الإدارة"
+      }
+    ],
+    "icon": "assets/icons/brikol.png",
+    "iconBg": "#0f766e",
     "platforms": [
       {
-        "key": "web",
-        "href": "https://hmachikh16-boop.github.io/brikol-takhmarat/"
+        "key": "android",
+        "href": "https://github.com/hmachikh16-boop/brikol-takhmarat/releases/download/v1.0.0/bricol-takhmart.apk",
+        "pkg": "ma.bricol.takhmart"
       },
       {
         "key": "windows",
@@ -390,19 +401,8 @@
         "winVersion": "1.0.0"
       },
       {
-        "key": "android",
-        "href": "https://hmachikh16-boop.github.io/bricol-takhmart.apk",
-        "pkg": "ma.bricol.takhmart"
-      }
-    ],
-    "shots": [
-      {
-        "src": "assets/shots/brikol-home.jpeg",
-        "cap": "واجهة الناس"
-      },
-      {
-        "src": "assets/shots/brikol-admin.jpeg",
-        "cap": "لوحة التحكم"
+        "key": "web",
+        "href": "https://hmachikh16-boop.github.io/brikol-takhmarat/"
       }
     ]
   }
