@@ -1909,17 +1909,29 @@
       "rating": 4.8,
       "desc": "إدارة محل مواد غذائية: منتجات وأسعار ومخزون وبيع ولوحة إدارة — على الهاتف والحاسوب.",
       "longDesc": "بريكول تخمارت تطبيق عربي لإدارة محل المواد الغذائية: كتالوج المنتجات مع الأسعار والمخزون، شاشة بيع، لوحة إدارة محمية بكلمة سر، خادم محلي بقاعدة SQLite تعمل دون إنترنت، وتطبيقات للهاتف (APK) والحاسوب (Windows). كل بياناتك تبقى على جهازك.",
-      "version": "1.0.1",
+      "version": "1.3.3",
       "updated": "ديسمبر 2026",
-      "size": "EXE 130 MB · APK 194 KB",
+      "size": "EXE 130 MB · APK 435 KB",
       "shots": [
         {
-          "src": "assets/shots/brikol-home.jpeg",
-          "cap": "الواجهة الرئيسية"
+          "src": "assets/shots/bricol-home.png",
+          "cap": "الرئيسية"
         },
         {
-          "src": "assets/shots/brikol-admin.jpeg",
-          "cap": "لوحة الإدارة"
+          "src": "assets/shots/bricol-services.png",
+          "cap": "الخدمات"
+        },
+        {
+          "src": "assets/shots/bricol-artisans.png",
+          "cap": "الحرفيين"
+        },
+        {
+          "src": "assets/shots/bricol-requests.png",
+          "cap": "طلباتي"
+        },
+        {
+          "src": "assets/shots/bricol-admin.jpeg",
+          "cap": "لوحة التحكم"
         }
       ],
       "icon": "assets/icons/brikol.png",
@@ -2583,7 +2595,8 @@
       platformButtons(app) +
       (app.shots && app.shots.length
         ? '<div class="shots">' + app.shots.map(function (shot) {
-            return '<figure class="shot-frame"><img src="' + shot.src + '" alt="' + app.name + ' — ' + shot.cap + '" loading="lazy" /><figcaption>' + shot.cap + '</figcaption></figure>';
+            var shotSrc = /^https?:/i.test(shot.src) ? shot.src : 'https://hmachikh16-boop.github.io/' + shot.src;
+            return '<figure class="shot-frame"><img src="' + shotSrc + '" alt="' + app.name + ' — ' + shot.cap + '" loading="lazy" /><figcaption>' + shot.cap + '</figcaption></figure>';
           }).join('') + '</div>'
         : '') +
       '<h3>عن هذا التطبيق</h3>' +
