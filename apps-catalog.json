@@ -378,12 +378,24 @@
     "size": "EXE 130 MB · APK 435 KB",
     "shots": [
       {
-        "src": "assets/shots/brikol-home.jpeg",
-        "cap": "الواجهة الرئيسية"
+        "src": "assets/shots/bricol-home.png",
+        "cap": "الرئيسية"
       },
       {
-        "src": "assets/shots/brikol-admin.jpeg",
-        "cap": "لوحة الإدارة"
+        "src": "assets/shots/bricol-services.png",
+        "cap": "الخدمات"
+      },
+      {
+        "src": "assets/shots/bricol-artisans.png",
+        "cap": "الحرفيين"
+      },
+      {
+        "src": "assets/shots/bricol-requests.png",
+        "cap": "طلباتي"
+      },
+      {
+        "src": "assets/shots/bricol-admin.jpeg",
+        "cap": "لوحة التحكم"
       }
     ],
     "icon": "assets/icons/brikol.png",
