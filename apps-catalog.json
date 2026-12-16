@@ -373,9 +373,9 @@
     "rating": 4.8,
     "desc": "منصة الحرفيين والخدمات في تخمارت: قلب على الحرفي المناسب، اتصل بيه، اطلب الخدمة وقيّمها.",
     "longDesc": "بريكول تخمارت منصة جزائرية للحرفيين والخدمات في ولاية تخمارت: كتالوغ الحرفيين مع البحث والفلترة حسب التخصص والمدينة، بروفيل كامل لكل حرفي (تقييمات، أعمال، امتيازات ومستوى)، طلبات خدمة، شكاوي، ولوحة تحكم للإدارة. تطبيق للهاتف (APK) ولوحة للحاسوب (Windows) ببيانات مشتركة عبر السحابة.",
-    "version": "1.6.21",
+    "version": "1.6.26",
     "updated": "ديسمبر 2026",
-    "size": "EXE 130 MB · APK 435 KB",
+    "size": "EXE 130 MB · APK 2.6 MB",
     "shots": [
       {
         "src": "assets/shots/bricol-home.png",
@@ -386,20 +386,24 @@
         "cap": "الخدمات"
       },
       {
+        "src": "assets/shots/bricol-store.png",
+        "cap": "المتجر"
+      },
+      {
         "src": "assets/shots/bricol-artisans.png",
         "cap": "الحرفيين"
       },
       {
-        "src": "assets/shots/bricol-requests.png",
-        "cap": "طلباتي"
+        "src": "assets/shots/bricol-request.png",
+        "cap": "الانضمام كحرفي"
       },
       {
-        "src": "assets/shots/bricol-admin.jpeg",
+        "src": "assets/shots/bricol-admin.png",
         "cap": "لوحة التحكم"
       }
     ],
     "icon": "assets/icons/brikol.png",
-    "iconBg": "#0f766e",
+    "iconBg": "#F2F4F7",
     "platforms": [
       {
         "key": "android",
